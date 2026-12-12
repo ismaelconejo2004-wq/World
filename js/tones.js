@@ -5,8 +5,8 @@ const MARKS = {
   ō: 1, ó: 2, ǒ: 3, ò: 4, ū: 1, ú: 2, ǔ: 3, ù: 4, ǖ: 1, ǘ: 2, ǚ: 3, ǜ: 4,
 };
 const VOW = 'aeiouüvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ';
-// Inicial opcional + vocales + final opcional (n, ng o r solo si no empieza otra sílaba).
-const SYL = new RegExp(`(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[${VOW}]+(?:ng(?![${VOW}])|n(?![${VOW}])|r(?![${VOW}]))?`, 'gi');
+// Inicial opcional + vocales + final opcional (n o ng) + r de erhua; la consonante final solo si no empieza otra sílaba.
+const SYL = new RegExp(`(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[${VOW}]+(?:ng(?![${VOW}])|n(?![${VOW}]))?(?:r(?![${VOW}]))?`, 'gi');
 const HAN = /\p{Script=Han}/u;
 
 export function toneOf(syl) {

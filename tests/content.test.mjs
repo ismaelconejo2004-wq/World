@@ -56,6 +56,7 @@ test('zh: el pinyin cuadra con los caracteres y hay trazos para todos', () => {
 test('tonos: sílabas y números', () => {
   assert.deepEqual(syllables('Xībānyá rén'), ['Xī', 'bān', 'yá', 'rén']);
   assert.deepEqual(charTones('哪儿', 'nǎr'), [3, 5]);
+  assert.deepEqual(charTones('一点儿', 'yìdiǎnr'), [4, 3, 5]);
   assert.equal(numbered('nǐ hǎo ma?'), 'ni3hao3ma');
 });
 

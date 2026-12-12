@@ -363,5 +363,173 @@ export default {
         },
       ],
     },
+    {
+      title: 'Comer, estudiar y orientarse',
+      dialog: {
+        title: 'En el restaurante', intro: 'Mary cena en un restaurante de Pekín. Repasa 还是, 极了 y cómo pedir.',
+        people: { A: 'Camarero', B: 'Mǎlì' },
+        lines: [
+          ['A', '你们好！几位？', 'nǐmen hǎo! jǐ wèi?', '¡Hola! ¿Cuántos son?', '几位'],
+          ['B', '两位。请给我们菜单。', 'liǎng wèi. qǐng gěi wǒmen càidān.', 'Dos. Denos la carta, por favor.', '菜单'],
+          ['A', '好的。你们想吃什么？', 'hǎo de. nǐmen xiǎng chī shénme?', 'Bien. ¿Qué quieren comer?', '想'],
+          ['B', '来一个糖醋鱼和一碗米饭。', 'lái yí ge tángcù yú hé yì wǎn mǐfàn.', 'Un pescado agridulce y un cuenco de arroz.', '碗'],
+          ['A', '喝茶还是喝可乐？', 'hē chá háishi hē kělè?', '¿Beben té o cola?', '还是'],
+          ['B', '我很渴，来两瓶可乐。', 'wǒ hěn kě, lái liǎng píng kělè.', 'Tengo mucha sed: dos botellas de cola.', '渴'],
+          ['A', '菜来了，请慢用。', 'cài lái le, qǐng màn yòng.', 'Aquí tienen la comida. Que aproveche.', ''],
+          ['B', '好吃极了！服务员，买单！', 'hǎochī jíle! fúwùyuán, mǎidān!', '¡Buenísimo! ¡Camarero, la cuenta!', '买单'],
+        ],
+      },
+      units: [
+        {
+          title: 'En el restaurante', icon: '🍜',
+          note: {
+            text: 'Para pedir se usa 来 + cantidad: 来一碗米饭 = "póngame un cuenco de arroz". Para llamar al camarero basta con 服务员！, y para pedir la cuenta, 买单！ (o 结账). Al brindar se dice 干杯, "seca el vaso".',
+            ex: [['服务员，买单！', 'fúwùyuán, mǎidān!', '¡Camarero, la cuenta!'], ['来一碗米饭', 'lái yì wǎn mǐfàn', 'Un cuenco de arroz, por favor']],
+          },
+          items: [
+            ['服务员', 'fúwùyuán', 'Camarero / dependiente', '🧑‍🍳'], ['菜单', 'càidān', 'Carta, menú', '📋'], ['筷子', 'kuàizi', 'Palillos', '🥢'],
+            ['碗', 'wǎn', 'Cuenco', '🥣'], ['鱼', 'yú', 'Pescado', '🐟'], ['肉', 'ròu', 'Carne', '🥩'], ['豆腐', 'dòufu', 'Tofu'],
+            ['糖醋鱼', 'tángcù yú', 'Pescado agridulce'], ['买单', 'mǎidān', 'Pagar la cuenta', '🧾'], ['干杯', 'gān bēi', '¡Salud! (brindis)', '🥂'],
+          ],
+          s: [['服务员|买单', '¡Camarero, la cuenta!'], ['我|要|糖醋鱼', 'Quiero pescado agridulce'], ['我们|干杯|吧', 'Brindemos']],
+        },
+        {
+          title: 'Hambre, sed y gustos', icon: '😋',
+          note: {
+            text: '还是 = "o" en preguntas (¿té o café?); 或者 = "o" en afirmaciones. 极了 va detrás del adjetivo para decir "muchísimo": 好吃极了 = buenísimo. 了 al final marca un cambio: 我饿了 = ya tengo hambre.',
+            ex: [['你喝茶还是喝咖啡？', 'nǐ hē chá háishi hē kāfēi?', '¿Bebes té o café?'], ['好吃极了', 'hǎochī jíle', 'Buenísimo']],
+          },
+          items: [
+            ['饿', 'è', 'Tener hambre', '😩'], ['渴', 'kě', 'Tener sed', '🥵'], ['饱', 'bǎo', 'Lleno (de comer)'], ['好喝', 'hǎohē', 'Rico (de beber)'],
+            ['可乐', 'kělè', 'Cola (refresco)', '🥤'], ['极了', 'jíle', 'Muchísimo'], ['马上', 'mǎshàng', 'Enseguida', '⚡'],
+            ['还是', 'háishi', 'O (en preguntas)'], ['或者', 'huòzhě', 'O (en afirmaciones)'], ['请客', 'qǐng kè', 'Invitar (a comer)', '🎁'],
+          ],
+          s: [['我|饿|了', 'Tengo hambre'], ['你|喝|茶|还是|可乐?', '¿Bebes té o cola?'], ['今天|我|请客', 'Hoy invito yo']],
+        },
+        {
+          title: 'En la universidad', icon: '🎓',
+          note: {
+            text: '第 + número forma los ordinales: 第一课 = lección primera. 觉得 sirve para dar tu opinión: 我觉得… = creo que… Para el curso: 我是二年级的学生 = estoy en segundo.',
+            ex: [['我觉得汉语不难', 'wǒ juéde hànyǔ bù nán', 'Creo que el chino no es difícil'], ['第一课', 'dì yī kè', 'Lección uno']],
+          },
+          items: [
+            ['留学生', 'liúxuéshēng', 'Estudiante extranjero', '🧳'], ['课', 'kè', 'Clase, lección'], ['年级', 'niánjí', 'Curso (año)'],
+            ['难', 'nán', 'Difícil'], ['容易', 'róngyì', 'Fácil'], ['觉得', 'juéde', 'Creer, opinar'], ['问题', 'wèntí', 'Pregunta, problema', '❓'],
+            ['词典', 'cídiǎn', 'Diccionario', '📕'], ['外语', 'wàiyǔ', 'Lengua extranjera'], ['毕业', 'bìyè', 'Graduarse', '🎓'],
+          ],
+          s: [['我|觉得|中文|不|难', 'Creo que el chino no es difícil'], ['你|有|问题|吗?', '¿Tienes alguna pregunta?'], ['你|是|几|年级|的?', '¿En qué curso estás?']],
+        },
+        {
+          title: 'Orientarse', icon: '🧭',
+          note: {
+            text: 'Para situar algo: A 在 B + lugar: 银行在商店旁边 = el banco está al lado de la tienda. Para indicar el camino: 往 + dirección + verbo: 往左拐 = gira a la izquierda, 往前走 = sigue recto.',
+            ex: [['往左拐', 'wǎng zuǒ guǎi', 'Gira a la izquierda'], ['银行在商店对面', 'yínháng zài shāngdiàn duìmiàn', 'El banco está enfrente de la tienda']],
+          },
+          items: [
+            ['左边', 'zuǒbian', 'Izquierda', '⬅️'], ['右边', 'yòubian', 'Derecha', '➡️'], ['前面', 'qiánmian', 'Delante', '⬆️'], ['后面', 'hòumian', 'Detrás', '⬇️'],
+            ['旁边', 'pángbiān', 'Al lado'], ['对面', 'duìmiàn', 'Enfrente'], ['往', 'wǎng', 'Hacia'], ['拐', 'guǎi', 'Girar (en una calle)', '↪️'],
+            ['路口', 'lùkǒu', 'Cruce', '🚦'], ['地图', 'dìtú', 'Mapa', '🗺️'],
+          ],
+          s: [['车站|在|前面', 'La estación está delante'], ['商店|在|学校|对面', 'La tienda está enfrente de la escuela'], ['在|路口|往|右边|拐', 'En el cruce gira a la derecha']],
+        },
+        {
+          title: 'La hora y el transporte', icon: '🚲',
+          note: {
+            text: '一刻 = un cuarto: 八点一刻 = las ocho y cuarto. Para "menos" se usa 差: 差五分八点 = las ocho menos cinco. En bici o a caballo se usa 骑 (montar); en coche, autobús o tren, 坐.',
+            ex: [['八点一刻', 'bā diǎn yí kè', 'Las ocho y cuarto'], ['我骑自行车去学校', 'wǒ qí zìxíngchē qù xuéxiào', 'Voy a la escuela en bici']],
+          },
+          items: [
+            ['现在', 'xiànzài', 'Ahora', '⏱️'], ['刻', 'kè', 'Cuarto de hora'], ['差', 'chà', 'Faltar (menos)'], ['小时', 'xiǎoshí', 'Hora (duración)', '⌛'],
+            ['分钟', 'fēnzhōng', 'Minuto (duración)'], ['自行车', 'zìxíngchē', 'Bicicleta', '🚲'], ['骑', 'qí', 'Montar (en bici, a caballo)'],
+            ['车站', 'chēzhàn', 'Parada, estación', '🚏'], ['票', 'piào', 'Billete, entrada', '🎫'], ['换', 'huàn', 'Cambiar (de línea)', '🔄'],
+          ],
+          s: [['现在|几|点?', '¿Qué hora es?'], ['我|骑|自行车|去', 'Voy en bici'], ['坐|地铁|要|两|个|小时', 'En metro se tardan dos horas']],
+        },
+      ],
+    },
+    {
+      title: 'Compras, ocio y salud',
+      dialog: {
+        title: 'Un fin de semana con fiebre', intro: 'Wang Ming quiere quedar con Anna, pero ella está resfriada. Repasa el ocio, la salud y las compras.',
+        people: { A: 'Wáng Míng', B: 'Ānnà' },
+        lines: [
+          ['A', '安娜，周末我们去踢足球吧！', 'Ānnà, zhōumò wǒmen qù tī zúqiú ba!', 'Anna, ¡vamos a jugar al fútbol el fin de semana!', '踢'],
+          ['B', '对不起，我不舒服。', 'duìbuqǐ, wǒ bù shūfu.', 'Lo siento, no me encuentro bien.', '舒服'],
+          ['A', '你怎么了？', 'nǐ zěnme le?', '¿Qué te pasa?', ''],
+          ['B', '我感冒了，还有点儿发烧。', 'wǒ gǎnmào le, hái yǒudiǎnr fāshāo.', 'Estoy resfriada y tengo un poco de fiebre.', '发烧'],
+          ['A', '你去医院了吗？', 'nǐ qù yīyuàn le ma?', '¿Has ido al hospital?', '医院'],
+          ['B', '去了。医生说要多休息。', 'qù le. yīshēng shuō yào duō xiūxi.', 'Sí. El médico dice que descanse mucho.', '休息'],
+          ['A', '那下个周末一起去买衣服吧。', 'nà xià ge zhōumò yìqǐ qù mǎi yīfu ba.', 'Entonces el fin de semana que viene vamos juntos a comprar ropa.', '周末'],
+          ['B', '好！西单的商店在打折。', 'hǎo! Xīdān de shāngdiàn zài dǎ zhé.', '¡Vale! Las tiendas de Xidan están de rebajas.', '打折'],
+        ],
+      },
+      units: [
+        {
+          title: 'Ropa y colores', icon: '👗',
+          note: {
+            text: 'Cada prenda tiene su clasificador: 一件毛衣 (prendas de arriba), 一条裤子 / 一条裙子 (cosas largas), 一双鞋 (pares). Los colores llevan 色: 蓝色, 绿色, 黄色.',
+            ex: [['一条裙子', 'yì tiáo qúnzi', 'Una falda'], ['一双鞋', 'yì shuāng xié', 'Un par de zapatos']],
+          },
+          items: [
+            ['颜色', 'yánsè', 'Color', '🎨'], ['蓝色', 'lánsè', 'Azul', '🔵'], ['绿色', 'lǜsè', 'Verde', '🟢'], ['毛衣', 'máoyī', 'Jersey', '🧶'],
+            ['裤子', 'kùzi', 'Pantalones', '👖'], ['裙子', 'qúnzi', 'Falda', '👗'], ['鞋', 'xié', 'Zapatos', '👟'], ['漂亮', 'piàoliang', 'Bonito', '✨'],
+            ['条', 'tiáo', 'Clasificador de cosas largas'], ['双', 'shuāng', 'Par (clasificador)'],
+          ],
+          s: [['她|的|裙子|很|漂亮', 'Su falda es muy bonita'], ['我|想|买|一|双|鞋', 'Quiero comprar un par de zapatos'], ['你|喜欢|什么|颜色?', '¿Qué color te gusta?']],
+        },
+        {
+          title: 'Pagar y regatear', icon: '💳',
+          note: {
+            text: 'Para regatear: 能便宜一点吗？ (¿puede ser un poco más barato?). 打八折 = se paga el 80 %, es decir, un 20 % de descuento. Los números grandes se agrupan de diez mil en diez mil: 一万 = 10.000.',
+            ex: [['能便宜一点吗？', 'néng piányi yìdiǎn ma?', '¿Me lo deja más barato?'], ['一共两千块', 'yígòng liǎng qiān kuài', 'En total, dos mil yuanes']],
+          },
+          items: [
+            ['一共', 'yígòng', 'En total'], ['打折', 'dǎ zhé', 'Hacer descuento', '🏷️'], ['信用卡', 'xìnyòngkǎ', 'Tarjeta de crédito', '💳'],
+            ['现金', 'xiànjīn', 'Dinero en efectivo', '💵'], ['人民币', 'rénmínbì', 'Renminbi (moneda china)'], ['价钱', 'jiàqian', 'Precio'],
+            ['千', 'qiān', 'Mil'], ['万', 'wàn', 'Diez mil'], ['一点', 'yìdiǎn', 'Un poco'], ['付', 'fù', 'Pagar'],
+          ],
+          s: [['一共|多少钱？', '¿Cuánto es en total?'], ['可以|付|现金|吗?', '¿Se puede pagar en efectivo?'], ['能|便宜|一点|吗?', '¿Me lo deja más barato?']],
+        },
+        {
+          title: 'Deportes y aficiones', icon: '⚽',
+          note: {
+            text: 'Al fútbol se le da patadas: 踢足球. Los deportes que se juegan con las manos usan 打: 打篮球, 打网球. 有意思 = interesante, divertido; 没意思 = aburrido.',
+            ex: [['我喜欢踢足球', 'wǒ xǐhuan tī zúqiú', 'Me gusta jugar al fútbol'], ['打篮球很有意思', 'dǎ lánqiú hěn yǒu yìsi', 'Jugar al baloncesto es divertido']],
+          },
+          items: [
+            ['足球', 'zúqiú', 'Fútbol', '⚽'], ['篮球', 'lánqiú', 'Baloncesto', '🏀'], ['网球', 'wǎngqiú', 'Tenis', '🎾'], ['踢', 'tī', 'Dar patadas (jugar al fútbol)'],
+            ['打', 'dǎ', 'Jugar (con las manos), golpear'], ['跑步', 'pǎo bù', 'Correr', '🏃'], ['音乐', 'yīnyuè', 'Música', '🎵'], ['爱好', 'àihào', 'Afición'],
+            ['好玩', 'hǎowán', 'Divertido (de jugar)', '🎲'], ['没意思', 'méi yìsi', 'Aburrido', '🥱'],
+          ],
+          s: [['我|喜欢|踢|足球', 'Me gusta jugar al fútbol'], ['你|的|爱好|是|什么?', '¿Cuál es tu afición?'], ['打|网球|很|有意思', 'Jugar al tenis es divertido']],
+        },
+        {
+          title: 'Planes y fiestas', icon: '🎉',
+          note: {
+            text: '祝 sirve para felicitar o desear algo: 祝你生日快乐！, 祝你新年快乐！ 送 = regalar: 我送你一个礼物. La fiesta más importante es 春节, el Año Nuevo chino.',
+            ex: [['祝你新年快乐！', 'zhù nǐ xīnnián kuàilè!', '¡Feliz año nuevo!'], ['我送你一个礼物', 'wǒ sòng nǐ yí ge lǐwù', 'Te regalo algo']],
+          },
+          items: [
+            ['周末', 'zhōumò', 'Fin de semana', '🏖️'], ['参加', 'cānjiā', 'Participar, asistir'], ['晚会', 'wǎnhuì', 'Fiesta (de noche)', '🪩'],
+            ['祝', 'zhù', 'Desear, felicitar'], ['送', 'sòng', 'Regalar'], ['礼物', 'lǐwù', 'Regalo', '🎁'], ['春节', 'Chūnjié', 'Año Nuevo chino', '🧧'],
+            ['新年', 'xīnnián', 'Año nuevo', '🎆'], ['计划', 'jìhuà', 'Plan'], ['一定', 'yídìng', 'Seguro, sin falta'],
+          ],
+          s: [['周末|你|有|什么|计划?', '¿Qué planes tienes el fin de semana?'], ['我|一定|参加', 'Iré sin falta'], ['我|送|你|礼物', 'Te hago un regalo']],
+        },
+        {
+          title: 'El cuerpo y el médico', icon: '🏥',
+          note: {
+            text: '不舒服 = no encontrarse bien. 了 indica el cambio de estado: 我感冒了 = me he resfriado. 要多休息 = tienes que descansar mucho (多 delante del verbo = más).',
+            ex: [['我感冒了', 'wǒ gǎnmào le', 'Me he resfriado'], ['你要多休息', 'nǐ yào duō xiūxi', 'Tienes que descansar mucho']],
+          },
+          items: [
+            ['身体', 'shēntǐ', 'Cuerpo, salud'], ['眼睛', 'yǎnjing', 'Ojos', '👀'], ['耳朵', 'ěrduo', 'Oreja', '👂'], ['生病', 'shēng bìng', 'Ponerse enfermo', '🤒'],
+            ['感冒', 'gǎnmào', 'Resfriado', '🤧'], ['发烧', 'fāshāo', 'Tener fiebre', '🌡️'], ['医院', 'yīyuàn', 'Hospital', '🏥'], ['药', 'yào', 'Medicina', '💊'],
+            ['休息', 'xiūxi', 'Descansar', '🛌'], ['舒服', 'shūfu', 'Cómodo, a gusto'],
+          ],
+          s: [['我|感冒|了', 'Me he resfriado'], ['我|不|舒服', 'No me encuentro bien'], ['你|要|休息', 'Tienes que descansar']],
+        },
+      ],
+    },
   ],
 };
