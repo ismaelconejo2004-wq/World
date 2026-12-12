@@ -43,7 +43,7 @@ Para añadir otro idioma, crea su archivo y regístralo en `LANGS` dentro de `js
 ```
 index.html            esqueleto y barra inferior
 css/styles.css        diseño (tokens de color al principio)
-js/app.js             pantallas y navegación (#/lang/ko, #/quiz/zh/2, #/review…)
+js/app.js             pantallas y navegación (#lang-ko, #quiz-zh-2, #review…)
 js/store.js           progreso y repetición espaciada
 js/speech.js          pronunciación
 js/data/*.js          contenido de cada idioma

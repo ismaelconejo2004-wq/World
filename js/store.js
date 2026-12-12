@@ -9,9 +9,12 @@ const load = () => {
   try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
 };
 const state = Object.assign({ xp: 0, streak: 0, lastDay: null, items: {} }, load());
-const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* sin almacenamiento: el progreso dura la sesión */ } };
 
-const today = () => new Date().toISOString().slice(0, 10);
+// Fecha local AAAA-MM-DD (no UTC), para que el día cambie a medianoche local.
+const localDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const today = () => localDay(new Date());
+const yesterdayStr = () => { const d = new Date(); d.setDate(d.getDate() - 1); return localDay(d); };
 
 export const itemKey = (lang, unit, i) => `${lang}:${unit}:${i}`;
 export const getItem = (key) => state.items[key];
@@ -28,8 +31,7 @@ export function addXp(n) {
   state.xp += n;
   const t = today();
   if (state.lastDay !== t) {
-    const yesterday = new Date(Date.now() - DAY).toISOString().slice(0, 10);
-    state.streak = state.lastDay === yesterday ? state.streak + 1 : 1;
+    state.streak = state.lastDay === yesterdayStr() ? state.streak + 1 : 1;
     state.lastDay = t;
   }
   save();
@@ -37,8 +39,7 @@ export function addXp(n) {
 
 export function stats() {
   const t = today();
-  const yesterday = new Date(Date.now() - DAY).toISOString().slice(0, 10);
-  const streak = state.lastDay === t || state.lastDay === yesterday ? state.streak : 0;
+  const streak = state.lastDay === t || state.lastDay === yesterdayStr() ? state.streak : 0;
   return { xp: state.xp, streak, doneToday: state.lastDay === t };
 }
 
@@ -60,6 +61,6 @@ export function dueKeys(prefix = '') {
 }
 
 export function reset() {
-  localStorage.removeItem(KEY);
+  try { localStorage.removeItem(KEY); } catch { /* nada que borrar */ }
   location.reload();
 }

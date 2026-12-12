@@ -62,7 +62,7 @@ function home() {
         const keys = langKeys(l);
         const learned = store.learnedCount(keys);
         const m = store.mastery(keys);
-        return `<li><a class="lang-tile tile-${l.id}" href="#/lang/${l.id}">
+        return `<li><a class="lang-tile tile-${l.id}" href="#lang-${l.id}">
           <span class="${glyphClass(l)} tile-glyph" aria-hidden="true">${l.glyph}</span>
           <span class="tile-body">
             <span class="tile-name">${l.name}</span>
@@ -73,7 +73,7 @@ function home() {
         </a></li>`;
       }).join('')}
     </ul>
-    ${due ? `<a class="review-banner" href="#/review">
+    ${due ? `<a class="review-banner" href="#review">
       <span><b>${due} ${due === 1 ? 'palabra lista' : 'palabras listas'} para repasar</b></span>
       <span class="btn btn-small">Repasar</span>
     </a>` : ''}`;
@@ -87,7 +87,7 @@ function langPage(id) {
   const next = lang.units.findIndex((_, u) => store.mastery(unitKeys(lang, u)) < 0.6);
   view.innerHTML = `
     <header class="lang-head">
-      <a class="back" href="#/" aria-label="Volver al inicio">‹</a>
+      <a class="back" href="#inicio" aria-label="Volver al inicio">‹</a>
       <span class="${glyphClass(lang)} head-glyph" aria-hidden="true">${lang.glyph}</span>
       <h1>${lang.name} <span class="native">${lang.native}</span></h1>
       <p class="muted">${store.learnedCount(langKeys(lang))} de ${total(lang)} palabras aprendidas</p>
@@ -98,7 +98,7 @@ function langPage(id) {
         const m = store.mastery(keys);
         const done = m >= 0.6;
         return `<li class="step ${i === next ? 'is-next' : ''} ${done ? 'is-done' : ''}">
-          <a href="#/lang/${id}/unit/${i}">
+          <a href="#unit-${id}-${i}">
             ${ring(m, lang, `<span class="step-icon ${/^\p{Emoji_Presentation}/u.test(u.icon) ? '' : glyphClass(lang)}">${u.icon}</span>`)}
             <span class="step-text">
               <span class="step-title">${esc(u.title)}</span>
@@ -118,7 +118,7 @@ function unitPage(id, u) {
   updateNav('home');
   view.innerHTML = `
     <header class="sub-head">
-      <a class="back" href="#/lang/${id}" aria-label="Volver a ${lang.name}">‹</a>
+      <a class="back" href="#lang-${id}" aria-label="Volver a ${lang.name}">‹</a>
       <div>
         <p class="muted">${lang.name}</p>
         <h1>${esc(unit.title)}</h1>
@@ -137,8 +137,8 @@ function unitPage(id, u) {
       }).join('')}
     </ul>
     <div class="actions sticky">
-      <a class="btn btn-ghost" href="#/learn/${id}/${u}">Ver tarjetas</a>
-      <a class="btn" href="#/quiz/${id}/${u}">Hacer la prueba</a>
+      <a class="btn btn-ghost" href="#learn-${id}-${u}">Ver tarjetas</a>
+      <a class="btn" href="#quiz-${id}-${u}">Hacer la prueba</a>
     </div>`;
   view.querySelectorAll('.word').forEach((row) => {
     row.querySelector('[data-speak]').addEventListener('click', () => say(lang, unit.items[row.dataset.i]));
@@ -163,14 +163,14 @@ function learn(id, u) {
         lang, title: '¡Tarjetas completadas!',
         line: `Conocías ${known} de ${order.length}. Ahora ponte a prueba para fijarlas.`,
         xp: known * 5,
-        primary: [`#/quiz/${id}/${u}`, 'Hacer la prueba'],
-        secondary: [`#/lang/${id}/unit/${u}`, 'Volver a la unidad'],
+        primary: [`#quiz-${id}-${u}`, 'Hacer la prueba'],
+        secondary: [`#unit-${id}-${u}`, 'Volver a la unidad'],
       });
     }
     const i = order[pos];
     const it = unit.items[i];
     view.innerHTML = `
-      ${progressBar(pos, order.length, `#/lang/${id}/unit/${u}`)}
+      ${progressBar(pos, order.length, `#unit-${id}-${u}`)}
       <div class="card-stage">
         <button class="flash" aria-label="Girar tarjeta">
           <span class="flash-inner">
@@ -239,7 +239,7 @@ function quiz(entries, { back, title }) {
         line: `Acertaste ${right} de ${questions.length}.${right < questions.length ? ' Las que fallaste volverán pronto en tu repaso.' : ''}`,
         xp,
         primary: [back, title],
-        secondary: ['#/', 'Ir al inicio'],
+        secondary: ['#inicio', 'Ir al inicio'],
       });
     }
     const q = questions[pos];
@@ -315,7 +315,7 @@ function unitQuiz(id, u) {
   const lang = LANGS[id];
   if (!lang?.units[u]) return home();
   const entries = shuffle(unitKeys(lang, +u)).map(resolve);
-  quiz(entries, { back: `#/lang/${id}/unit/${u}`, title: 'Volver a la unidad' });
+  quiz(entries, { back: `#unit-${id}-${u}`, title: 'Volver a la unidad' });
 }
 
 function review() {
@@ -329,11 +329,11 @@ function review() {
         <p class="empty-glyph" aria-hidden="true"><span class="glyph glyph-ko">한</span><span class="glyph glyph-zh">中</span><span class="glyph glyph-sv">Å</span></p>
         <p><b>No tienes nada pendiente.</b></p>
         <p class="muted">Cada palabra que aprendas volverá aquí justo cuando estés a punto de olvidarla: primero al día siguiente, luego a los 2, 4, 7 y 15 días.</p>
-        <a class="btn" href="#/">Aprender palabras nuevas</a>
+        <a class="btn" href="#inicio">Aprender palabras nuevas</a>
       </div>`;
     return;
   }
-  quiz(due.map(resolve), { back: '#/review', title: 'Seguir repasando' });
+  quiz(due.map(resolve), { back: '#review', title: 'Seguir repasando' });
 }
 
 function progress() {
@@ -359,7 +359,7 @@ function progress() {
             const keys = unitKeys(l, i);
             const m = store.mastery(keys);
             return `<tr>
-              <th scope="row"><a href="#/lang/${l.id}/unit/${i}">${esc(u.title)}</a></th>
+              <th scope="row"><a href="#unit-${l.id}-${i}">${esc(u.title)}</a></th>
               <td class="bar-cell"><span class="meter meter-${l.id}" title="${Math.round(m * 100)}% dominado"><span style="width:${m * 100}%"></span></span></td>
               <td class="num">${Math.round(m * 100)}%</td>
             </tr>`;
@@ -368,8 +368,12 @@ function progress() {
         </table>
       </section>`).join('')}
     <p class="reset-row"><button class="link danger" data-reset>Borrar todo mi progreso</button></p>`;
-  view.querySelector('[data-reset]').addEventListener('click', () => {
-    if (confirm('¿Seguro? Se borrarán tu racha, tu XP y todas las palabras aprendidas.')) store.reset();
+  // Confirmación en dos pasos (sin confirm(), que algunos visores bloquean).
+  const resetBtn = view.querySelector('[data-reset]');
+  resetBtn.addEventListener('click', () => {
+    if (resetBtn.dataset.armed) return store.reset();
+    resetBtn.dataset.armed = '1';
+    resetBtn.textContent = 'Pulsa otra vez para borrar racha, XP y palabras';
   });
 }
 
@@ -408,8 +412,9 @@ document.addEventListener('keydown', (e) => {
 function route() {
   keyHandler = null;
   window.speechSynthesis?.cancel();
-  const p = location.hash.replace(/^#\/?/, '').split('/');
-  if (p[0] === 'lang' && p[2] === 'unit') unitPage(p[1], +p[3]);
+  // Rutas: #lang-ko, #unit-ko-2, #learn-ko-2, #quiz-ko-2, #review, #progress
+  const p = location.hash.slice(1).split('-');
+  if (p[0] === 'unit') unitPage(p[1], +p[2]);
   else if (p[0] === 'lang') langPage(p[1]);
   else if (p[0] === 'learn') learn(p[1], +p[2]);
   else if (p[0] === 'quiz') unitQuiz(p[1], +p[2]);
