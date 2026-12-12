@@ -1,0 +1,65 @@
+// Ajustes: voz y velocidad por idioma, tonos en color, tema y palabras nuevas por día.
+import * as store from '../store.js';
+import * as voice from '../speech.js';
+import { ALL, LANGS } from '../content.js';
+import { view, esc, gl, setTheme, updateNav, applyTheme } from '../ui.js';
+
+const SAMPLE = { ko: '안녕하세요, 만나서 반갑습니다', zh: '你好，认识你很高兴', sv: 'Hej, trevligt att träffas' };
+const THEMES = [['auto', 'Como el sistema'], ['light', 'Claro'], ['dark', 'Oscuro']];
+
+export function settings() {
+  setTheme(null);
+  updateNav('progress');
+  const theme = store.getSetting('theme', 'auto');
+  view.innerHTML = `
+    <header class="sub-head"><a class="back" href="#progress" aria-label="Volver a progreso">‹</a><h1>Ajustes</h1></header>
+    <section class="voice-card">
+      <h2>Aprendizaje</h2>
+      <label>Palabras nuevas por día <span class="muted" data-limit-label>${store.newLimit()}</span>
+        <input type="range" min="5" max="40" step="5" value="${store.newLimit()}" data-limit>
+      </label>
+      <p class="muted">Es un aviso, no un bloqueo: al llegar al límite la app te sugiere repasar antes de seguir.</p>
+      <label class="switch"><input type="checkbox" data-tones ${store.getSetting('tones', true) ? 'checked' : ''}> Colorear los tonos del chino</label>
+      <p class="tone-legend"><span class="t1">1 ā</span><span class="t2">2 á</span><span class="t3">3 ǎ</span><span class="t4">4 à</span><span class="t5">neutro</span></p>
+      <fieldset class="seg"><legend>Tema</legend>
+        ${THEMES.map(([v, label]) => `<label><input type="radio" name="theme" value="${v}" ${theme === v ? 'checked' : ''}> ${label}</label>`).join('')}
+      </fieldset>
+    </section>
+    ${ALL.map((l) => {
+      const list = voice.listVoices(l.voice);
+      const cur = voice.voiceName(l.voice);
+      return `<section class="voice-card" data-lang="${l.id}">
+        <h2><span class="${gl(l)}" aria-hidden="true">${l.glyph}</span> Voz en ${l.name.toLowerCase()}</h2>
+        ${list.length ? `<label>Voz
+          <select data-voice>${list.map((v) => `<option value="${esc(v.voiceURI)}" ${v.name === cur ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
+        </label>` : `<p class="notice">Este dispositivo no tiene ninguna voz en ${l.name.toLowerCase()}. Mira abajo cómo instalarla.</p>`}
+        <label>Velocidad <span class="muted" data-rate-label>${voice.rate(l.voice).toFixed(1)}×</span>
+          <input type="range" min="0.5" max="1.3" step="0.1" value="${voice.rate(l.voice)}" data-rate>
+        </label>
+        <button class="btn btn-ghost btn-small" data-test ${list.length ? '' : 'disabled'}>Probar voz</button>
+      </section>`;
+    }).join('')}
+    <section class="tips">
+      <h2>Cómo conseguir voces más naturales</h2>
+      <p>Si la app trae audios grabados, se usan siempre. Si no, usa las voces instaladas en tu dispositivo y elige la de mejor calidad. Para que suene mejor:</p>
+      <ul>
+        <li><b>Android:</b> Ajustes, Sistema, Idioma, Salida de texto a voz, Google. Descarga los idiomas coreano, chino y sueco.</li>
+        <li><b>iPhone / iPad:</b> Ajustes, Accesibilidad, Contenido leído, Voces. Descarga las voces «mejoradas» o «premium».</li>
+        <li><b>Ordenador:</b> en Microsoft Edge aparecen voces «Natural» de gran calidad (por ejemplo «SunHi», «Xiaoxiao» o «Sofie»).</li>
+      </ul>
+    </section>`;
+  const limit = view.querySelector('[data-limit]');
+  limit.addEventListener('input', () => { store.setSetting('newLimit', Number(limit.value)); view.querySelector('[data-limit-label]').textContent = limit.value; });
+  view.querySelector('[data-tones]').addEventListener('change', (e) => store.setSetting('tones', e.target.checked));
+  view.querySelectorAll('input[name=theme]').forEach((r) => r.addEventListener('change', () => { store.setSetting('theme', r.value); applyTheme(); }));
+  view.querySelectorAll('.voice-card[data-lang]').forEach((card) => {
+    const l = LANGS[card.dataset.lang];
+    const short = l.voice.slice(0, 2);
+    card.querySelector('[data-voice]')?.addEventListener('change', (e) => { store.setSetting(`voice:${short}`, e.target.value); voice.speak(SAMPLE[l.id], l.voice); });
+    card.querySelector('[data-rate]').addEventListener('input', (e) => {
+      store.setSetting(`rate:${short}`, e.target.value);
+      card.querySelector('[data-rate-label]').textContent = `${Number(e.target.value).toFixed(1)}×`;
+    });
+    card.querySelector('[data-test]').addEventListener('click', () => voice.speak(SAMPLE[l.id], l.voice));
+  });
+}

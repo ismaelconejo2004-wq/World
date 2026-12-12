@@ -16,7 +16,8 @@ export default {
         {
           title: 'Los cuatro tonos', icon: 'ā',
           note: {
-            text: 'Cada sílaba tiene un tono, y cambiarlo cambia la palabra. 1.º alto y plano (mā); 2.º sube, como una pregunta (má); 3.º baja y vuelve a subir (mǎ); 4.º cae con fuerza, como una orden (mà). El tono neutro es corto y suave (ma).',
+            text: 'Cada sílaba tiene un tono, y cambiarlo cambia la palabra. 1.º alto y plano (mā); 2.º sube, como una pregunta (má); 3.º baja y vuelve a subir (mǎ); 4.º cae con fuerza, como una orden (mà). El tono neutro es corto y suave (ma). Ojo: si van dos terceros tonos seguidos, el primero se dice como segundo: nǐ hǎo suena «ní hǎo». Y 不 bù pasa a bú delante de un cuarto tono: bú shì.',
+            ex: [['你好', 'nǐ hǎo', 'Hola (se dice ní hǎo)'], ['不是', 'bú shì', 'No ser (bù → bú)']],
           },
           items: [
             ['妈', 'mā', 'Madre (1.º tono: alto y plano)'], ['麻', 'má', 'Cáñamo (2.º tono: sube)'],
@@ -55,6 +56,20 @@ export default {
     },
     {
       title: 'Primeras conversaciones',
+      dialog: {
+        title: 'Nuevos amigos', intro: 'Wang Ming y Anna se conocen en la universidad. Fíjate en 叫, 是 y 呢.',
+        people: { A: 'Wáng Míng', B: 'Ānnà' },
+        lines: [
+          ['A', '你好！', 'nǐ hǎo!', '¡Hola!', '你好'],
+          ['B', '你好！你叫什么名字？', 'nǐ hǎo! nǐ jiào shénme míngzi?', '¡Hola! ¿Cómo te llamas?', '名字'],
+          ['A', '我叫王明。你呢？', 'wǒ jiào Wáng Míng. nǐ ne?', 'Me llamo Wang Ming. ¿Y tú?', '叫'],
+          ['B', '我叫安娜，我是西班牙人。', 'wǒ jiào Ānnà, wǒ shì Xībānyá rén.', 'Me llamo Anna, soy española.', '西班牙人'],
+          ['A', '认识你很高兴！', 'rènshi nǐ hěn gāoxìng!', '¡Encantado de conocerte!', '高兴'],
+          ['B', '我也很高兴。你喝什么？', 'wǒ yě hěn gāoxìng. nǐ hē shénme?', 'Yo también. ¿Qué bebes?', '也'],
+          ['A', '我要咖啡。你呢？', 'wǒ yào kāfēi. nǐ ne?', 'Quiero café. ¿Y tú?', '咖啡'],
+          ['B', '我喜欢喝茶。', 'wǒ xǐhuan hē chá.', 'A mí me gusta beber té.', '喜欢'],
+        ],
+      },
       units: [
         {
           title: 'Saludos', icon: '👋',
@@ -151,6 +166,20 @@ export default {
     },
     {
       title: 'La vida diaria',
+      dialog: {
+        title: 'Una cena de cumpleaños', intro: 'Li Hua invita a Anna a cenar. Repasa la familia, las fechas y las horas.',
+        people: { A: 'Lǐ Huá', B: 'Ānnà' },
+        lines: [
+          ['A', '安娜，你明天晚上有空吗？', 'Ānnà, nǐ míngtiān wǎnshang yǒu kòng ma?', 'Anna, ¿tienes tiempo mañana por la noche?', '有空'],
+          ['B', '有空。为什么？', 'yǒu kòng. wèishénme?', 'Sí. ¿Por qué?', '为什么'],
+          ['A', '明天是我的生日。我们一起吃晚饭吧！', 'míngtiān shì wǒ de shēngrì. wǒmen yìqǐ chī wǎnfàn ba!', 'Mañana es mi cumpleaños. ¡Cenemos juntos!', '生日'],
+          ['B', '好！生日快乐！我们去哪儿？', 'hǎo! shēngrì kuàilè! wǒmen qù nǎr?', '¡Vale! ¡Feliz cumpleaños! ¿A dónde vamos?', '去'],
+          ['A', '去我家。我妈妈做饺子。', 'qù wǒ jiā. wǒ māma zuò jiǎozi.', 'A mi casa. Mi madre hace empanadillas.', '饺子'],
+          ['B', '太好了！你家有几个人？', 'tài hǎo le! nǐ jiā yǒu jǐ ge rén?', '¡Genial! ¿Cuántas personas sois en tu familia?', '几'],
+          ['A', '四个人：爸爸、妈妈、妹妹和我。', 'sì ge rén: bàba, māma, mèimei hé wǒ.', 'Cuatro: papá, mamá, mi hermana pequeña y yo.', '妹妹'],
+          ['B', '好，明天晚上七点见！', 'hǎo, míngtiān wǎnshang qī diǎn jiàn!', 'Vale, ¡nos vemos mañana a las siete de la tarde!', '点'],
+        ],
+      },
       units: [
         {
           title: 'Números', icon: '3',

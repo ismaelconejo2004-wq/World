@@ -1,0 +1,71 @@
+// Temario: convierte los datos de js/data/*.js en unidades, palabras, frases y diálogos listos para usar.
+import ko from './data/ko.js';
+import zh from './data/zh.js';
+import sv from './data/sv.js';
+import * as store from './store.js';
+import { charTones } from './tones.js';
+
+export const UNLOCK_AT = 0.3; // dominio de la unidad anterior para abrir la siguiente
+export const DONE_AT = 0.6;   // dominio para considerar una unidad dominada
+
+// Misma escritura, significado distinto: cada sentido lleva su propia clave de progreso.
+const HOMOGRAPHS = new Set(['ko:저', 'ko:이', 'zh:在', 'sv:hus', 'sv:barn']);
+const keyFor = (lang, t, es) => (HOMOGRAPHS.has(`${lang}:${t}`) ? `${lang}:${t}|${es}` : store.itemKey(lang, t));
+
+function prepare(raw) {
+  const units = [];
+  raw.levels.forEach((lv, li) => lv.units.forEach((u) => {
+    const items = u.items.map(([t, r, es, p = '', say = '']) => ({ t, r, es, p, say, key: keyFor(raw.id, t, es) }));
+    const sents = (u.s || []).map(([tok, es]) => ({ tokens: tok.split('|'), es }));
+    units.push({ ...u, items, sents, level: li, idx: units.length });
+  }));
+  const dialogs = raw.levels.map((lv, li) => (lv.dialog ? {
+    ...lv.dialog, level: li,
+    lines: lv.dialog.lines.map(([who, t, r, es, gap = '']) => ({ who, t, r, es, gap })),
+  } : null));
+  return { ...raw, units, dialogs };
+}
+
+export const LANGS = Object.fromEntries([ko, zh, sv].map((l) => [l.id, prepare(l)]));
+export const ALL = Object.values(LANGS);
+
+export const BY_KEY = {};
+const BY_TEXT = {};
+for (const l of ALL) {
+  BY_TEXT[l.id] = {};
+  for (const u of l.units) for (const it of u.items) {
+    BY_KEY[it.key] = { lang: l, unit: u, item: it };
+    BY_TEXT[l.id][it.t] ||= it;
+  }
+}
+export const wordByText = (lang, t) => BY_TEXT[lang.id][t];
+
+export const keysOf = (unit) => unit.items.map((i) => i.key);
+export const langKeys = (lang) => lang.units.flatMap(keysOf);
+export const levelUnits = (lang, li) => lang.units.filter((u) => u.level === li);
+export const sentenceText = (lang, s) => s.tokens.join(lang.join);
+
+export function unlocked(lang, u) {
+  if (u === 0) return true;
+  return store.mastery(keysOf(lang.units[u - 1])) >= UNLOCK_AT || store.learnedCount(keysOf(lang.units[u])) > 0;
+}
+
+export function nextUnit(lang) {
+  const i = lang.units.findIndex((u) => store.mastery(keysOf(u)) < DONE_AT);
+  return i === -1 ? lang.units.length - 1 : i;
+}
+
+// Un diálogo se abre al empezar la última unidad de su nivel.
+export function dialogOpen(lang, li) {
+  const units = levelUnits(lang, li);
+  return unlocked(lang, units[units.length - 1].idx);
+}
+
+// Tonos de una frase troceada: cada trozo se busca en el vocabulario.
+export function sentenceTones(lang, s) {
+  if (lang.id !== 'zh') return null;
+  return s.tokens.map((tok) => {
+    const w = wordByText(lang, tok) || wordByText(lang, tok.replace(/[？?！!。，,]/g, ''));
+    return w ? charTones(tok, w.r) : null;
+  });
+}

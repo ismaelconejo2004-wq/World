@@ -24,6 +24,7 @@ const exists = (f) => access(f).then(() => true, () => false);
 
 function texts(data) {
   const out = new Set();
+  for (const lv of data.levels) for (const [, t] of lv.dialog?.lines || []) out.add(t);
   for (const lv of data.levels) for (const u of lv.units) {
     for (const [t, , , , sayText] of u.items) out.add(sayText || t);
     for (const [tok] of u.s || []) out.add(tok.split('|').join(data.join));
@@ -33,10 +34,10 @@ function texts(data) {
 }
 
 async function synth(lang, text) {
-  const url = `https://texttospeech.googleapis.com/v1/text:synthesize${KEY ? `?key=${KEY}` : ''}`;
-  const res = await fetch(url, {
+  // Sin GOOGLE_TTS_API_KEY, la clave la añade el proxy del entorno (cabecera X-Goog-Api-Key).
+  const res = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(KEY ? { 'X-Goog-Api-Key': KEY } : {}) },
     body: JSON.stringify({ input: { text }, voice: VOICES[lang], audioConfig: { audioEncoding: 'MP3', speakingRate: 0.9 } }),
   });
   if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);

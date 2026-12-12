@@ -4,7 +4,10 @@
   "description": "App para aprender coreano, chino y sueco",
   "scripts": {
     "start": "python3 -m http.server 8080",
-    "audio": "node tools/generate-audio.mjs"
+    "test": "node --test tests/content.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "audio": "node tools/generate-audio.mjs",
+    "vendor:hanzi": "node tools/vendor-hanzi.mjs"
   },
   "type": "module"
 }

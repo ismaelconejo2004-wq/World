@@ -16,24 +16,42 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
 - **Tres idiomas con temario por niveles**, basado en estos libros:
   - **Coreano** (21 unidades, unas 200 palabras): Hangul y después las lecciones 1-25 de *Talk To Me In Korean, Level 1*
     (ser, partículas, tener/haber, querer, presente, pasado, negación, preguntas, números, lugares).
-  - **Chino** (18 unidades, unas 190 palabras): tonos, pinyin y radicales, y después las unidades 1-8 de *Chino A1.1* (UOC),
-    con la gramática de *Basic Chinese* (很 + adjetivo, 吗, clasificadores, orden cuándo-dónde-acción).
+  - **Chino** (18 unidades, unas 190 palabras): tonos (con el cambio de tono del 3.º y de 不), pinyin y radicales,
+    y después las unidades 1-8 de *Chino A1.1* (UOC), con la gramática de *Basic Chinese*.
   - **Sueco** (18 unidades, unas 165 palabras): el orden de *Teach Yourself Swedish*: sonidos, en/ett, artículo final,
     plurales, adjetivos, colores, presente, días, la hora y el verbo en segundo lugar.
-- **Curva de aprendizaje**: cada unidad se abre al dominar un 30 % de la anterior (se puede saltar si ya lo sabes);
-  cada lección empieza con una explicación corta («Cómo funciona») y las prácticas mezclan palabras de unidades anteriores.
-- **Ejercicios**: tarjetas con dibujo y audio; «¿Qué significa?», «¿Cómo se dice?», «¿Qué es?» (con dibujo),
-  «Escucha y elige», **ordenar la frase** con fichas y **emparejar**.
-- **Repaso espaciado**: cada palabra vuelve a los 1, 2, 4, 7 y 15 días; si fallas, vuelve a empezar.
-- **Progreso**: meta diaria (50 XP), racha, XP y dominio por unidad, guardado en el navegador.
-- **Voz**: elige automáticamente la voz de más calidad del dispositivo; en *Progreso → Ajustes de voz*
-  puedes elegir voz y velocidad. Si existen audios en `audio/`, se usan antes que la voz del sistema.
+- **Diálogos** al final de cada nivel (3 en coreano, 2 en chino, 2 en sueco): se leen como un chat con audio
+  y traducción que se puede ocultar, y luego se practican completando huecos.
+- **Curva de aprendizaje**: cada unidad se abre al dominar un 30 % de la anterior (se puede saltar);
+  cada lección empieza con una explicación corta y las prácticas mezclan palabras de unidades anteriores.
+  Primero se reconoce y, cuando ya aciertas una palabra, pasa a producirla.
+- **Ejercicios**:
+  - reconocer: «¿Qué significa?», «¿Cómo se dice?», «¿Qué es?» (dibujo), «Escucha y elige», emparejar;
+  - producir: **escribir la respuesta** (coreano en Hangul o romanización; chino en caracteres o pinyin, con tonos
+    como `ni3 hao3` o `nǐ hǎo`; sueco con teclas å ä ö), **trazar caracteres chinos** en el orden correcto,
+    **montar palabras en Hangul** letra a letra y **ordenar frases**.
+  - Las opciones falsas se eligen por parecido (sonido y escritura), para que no se pueda acertar por descarte.
+- **Tonos en color** (chino): cada carácter y su sílaba de pinyin llevan el color de su tono; se puede desactivar.
+- **Repaso espaciado honesto**: las tarjetas solo presentan palabras; una palabra sube de nivel al acertarla en un
+  ejercicio, y entonces vuelve a los 1, 2, 4, 7 y 15 días. Límite configurable de palabras nuevas al día (aviso, no bloqueo).
+- **Progreso**: meta diaria (50 XP), racha, XP y dominio por unidad, guardado en el navegador,
+  con **copia de seguridad** (código para copiar y pegar en otro dispositivo).
+- **Tema claro y oscuro** (automático según el sistema o elegido en Ajustes).
+- **Voz**: si existen audios en `audio/`, se usan siempre; si no, la voz de más calidad del dispositivo.
 
-## Audios de alta calidad (opcional)
+## Audios de alta calidad
 
 `npm run audio` genera MP3 con voces neuronales de Google Cloud Text-to-Speech para todo el contenido
-(unos 690 textos, ~3.200 caracteres: dentro de la capa gratuita) y los registra en `audio/manifest.json`.
-Necesita una clave: `GOOGLE_TTS_API_KEY=… npm run audio`.
+(unos 750 textos, ~3.500 caracteres: dentro de la capa gratuita) y los registra en `audio/manifest.json`.
+Necesita una clave de la API: `GOOGLE_TTS_API_KEY=… npm run audio`, o configurada en el entorno como
+cabecera `X-Goog-Api-Key` para `texttospeech.googleapis.com`. Solo genera lo que falta.
+
+## Tests
+
+```bash
+npm test           # temario, tonos, Hangul, respuestas escritas y copia de seguridad (Node, sin navegador)
+npm run test:e2e   # recorrido completo en Chromium con Playwright (SHOTS=carpeta guarda capturas)
+```
 
 ## Añadir contenido
 
@@ -50,19 +68,35 @@ Cada idioma es un archivo en `js/data/` (`ko.js`, `zh.js`, `sv.js`), organizado 
 }
 ```
 
-Cada unidad necesita al menos 4 elementos (la prueba da 4 opciones).
-Para añadir otro idioma, crea su archivo y regístralo en `LANGS` dentro de `js/app.js`.
+Un nivel puede tener un diálogo:
+
+```js
+dialog: { title: 'En la cafetería', intro: '…', people: { A: 'Minsu', B: 'Mina' },
+  lines: [['A', '커피 주세요.', 'keopi juseyo.', 'Un café, por favor.', '주세요']] },  // último campo: el hueco
+```
+
+Cada unidad necesita al menos 4 elementos (la prueba da 4 opciones); `npm test` lo comprueba.
+Si una misma escritura tiene dos significados en unidades distintas, añádela a `HOMOGRAPHS` en `js/content.js`.
+Tras añadir caracteres chinos, `npm run vendor:hanzi -- <hanzi-writer> <hanzi-writer-data>` copia sus trazos.
 
 ## Estructura
 
 ```
-index.html            esqueleto y barra inferior
-css/styles.css        diseño (tokens de color al principio)
-js/app.js             pantallas y navegación (#lang-ko, #quiz-zh-2, #review…)
-js/store.js           progreso y repetición espaciada
-js/speech.js          pronunciación (audios, mejor voz, ajustes)
-js/scenes.js          paisajes ilustrados de cada idioma
-tools/generate-audio.mjs  generador de audios neuronales
-js/data/*.js          contenido de cada idioma
-sw.js, manifest       funcionamiento sin conexión e instalación
+index.html               esqueleto y barra inferior
+css/styles.css           diseño (tokens de color y tema oscuro al principio)
+js/app.js                enrutador (#lang-ko, #unit-zh-2, #dialog-ko-1, #review…)
+js/screens/*.js          pantallas: inicio, camino, unidad, lección, diálogo, repaso, progreso, ajustes
+js/exercises.js          ejercicios y motor de las sesiones
+js/content.js            temario preparado (unidades, claves de progreso, diálogos)
+js/answers.js            comprobación de respuestas escritas
+js/tones.js, hangul.js   tonos del pinyin; composición de sílabas coreanas
+js/hanzi.js              orden de trazos (Hanzi Writer, en vendor/)
+js/store.js              progreso, repetición espaciada, ajustes y copia de seguridad
+js/speech.js             pronunciación (audios, mejor voz, ajustes)
+js/scenes.js             paisajes ilustrados de cada idioma
+js/data/*.js             contenido de cada idioma
+vendor/                  Hanzi Writer (MIT) y datos de trazos (Arphic Public License), ver vendor/README.md
+tools/                   generador de audios y copia de los trazos
+tests/                   pruebas
+sw.js, manifest          funcionamiento sin conexión e instalación
 ```

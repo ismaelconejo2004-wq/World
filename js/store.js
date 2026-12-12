@@ -10,6 +10,7 @@ const DAY = 86400000;
 const INTERVALS = [0, 1, 2, 4, 7, 15];
 export const MAX_BOX = INTERVALS.length - 1;
 export const DAILY_GOAL = 50;
+export const DEFAULT_NEW_LIMIT = 15;
 
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento: dura la sesión */ } };
@@ -24,7 +25,8 @@ function load() {
   return { ...v1, items };
 }
 
-const state = Object.assign({ xp: 0, streak: 0, lastDay: null, items: {}, days: {} }, load());
+const fresh = () => ({ xp: 0, streak: 0, lastDay: null, items: {}, days: {} });
+const state = Object.assign(fresh(), load());
 state.days ||= {};
 const save = () => write(KEY, state);
 save();
@@ -37,8 +39,16 @@ const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); retu
 export const itemKey = (lang, text) => `${lang}:${text}`;
 export const getItem = (key) => state.items[key];
 
+// Vista en una tarjeta: queda registrada como nueva de hoy, pero no suma dominio ni entra en el repaso.
+export function markSeen(key) {
+  if (state.items[key]) return;
+  state.items[key] = { box: 0, due: null, first: today() };
+  save();
+}
+
+// Respuesta en un ejercicio: esto sí mueve la palabra de caja.
 export function answer(key, correct) {
-  const it = state.items[key] || { box: 0, due: 0 };
+  const it = state.items[key] || { box: 0, due: null, first: today() };
   it.box = correct ? Math.min(it.box + 1, MAX_BOX) : 0;
   it.due = Date.now() + INTERVALS[it.box] * DAY;
   state.items[key] = it;
@@ -46,6 +56,7 @@ export function answer(key, correct) {
 }
 
 export function addXp(n) {
+  if (n <= 0) return;
   state.xp += n;
   const t = today();
   if (state.lastDay !== t) {
@@ -71,11 +82,15 @@ export function mastery(keys) {
 
 export const learnedCount = (keys) => keys.filter((k) => state.items[k]?.box > 0).length;
 
-// Claves vistas alguna vez cuyo repaso ya toca.
+// Palabras que hoy se han visto por primera vez.
+export const newToday = () => Object.values(state.items).filter((v) => v.first === today()).length;
+export const newLimit = () => Number(getSetting('newLimit') || DEFAULT_NEW_LIMIT);
+
+// Claves ya practicadas cuyo repaso toca.
 export function dueKeys(prefix = '') {
   const now = Date.now();
   return Object.entries(state.items)
-    .filter(([k, v]) => k.startsWith(prefix) && v.due <= now)
+    .filter(([k, v]) => k.startsWith(prefix) && v.due != null && v.due <= now)
     .map(([k]) => k);
 }
 
@@ -84,7 +99,32 @@ export function reset() {
   location.reload();
 }
 
-// Ajustes (voz, velocidad, última unidad).
+// ---------- ajustes (voz, velocidad, tema, última unidad…) ----------
 const settings = read(SETTINGS_KEY) || {};
-export const getSetting = (k) => settings[k];
+export const getSetting = (k, fallback) => (k in settings ? settings[k] : fallback);
 export function setSetting(k, v) { settings[k] = v; write(SETTINGS_KEY, settings); }
+
+// ---------- copia de seguridad ----------
+// Un texto que se puede copiar y pegar en otro dispositivo: JSON en base64 (UTF-8).
+const toB64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const fromB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
+
+export function exportCode() {
+  return `TRIO1:${toB64(JSON.stringify({ progress: state, settings }))}`;
+}
+
+// Devuelve un mensaje de error o null si todo fue bien.
+export function importCode(code) {
+  let data;
+  try {
+    const raw = code.trim().replace(/^TRIO1:/, '').replace(/\s+/g, '');
+    data = JSON.parse(raw.startsWith('{') ? raw : fromB64(raw));
+  } catch {
+    return 'Ese texto no es una copia de Trío.';
+  }
+  const p = data?.progress;
+  if (!p || typeof p !== 'object' || typeof p.items !== 'object' || typeof p.xp !== 'number') return 'A la copia le faltan datos.';
+  write(KEY, { ...fresh(), ...p });
+  if (data.settings && typeof data.settings === 'object') write(SETTINGS_KEY, data.settings);
+  return null;
+}

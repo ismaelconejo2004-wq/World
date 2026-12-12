@@ -1,9 +1,13 @@
 // Caché sencilla para usar la app sin conexión (la voz depende del sistema).
-const CACHE = 'trio-v2';
+const CACHE = 'trio-v3';
 const FILES = [
-  './', 'index.html', 'css/styles.css', 'icon.svg', 'manifest.webmanifest',
+  './', 'index.html', 'css/styles.css', 'icon.svg', 'manifest.webmanifest', 'audio/manifest.json',
   'js/app.js', 'js/store.js', 'js/speech.js', 'js/scenes.js', 'js/migrate-v1.js',
+  'js/content.js', 'js/ui.js', 'js/exercises.js', 'js/hangul.js', 'js/tones.js', 'js/hanzi.js',
+  'js/screens/home.js', 'js/screens/path.js', 'js/screens/unit.js', 'js/screens/learn.js',
+  'js/screens/dialog.js', 'js/screens/review.js', 'js/screens/progress.js', 'js/screens/settings.js',
   'js/data/ko.js', 'js/data/zh.js', 'js/data/sv.js',
+  'vendor/hanzi-writer/hanzi-writer.esm.js', 'vendor/hanzi-data/chars.js',
 ];
 
 self.addEventListener('install', (e) => {

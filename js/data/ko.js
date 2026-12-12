@@ -66,6 +66,20 @@ export default {
     },
     {
       title: 'Primeras conversaciones',
+      dialog: {
+        title: 'En la cafetería', intro: 'Minsu y Mina se conocen en una cafetería. Fíjate en 이에요 / 예요 y en cómo se piden las cosas.',
+        people: { A: 'Minsu', B: 'Mina' },
+        lines: [
+          ['A', '안녕하세요!', 'annyeonghaseyo!', '¡Hola!', '안녕하세요'],
+          ['B', '안녕하세요. 반갑습니다.', 'annyeonghaseyo. bangapseumnida.', 'Hola. Encantada.', '반갑습니다'],
+          ['A', '저는 민수예요. 학생이에요.', 'jeoneun minsu-yeyo. haksaeng-ieyo.', 'Yo soy Minsu. Soy estudiante.', '학생'],
+          ['B', '저는 미나예요. 선생님이에요.', 'jeoneun mina-yeyo. seonsaengnim-ieyo.', 'Yo soy Mina. Soy profesora.', '선생님'],
+          ['A', '이거 뭐예요?', 'igeo mwoyeyo?', '¿Qué es esto?', '뭐'],
+          ['B', '커피예요. 맛있어요!', 'keopi-yeyo. masisseoyo!', 'Es café. ¡Está rico!', '맛있어요'],
+          ['A', '저기요! 커피 주세요.', 'jeogiyo! keopi juseyo.', '¡Disculpe! Un café, por favor.', '주세요'],
+          ['B', '네. 잘 먹겠습니다!', 'ne. jal meokgetseumnida!', 'Vale. ¡Que aproveche!', '네'],
+        ],
+      },
       units: [
         {
           title: 'Saludos y cortesía', icon: '👋',
@@ -150,6 +164,20 @@ export default {
     },
     {
       title: 'Verbos',
+      dialog: {
+        title: 'Un regalo', intro: 'Hyeonju le cuenta a Minsu qué hizo ayer. Busca los verbos en pasado (-았어요 / -었어요).',
+        people: { A: 'Hyeonju', B: 'Minsu' },
+        lines: [
+          ['A', '어제 뭐 했어요?', 'eoje mwo haesseoyo?', '¿Qué hiciste ayer?', '했어요'],
+          ['B', '영화 봤어요. 현주 씨는요?', 'yeonghwa bwasseoyo. hyeonju ssineunyo?', 'Vi una película. ¿Y tú, Hyeonju?', '봤어요'],
+          ['A', '저는 선물 샀어요.', 'jeoneun seonmul sasseoyo.', 'Yo compré un regalo.', '샀어요'],
+          ['B', '진짜요? 누구 선물이에요?', 'jinjjayo? nugu seonmurieyo?', '¿De verdad? ¿Para quién es?', '진짜'],
+          ['A', '오늘 미나 생일이에요.', 'oneul mina saengirieyo.', 'Hoy es el cumpleaños de Mina.', '생일'],
+          ['B', '아! 저도 가고 싶어요.', 'a! jeodo gago sipeoyo.', '¡Ah! Yo también quiero ir.', '가고 싶어요'],
+          ['A', '좋아요! 우리 피자 먹어요.', 'joayo! uri pija meogeoyo.', '¡Vale! Comemos pizza.', '먹어요'],
+          ['B', '저는 피자 좋아해요!', 'jeoneun pija joahaeyo!', '¡A mí me gusta la pizza!', '좋아해요'],
+        ],
+      },
       units: [
         {
           title: 'Querer hacer algo', icon: '🎬',
@@ -208,6 +236,21 @@ export default {
     },
     {
       title: 'Preguntas, números y lugares',
+      dialog: {
+        title: '¿Cuánto cuesta?', intro: 'Un viajero entra en una cafetería de Seúl. Repasa las preguntas, los números y 에서.',
+        people: { A: 'Cliente', B: 'Camarera' },
+        lines: [
+          ['A', '저기요, 화장실 어디예요?', 'jeogiyo, hwajangsil eodiyeyo?', 'Disculpe, ¿dónde está el baño?', '어디'],
+          ['B', '저기 있어요.', 'jeogi isseoyo.', 'Está allí.', '있어요'],
+          ['A', '감사합니다. 이거 얼마예요?', 'gamsahamnida. igeo eolmayeyo?', 'Gracias. ¿Cuánto cuesta esto?', '얼마'],
+          ['B', '오천 원이에요.', 'ocheon wonieyo.', 'Son cinco mil wones.', ''],
+          ['A', '커피 하나 주세요.', 'keopi hana juseyo.', 'Un café, por favor.', '하나'],
+          ['B', '네. 한국 사람이에요?', 'ne. hanguk saramieyo?', 'Vale. ¿Es usted coreano?', '사람'],
+          ['A', '아니요. 서울에서 일해요.', 'aniyo. seoureseo ilhaeyo.', 'No. Trabajo en Seúl.', '에서'],
+          ['B', '진짜요? 한국어 공부해요?', 'jinjjayo? hangugeo gongbuhaeyo?', '¿De verdad? ¿Estudia coreano?', '공부해요'],
+          ['A', '네, 지금 공부해요!', 'ne, jigeum gongbuhaeyo!', 'Sí, ¡ahora estudio!', '지금'],
+        ],
+      },
       units: [
         {
           title: 'Preguntas', icon: '❓',

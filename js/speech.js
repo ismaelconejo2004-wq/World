@@ -48,24 +48,33 @@ export const hasRecording = (text, lang) => Boolean(manifest[`${short(lang)}:${t
 export const canSpeak = (lang, text) => Boolean((synth && pickVoice(lang)) || (text && hasRecording(text, lang)));
 
 let audio = null;
+let current = null; // resolver de la reproducción en curso
+const finish = () => { const r = current; current = null; r?.(); };
+
+// Devuelve una promesa que se cumple al terminar (o al interrumpirse) la reproducción.
 export function speak(text, lang, slow = false) {
   const speed = rate(lang) * (slow ? 0.7 : 1);
-  synth?.cancel();
-  audio?.pause();
-  const file = manifest[`${short(lang)}:${text}`];
-  if (file) {
-    audio = new Audio(file);
-    audio.playbackRate = speed;
-    audio.play().catch(() => {});
-    return;
-  }
-  if (!synth) return;
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang;
-  const v = pickVoice(lang);
-  if (v) u.voice = v;
-  u.rate = 0.9 * speed;
-  synth.speak(u);
+  stop();
+  return new Promise((resolve) => {
+    current = resolve;
+    const file = manifest[`${short(lang)}:${text}`];
+    if (file) {
+      audio = new Audio(file);
+      audio.playbackRate = speed;
+      audio.onended = finish;
+      audio.onerror = finish;
+      audio.play().catch(finish);
+      return;
+    }
+    if (!synth || !pickVoice(lang)) return finish();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.voice = pickVoice(lang);
+    u.rate = 0.9 * speed;
+    u.onend = finish;
+    u.onerror = finish;
+    synth.speak(u);
+  });
 }
 
-export function stop() { synth?.cancel(); audio?.pause(); }
+export function stop() { synth?.cancel(); audio?.pause(); finish(); }

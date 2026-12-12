@@ -38,6 +38,20 @@ export default {
     },
     {
       title: 'Primeros pasos',
+      dialog: {
+        title: 'Un encuentro', intro: 'Erik y Lucía se conocen en Estocolmo. Repasa cómo presentarse.',
+        people: { A: 'Erik', B: 'Lucía' },
+        lines: [
+          ['A', 'Hej! Jag heter Erik. Vad heter du?', '', '¡Hola! Me llamo Erik. ¿Cómo te llamas?', 'heter'],
+          ['B', 'Hej! Jag heter Lucía. Trevligt att träffas.', '', '¡Hola! Me llamo Lucía. Encantada de conocerte.', 'Trevligt'],
+          ['A', 'Trevligt att träffas! Var kommer du ifrån?', '', '¡Encantado! ¿De dónde eres?', 'kommer'],
+          ['B', 'Jag kommer från Spanien. Jag är student.', '', 'Soy de España. Soy estudiante.', 'student'],
+          ['A', 'Talar du svenska?', '', '¿Hablas sueco?', 'svenska'],
+          ['B', 'Ja, lite. Talar du spanska?', '', 'Sí, un poco. ¿Hablas español?', 'lite'],
+          ['A', 'Nej, men jag talar engelska.', '', 'No, pero hablo inglés.', 'Nej'],
+          ['B', 'Bra! Hej då, Erik!', '', '¡Bien! ¡Adiós, Erik!', 'Bra'],
+        ],
+      },
       units: [
         {
           title: 'Saludos', icon: '👋',
@@ -116,6 +130,20 @@ export default {
     },
     {
       title: 'La vida diaria',
+      dialog: {
+        title: 'Hora de fika', intro: 'Anna y Johan hacen una pausa para el café. Fíjate en los verbos en presente (-r).',
+        people: { A: 'Anna', B: 'Johan' },
+        lines: [
+          ['A', 'Vill du fika?', '', '¿Hacemos una fika?', 'fika'],
+          ['B', 'Ja! Jag vill ha en kopp kaffe och en kanelbulle.', '', '¡Sí! Quiero una taza de café y un bollo de canela.', 'kanelbulle'],
+          ['A', 'Jag dricker inte kaffe. Jag vill ha vatten.', '', 'Yo no bebo café. Quiero agua.', 'vatten'],
+          ['B', 'Kanelbullen är stor!', '', '¡El bollo de canela es grande!', 'stor'],
+          ['A', 'Vad gör du imorgon?', '', '¿Qué haces mañana?', 'imorgon'],
+          ['B', 'Jag arbetar. Och du?', '', 'Trabajo. ¿Y tú?', 'arbetar'],
+          ['A', 'Jag läser en ny bok.', '', 'Leo un libro nuevo.', 'ny'],
+          ['B', 'Mmm, det är gott!', '', 'Mmm, ¡qué rico!', 'gott'],
+        ],
+      },
       units: [
         {
           title: 'Comida y fika', icon: '🥐',

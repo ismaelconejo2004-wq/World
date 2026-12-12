@@ -1,0 +1,120 @@
+// Piezas de interfaz compartidas por todas las pantallas.
+import * as store from './store.js';
+import * as voice from './speech.js';
+import { scene } from './scenes.js';
+import { DONE_AT } from './content.js';
+import { charTones, hanHtml, pinyinHtml } from './tones.js';
+
+export const view = document.getElementById('view');
+const nav = document.getElementById('nav');
+
+export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+export const gl = (lang) => `glyph glyph-${lang.id}`;
+const isColor = (p) => p.startsWith('#');
+const isEmoji = (s) => /\p{Extended_Pictographic}/u.test(s);
+export { DONE_AT };
+
+// ---------- teclado: cada pantalla puede registrar su atajo ----------
+let keyHandler = null;
+export const setKeys = (f) => { keyHandler = f; };
+export const hasKeys = () => Boolean(keyHandler);
+document.addEventListener('keydown', (e) => {
+  if (keyHandler && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) keyHandler(e);
+});
+
+// ---------- tema ----------
+export function applyTheme() {
+  const t = store.getSetting('theme', 'auto');
+  if (t === 'auto') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = t;
+}
+export function setTheme(lang) { document.body.dataset.lang = lang ? lang.id : ''; }
+
+export function updateNav(active) {
+  const due = store.dueKeys().length;
+  nav.hidden = active === null;
+  nav.querySelectorAll('a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.tab === active));
+  const badge = nav.querySelector('.badge');
+  badge.textContent = due;
+  badge.hidden = due === 0;
+}
+
+// ---------- texto en el idioma ----------
+const tonesOn = (lang) => lang.id === 'zh' && store.getSetting('tones', true);
+
+// Escritura de una palabra; en chino, cada carácter con el color de su tono.
+export function word(lang, text, rom, cls = '') {
+  const tones = tonesOn(lang) ? charTones(text, rom) : null;
+  return `<span class="${gl(lang)} ${tones ? 'toned' : ''} ${cls}" lang="${lang.voice}">${tones ? hanHtml(text, tones) : esc(text)}</span>`;
+}
+export function rom(lang, r, cls = '') {
+  if (!r) return '';
+  return `<span class="rom ${cls}">${tonesOn(lang) ? pinyinHtml(r) : esc(r)}</span>`;
+}
+// Frase troceada: colorea los trozos que están en el vocabulario.
+export function sentence(lang, s, tones) {
+  const parts = s.tokens.map((tok, i) => (tonesOn(lang) && tones?.[i] ? hanHtml(tok, tones[i]) : esc(tok)));
+  return `<span class="${gl(lang)} ${tonesOn(lang) && tones?.some(Boolean) ? 'toned' : ''}" lang="${lang.voice}">${parts.join(esc(lang.join))}</span>`;
+}
+
+export const toneLegend = (lang) => (tonesOn(lang) ? `<p class="tone-legend" aria-label="Colores de los tonos">
+  <span class="t1">1 ā</span><span class="t2">2 á</span><span class="t3">3 ǎ</span><span class="t4">4 à</span><span class="t5">neutro</span>
+</p>` : '');
+
+export const say = (lang, item, slow) => voice.speak(item.say || item.t, lang.voice, slow);
+
+// Dibujo de una palabra: emoji, muestra de color o nada.
+export function picture(item, cls = '') {
+  if (!item.p) return '';
+  if (isColor(item.p)) return `<span class="pic swatch ${cls}" style="--sw:${item.p}" aria-hidden="true"></span>`;
+  return `<span class="pic ${cls}" aria-hidden="true">${item.p}</span>`;
+}
+export const unitIcon = (lang, u) => `<span class="node-icon ${isEmoji(u.icon) ? '' : gl(lang)}">${esc(u.icon)}</span>`;
+
+export const speakerBtn = (lang, text, extra = '') =>
+  `<button class="speak ${extra}" data-speak aria-label="Escuchar"${voice.canSpeak(lang.voice, text) ? '' : ' disabled title="No hay voz para este idioma: mira Ajustes"'}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>`;
+
+export const ring = (value, color, inner, size = '') =>
+  `<span class="ring ${size}" style="--p:${Math.round(value * 100)};--c:${color}">${inner}</span>`;
+
+export function progressBar(pos, n, closeHref) {
+  return `<div class="session-top">
+    <a class="close" href="${closeHref}" aria-label="Salir">✕</a>
+    <span class="meter session-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${pos}"><span style="width:${(pos / n) * 100}%"></span></span>
+    <span class="muted count">${Math.min(pos + 1, n)}/${n}</span>
+  </div>`;
+}
+
+function confetti(lang) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div');
+  box.className = 'confetti';
+  box.setAttribute('aria-hidden', 'true');
+  const colors = [`var(--${lang.id})`, 'var(--gold)', 'var(--ink)'];
+  box.innerHTML = Array.from({ length: 36 }, (_, i) =>
+    `<i style="--x:${Math.random() * 100}%;--d:${(Math.random() * 0.5).toFixed(2)}s;--r:${Math.round(Math.random() * 360)}deg;--c:${colors[i % 3]}"></i>`).join('');
+  document.body.append(box);
+  setTimeout(() => box.remove(), 2200);
+}
+
+export function finish({ lang, title, line, xp, primary, secondary }) {
+  setTheme(lang);
+  setKeys(null);
+  view.innerHTML = `
+    <section class="finish">
+      <div class="finish-scene">${scene[lang.id]()}<span class="${gl(lang)} finish-glyph" aria-hidden="true">${lang.glyph}</span></div>
+      <h1>${title}</h1>
+      <p>${line}</p>
+      ${xp > 0 ? `<p class="xp-gain">+${xp} XP</p>` : ''}
+      <div class="actions stack">
+        <a class="btn" href="${primary[0]}">${primary[1]}</a>
+        <a class="btn btn-ghost" href="${secondary[0]}">${secondary[1]}</a>
+      </div>
+    </section>`;
+  if (xp > 0) confetti(lang);
+  view.querySelector('.btn').focus();
+}
