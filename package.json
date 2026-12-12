@@ -3,6 +3,8 @@
   "private": true,
   "description": "App para aprender coreano, chino y sueco",
   "scripts": {
-    "start": "python3 -m http.server 8080"
-  }
+    "start": "python3 -m http.server 8080",
+    "audio": "node tools/generate-audio.mjs"
+  },
+  "type": "module"
 }

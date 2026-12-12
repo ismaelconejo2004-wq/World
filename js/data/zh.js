@@ -1,96 +1,253 @@
-// Chino mandarín (caracteres simplificados + pinyin).
+// Chino mandarín (simplificado + pinyin). Progresión basada en "Chino A1.1" (UOC, unidades 1-8)
+// y en "Basic Chinese: A Grammar and Workbook" para la gramática.
+// Palabra: [caracteres, pinyin, significado, dibujo?, lo-que-pronuncia-la-voz?]
+// Frase:   ['trozo|trozo', 'traducción']
 export default {
   id: 'zh',
   name: 'Chino',
   native: '中文',
   glyph: '中',
   voice: 'zh-CN',
-  units: [
+  join: '',
+  levels: [
     {
-      title: 'Los cuatro tonos',
-      icon: 'ā',
-      hint: 'La misma sílaba cambia de significado según el tono. Escucha la diferencia.',
-      items: [
-        { t: '妈', r: 'mā', es: 'Madre (1.º tono: alto y plano)' },
-        { t: '麻', r: 'má', es: 'Cáñamo (2.º tono: sube)' },
-        { t: '马', r: 'mǎ', es: 'Caballo (3.º tono: baja y sube)' },
-        { t: '骂', r: 'mà', es: 'Regañar (4.º tono: cae fuerte)' },
-        { t: '吗', r: 'ma', es: 'Partícula de pregunta (tono neutro)' },
-        { t: '人', r: 'rén', es: 'Persona' },
-        { t: '大', r: 'dà', es: 'Grande' },
-        { t: '小', r: 'xiǎo', es: 'Pequeño' },
+      title: 'Sonidos y escritura',
+      units: [
+        {
+          title: 'Los cuatro tonos', icon: 'ā',
+          note: {
+            text: 'Cada sílaba tiene un tono, y cambiarlo cambia la palabra. 1.º alto y plano (mā); 2.º sube, como una pregunta (má); 3.º baja y vuelve a subir (mǎ); 4.º cae con fuerza, como una orden (mà). El tono neutro es corto y suave (ma).',
+          },
+          items: [
+            ['妈', 'mā', 'Madre (1.º tono: alto y plano)'], ['麻', 'má', 'Cáñamo (2.º tono: sube)'],
+            ['马', 'mǎ', 'Caballo (3.º tono: baja y sube)', '🐴'], ['骂', 'mà', 'Regañar (4.º tono: cae fuerte)'],
+            ['吗', 'ma', 'Partícula de pregunta (tono neutro)'], ['人', 'rén', 'Persona', '🧑'],
+            ['大', 'dà', 'Grande'], ['小', 'xiǎo', 'Pequeño'],
+          ],
+        },
+        {
+          title: 'Sonidos difíciles del pinyin', icon: 'q',
+          note: { text: 'El pinyin usa letras latinas, pero algunas no suenan como en español. Fíjate sobre todo en q, x, zh, ch, sh, r, c y ü.' },
+          items: [
+            ['七', 'qī', 'Siete (q ≈ "ch" sonriendo)'], ['谢', 'xiè', 'Agradecer (x ≈ "s" suave, sonriendo)'],
+            ['中', 'zhōng', 'Centro (zh ≈ "ch" con la lengua atrás)'], ['茶', 'chá', 'Té (ch con aire, lengua atrás)', '🍵'],
+            ['是', 'shì', 'Ser (sh ≈ "sh" inglesa)'], ['热', 'rè', 'Calor (r ≈ entre "r" y "y")', '🔥'],
+            ['女', 'nǚ', 'Mujer (ü: di "i" con labios de "u")'], ['菜', 'cài', 'Plato, verdura (c ≈ "ts" con aire)', '🥬'],
+            ['字', 'zì', 'Carácter escrito (z ≈ "ds")'],
+          ],
+        },
+        {
+          title: 'Radicales', icon: '亻',
+          hint: 'Los radicales son piezas que se repiten en muchos caracteres y dan pistas sobre su significado.',
+          note: {
+            text: 'Muchos caracteres combinan un radical (significado) con otra pieza. 好 ("bueno") une 女 (mujer) y 子 (niño). 妈 ("mamá") une 女 con 马, que aporta el sonido "ma".',
+            ex: [['好 = 女 + 子', 'hǎo', 'Bueno'], ['妈 = 女 + 马', 'mā', 'Mamá']],
+          },
+          items: [
+            ['亻', 'rén', 'Persona (en 你, 他, 们)', '', '人'], ['口', 'kǒu', 'Boca (en 吃, 喝, 吗)', '👄'],
+            ['女', 'nǚ', 'Mujer (en 好, 妈, 姐)'], ['子', 'zǐ', 'Niño (en 字, 学, 好)', '👶'],
+            ['氵', 'shuǐ', 'Agua (en 河, 洗, 没)', '💧', '水'], ['木', 'mù', 'Árbol (en 林, 本, 桌)', '🌳'],
+            ['日', 'rì', 'Sol, día (en 是, 明, 早)', '☀️'], ['忄', 'xīn', 'Corazón (en 忙, 怕, 快)', '❤️', '心'],
+            ['讠', 'yán', 'Palabra (en 说, 谢, 请)', '💬', '言'], ['艹', 'cǎo', 'Hierba (en 茶, 菜, 苹)', '🌿', '草'],
+          ],
+        },
       ],
     },
     {
-      title: 'Saludos',
-      icon: '👋',
-      items: [
-        { t: '你好', r: 'nǐ hǎo', es: 'Hola' },
-        { t: '谢谢', r: 'xièxie', es: 'Gracias' },
-        { t: '不客气', r: 'bú kèqi', es: 'De nada' },
-        { t: '对不起', r: 'duìbuqǐ', es: 'Lo siento' },
-        { t: '再见', r: 'zàijiàn', es: 'Adiós' },
-        { t: '是', r: 'shì', es: 'Sí / ser' },
-        { t: '不是', r: 'bú shì', es: 'No (no es)' },
-        { t: '早上好', r: 'zǎoshang hǎo', es: 'Buenos días' },
+      title: 'Primeras conversaciones',
+      units: [
+        {
+          title: 'Saludos', icon: '👋',
+          note: {
+            text: '你好 es una expresión fija ("hola"). En cambio, 你好吗？ es una pregunta de verdad: "¿estás bien?". Se responde con 我很好.',
+            ex: [['你好吗？', 'nǐ hǎo ma?', '¿Estás bien?'], ['我很好，你呢？', 'wǒ hěn hǎo, nǐ ne?', 'Muy bien, ¿y tú?']],
+          },
+          items: [
+            ['你好', 'nǐ hǎo', 'Hola'], ['你好吗？', 'nǐ hǎo ma?', '¿Estás bien?'], ['我很好', 'wǒ hěn hǎo', 'Estoy muy bien'],
+            ['你呢？', 'nǐ ne?', '¿Y tú?'], ['谢谢', 'xièxie', 'Gracias'], ['不客气', 'bú kèqi', 'De nada'],
+            ['对不起', 'duìbuqǐ', 'Lo siento'], ['没关系', 'méi guānxi', 'No pasa nada'], ['再见', 'zàijiàn', 'Adiós'],
+            ['早上好', 'zǎoshang hǎo', 'Buenos días', '🌅'],
+          ],
+          s: [['我|也|很|好', 'Yo también estoy bien'], ['你|好|吗？', '¿Estás bien?'], ['谢谢，|再见', 'Gracias, adiós']],
+        },
+        {
+          title: 'Yo, tú y el verbo ser', icon: '我',
+          note: {
+            text: 'El orden es sujeto + verbo + objeto, como en español. Para preguntar sí/no, añade 吗 al final. Para negar, pon 不 delante del verbo; ante un 4.º tono se pronuncia bú: 不是 bú shì.',
+            ex: [['我是学生', 'wǒ shì xuésheng', 'Soy estudiante'], ['你是老师吗？', 'nǐ shì lǎoshī ma?', '¿Eres profesor?']],
+          },
+          items: [
+            ['我', 'wǒ', 'Yo'], ['你', 'nǐ', 'Tú'], ['他', 'tā', 'Él'], ['她', 'tā', 'Ella'], ['我们', 'wǒmen', 'Nosotros/as'],
+            ['是', 'shì', 'Ser'], ['也', 'yě', 'También'], ['不', 'bù', 'No (delante del verbo)'],
+            ['学生', 'xuésheng', 'Estudiante', '🎒'], ['老师', 'lǎoshī', 'Profesor/a', '🧑‍🏫'],
+          ],
+          s: [['我|是|学生', 'Soy estudiante'], ['你|也|是|学生|吗？', '¿Tú también eres estudiante?'], ['我|不|是|老师', 'No soy profesor/a'], ['她|是|老师', 'Ella es profesora']],
+        },
+        {
+          title: 'Países y nacionalidades', icon: '🌍',
+          note: {
+            text: 'Para la nacionalidad basta con añadir 人 (persona) al país: 中国 China → 中国人 chino/a. 呢 al final pregunta "¿y…?" sin repetir la frase.',
+            ex: [['你是哪国人？', 'nǐ shì nǎ guó rén?', '¿De qué país eres?']],
+          },
+          items: [
+            ['中国', 'Zhōngguó', 'China'], ['中国人', 'Zhōngguórén', 'Chino/a'], ['西班牙', 'Xībānyá', 'España'],
+            ['西班牙人', 'Xībānyárén', 'Español/a'], ['日本人', 'Rìběnrén', 'Japonés/a'], ['法国人', 'Fǎguórén', 'Francés/a'],
+            ['美国人', 'Měiguórén', 'Estadounidense'], ['英国人', 'Yīngguórén', 'Inglés/a'], ['哪国人', 'nǎ guó rén', '¿De qué país?'],
+            ['呢', 'ne', '¿Y…? (partícula)'],
+          ],
+          s: [['你|是|哪国人？', '¿De qué país eres?'], ['我|是|西班牙人', 'Soy español/a'], ['他|是|中国人，|你|呢？', 'Él es chino, ¿y tú?']],
+        },
+        {
+          title: 'Presentarse', icon: '🤝',
+          note: {
+            text: '姓 es para el apellido y 叫 para el nombre. En chino el apellido va primero: 林可心 = Lin (apellido) + Kexin (nombre). Para preguntar el apellido con respeto: 您贵姓？',
+            ex: [['我姓林，叫可心', 'wǒ xìng Lín, jiào Kěxīn', 'Me apellido Lin y me llamo Kexin'], ['认识你很高兴', 'rènshi nǐ hěn gāoxìng', 'Encantado de conocerte']],
+          },
+          items: [
+            ['姓', 'xìng', 'Apellidarse; apellido'], ['叫', 'jiào', 'Llamarse'], ['名字', 'míngzi', 'Nombre'], ['什么', 'shénme', 'Qué'],
+            ['您', 'nín', 'Usted'], ['您贵姓？', 'nín guì xìng?', '¿Cuál es su apellido?'], ['认识', 'rènshi', 'Conocer (a alguien)'],
+            ['高兴', 'gāoxìng', 'Contento/a', '😊'], ['请问', 'qǐngwèn', 'Disculpe (para preguntar)'], ['朋友', 'péngyou', 'Amigo/a', '🤝'],
+            ['的', 'de', 'Partícula posesiva (我的 = mío)'], ['欢迎', 'huānyíng', '¡Bienvenido/a!'],
+          ],
+          s: [['你|叫|什么|名字？', '¿Cómo te llamas?'], ['我|姓|林', 'Me apellido Lin'], ['认识|你|很|高兴', 'Encantado de conocerte'], ['他|是|我|的|朋友', 'Él es mi amigo']],
+        },
+        {
+          title: 'Bebidas: querer y dar', icon: '☕',
+          note: {
+            text: '吧 al final suaviza o propone algo: 我们喝茶吧 = "tomemos té, ¿vale?". 都 ("todos") va siempre antes del verbo.',
+            ex: [['我们都喝茶吧', 'wǒmen dōu hē chá ba', 'Tomemos todos té']],
+          },
+          items: [
+            ['要', 'yào', 'Querer'], ['喝', 'hē', 'Beber'], ['咖啡', 'kāfēi', 'Café', '☕'], ['茶', 'chá', 'Té', '🍵'],
+            ['水', 'shuǐ', 'Agua', '💧'], ['啤酒', 'píjiǔ', 'Cerveza', '🍺'], ['给', 'gěi', 'Dar'], ['吧', 'ba', 'Partícula de propuesta (¿vale?)'],
+            ['都', 'dōu', 'Todos'], ['好', 'hǎo', 'Bien / vale', '👍'],
+          ],
+          s: [['我|要|喝|茶', 'Quiero beber té'], ['你|要|咖啡|吗？', '¿Quieres café?'], ['我们|都|喝|茶|吧', 'Tomemos todos té'], ['给|我|水|吧', 'Dame agua']],
+        },
+        {
+          title: 'Describir con 很', icon: '🐼',
+          note: {
+            text: 'Con adjetivos no se usa 是: se dice 我很忙 ("estoy ocupado"). 很 muchas veces solo une, sin significar "muy". Pregunta: 你忙吗？ Negación: 我不忙.',
+            ex: [['我很忙', 'wǒ hěn máng', 'Estoy ocupado/a'], ['他不高', 'tā bù gāo', 'Él no es alto']],
+          },
+          items: [
+            ['很', 'hěn', 'Muy (o simple enlace)'], ['忙', 'máng', 'Ocupado/a'], ['高', 'gāo', 'Alto/a'], ['贵', 'guì', 'Caro/a', '💸'],
+            ['好吃', 'hǎochī', 'Rico, sabroso', '😋'], ['可爱', 'kě’ài', 'Adorable', '🐼'], ['这个', 'zhège', 'Esto / este'],
+            ['那个', 'nàge', 'Eso / aquel'], ['大', 'dà', 'Grande'], ['小', 'xiǎo', 'Pequeño'],
+          ],
+          s: [['我|很|忙', 'Estoy ocupado/a'], ['这个|很|贵', 'Esto es caro'], ['他|不|高', 'Él no es alto'], ['那个|很|可爱', 'Eso es adorable']],
+        },
+        {
+          title: 'Gustos', icon: '🏮',
+          note: { text: '喜欢 ("gustar") funciona como en inglés: quien siente el gusto es el sujeto. 我喜欢茶 = "me gusta el té". Se puede poner un verbo detrás: 我喜欢喝茶.' },
+          items: [
+            ['喜欢', 'xǐhuan', 'Gustar', '❤️'], ['文化', 'wénhuà', 'Cultura', '🏮'], ['中文', 'Zhōngwén', 'Idioma chino'],
+            ['学习', 'xuéxí', 'Estudiar', '✏️'], ['所以', 'suǒyǐ', 'Por eso'], ['常常', 'chángcháng', 'A menudo'],
+            ['一起', 'yìqǐ', 'Juntos/as'], ['大家', 'dàjiā', 'Todo el mundo'], ['和', 'hé', 'Y / con'], ['看', 'kàn', 'Mirar, ver, leer', '👀'],
+          ],
+          s: [['我|喜欢|中国|文化', 'Me gusta la cultura china'], ['我们|常常|一起|喝茶', 'A menudo tomamos té juntos'], ['所以|我|学习|中文', 'Por eso estudio chino'], ['你|喜欢|喝|咖啡|吗？', '¿Te gusta el café?']],
+        },
       ],
     },
     {
-      title: 'Números',
-      icon: '3',
-      items: [
-        { t: '一', r: 'yī', es: '1' },
-        { t: '二', r: 'èr', es: '2' },
-        { t: '三', r: 'sān', es: '3' },
-        { t: '四', r: 'sì', es: '4' },
-        { t: '五', r: 'wǔ', es: '5' },
-        { t: '六', r: 'liù', es: '6' },
-        { t: '七', r: 'qī', es: '7' },
-        { t: '八', r: 'bā', es: '8' },
-        { t: '九', r: 'jiǔ', es: '9' },
-        { t: '十', r: 'shí', es: '10' },
-      ],
-    },
-    {
-      title: 'Comida',
-      icon: '🥟',
-      items: [
-        { t: '水', r: 'shuǐ', es: 'Agua' },
-        { t: '米饭', r: 'mǐfàn', es: 'Arroz (cocido)' },
-        { t: '茶', r: 'chá', es: 'Té' },
-        { t: '面条', r: 'miàntiáo', es: 'Fideos' },
-        { t: '饺子', r: 'jiǎozi', es: 'Empanadillas (jiaozi)' },
-        { t: '苹果', r: 'píngguǒ', es: 'Manzana' },
-        { t: '鸡蛋', r: 'jīdàn', es: 'Huevo' },
-        { t: '咖啡', r: 'kāfēi', es: 'Café' },
-      ],
-    },
-    {
-      title: 'Familia y gente',
-      icon: '👪',
-      items: [
-        { t: '妈妈', r: 'māma', es: 'Mamá' },
-        { t: '爸爸', r: 'bàba', es: 'Papá' },
-        { t: '哥哥', r: 'gēge', es: 'Hermano mayor' },
-        { t: '姐姐', r: 'jiějie', es: 'Hermana mayor' },
-        { t: '弟弟', r: 'dìdi', es: 'Hermano menor' },
-        { t: '妹妹', r: 'mèimei', es: 'Hermana menor' },
-        { t: '朋友', r: 'péngyou', es: 'Amigo/a' },
-        { t: '我', r: 'wǒ', es: 'Yo' },
-      ],
-    },
-    {
-      title: 'Frases útiles',
-      icon: '💬',
-      items: [
-        { t: '多少钱?', r: 'duōshao qián?', es: '¿Cuánto cuesta?' },
-        { t: '洗手间在哪儿?', r: 'xǐshǒujiān zài nǎr?', es: '¿Dónde está el baño?' },
-        { t: '我不知道', r: 'wǒ bù zhīdào', es: 'No lo sé' },
-        { t: '我听不懂', r: 'wǒ tīng bu dǒng', es: 'No entiendo (lo que oigo)' },
-        { t: '好吃', r: 'hǎochī', es: 'Está rico' },
-        { t: '我爱你', r: 'wǒ ài nǐ', es: 'Te quiero' },
-        { t: '没关系', r: 'méi guānxi', es: 'No pasa nada' },
-        { t: '请慢一点说', r: 'qǐng màn yìdiǎn shuō', es: 'Habla más despacio, por favor' },
+      title: 'La vida diaria',
+      units: [
+        {
+          title: 'Números', icon: '3',
+          note: {
+            text: 'Los números se construyen como piezas: 11 = 十一 (diez-uno), 20 = 二十 (dos-diez), 35 = 三十五. Para "dos cosas" se usa 两, no 二: 两个人.',
+            ex: [['我二十岁', 'wǒ èrshí suì', 'Tengo 20 años']],
+          },
+          items: [
+            ['零', 'líng', '0'], ['一', 'yī', '1'], ['二', 'èr', '2'], ['三', 'sān', '3'], ['四', 'sì', '4'], ['五', 'wǔ', '5'],
+            ['六', 'liù', '6'], ['七', 'qī', '7'], ['八', 'bā', '8'], ['九', 'jiǔ', '9'], ['十', 'shí', '10'], ['百', 'bǎi', '100'],
+            ['两', 'liǎng', 'Dos (con clasificador)'], ['岁', 'suì', 'Años (de edad)'],
+          ],
+          s: [['我|二十|岁', 'Tengo 20 años'], ['两|个|人', 'Dos personas']],
+        },
+        {
+          title: 'La familia', icon: '👪',
+          note: {
+            text: 'Entre un número y un sustantivo va un clasificador: 一个哥哥, "un hermano mayor". 个 es el más común. La negación de 有 ("tener") es 没有, nunca 不有.',
+            ex: [['你家有几个人？', 'nǐ jiā yǒu jǐ ge rén?', '¿Cuántos sois en tu familia?']],
+          },
+          items: [
+            ['家', 'jiā', 'Familia / casa', '🏠'], ['爸爸', 'bàba', 'Papá'], ['妈妈', 'māma', 'Mamá'], ['哥哥', 'gēge', 'Hermano mayor'],
+            ['姐姐', 'jiějie', 'Hermana mayor'], ['弟弟', 'dìdi', 'Hermano menor'], ['妹妹', 'mèimei', 'Hermana menor'],
+            ['女儿', 'nǚ’ér', 'Hija'], ['儿子', 'érzi', 'Hijo'], ['有', 'yǒu', 'Tener, haber'], ['没有', 'méiyǒu', 'No tener'],
+            ['几', 'jǐ', '¿Cuántos? (pocos)'], ['个', 'gè', 'Clasificador general'],
+          ],
+          s: [['你|家|有|几|个|人？', '¿Cuántos sois en tu familia?'], ['我|有|一|个|哥哥', 'Tengo un hermano mayor'], ['我|没有|妹妹', 'No tengo hermana menor'], ['我|家|有|四|个|人', 'En mi familia somos cuatro']],
+        },
+        {
+          title: 'Trabajos', icon: '💼',
+          note: { text: '在 + lugar va delante del verbo: 我在公司工作 = "trabajo en una empresa". Para preguntar la profesión: 你做什么工作？' },
+          items: [
+            ['工作', 'gōngzuò', 'Trabajo; trabajar', '💼'], ['做', 'zuò', 'Hacer'], ['医生', 'yīshēng', 'Médico/a', '🩺'],
+            ['记者', 'jìzhě', 'Periodista', '📰'], ['大学生', 'dàxuésheng', 'Universitario/a', '🎓'], ['大学', 'dàxué', 'Universidad'],
+            ['学校', 'xuéxiào', 'Escuela', '🏫'], ['公司', 'gōngsī', 'Empresa', '🏢'], ['在', 'zài', 'En (lugar)'],
+          ],
+          s: [['你|妈妈|做|什么|工作？', '¿En qué trabaja tu madre?'], ['我|妈妈|是|医生', 'Mi madre es médica'], ['我|在|公司|工作', 'Trabajo en una empresa']],
+        },
+        {
+          title: 'En la cafetería', icon: '🧋',
+          note: {
+            text: 'Las bebidas se cuentan con clasificadores: 一杯茶 (una taza de té), 一瓶水 (una botella de agua). 一 cambia de tono: yì delante de 1.º, 2.º y 3.º tono (一杯 yì bēi) y yí delante del 4.º (一个 yí ge).',
+          },
+          items: [
+            ['咖啡馆', 'kāfēiguǎn', 'Cafetería', '☕'], ['哪儿', 'nǎr', '¿Dónde?'], ['这儿', 'zhèr', 'Aquí'], ['那儿', 'nàr', 'Allí'],
+            ['在', 'zài', 'Estar (en un lugar)'], ['杯', 'bēi', 'Taza, vaso (clasificador)', '🥛'], ['瓶', 'píng', 'Botella (clasificador)', '🍾'],
+            ['楼上', 'lóushàng', 'El piso de arriba'], ['来晚了', 'lái wǎn le', 'Llegar tarde'], ['请', 'qǐng', 'Por favor'],
+          ],
+          s: [['你|在|哪儿？', '¿Dónde estás?'], ['我|在|咖啡馆', 'Estoy en la cafetería'], ['请|给|我|一|杯|水', 'Un vaso de agua, por favor'], ['对不起，|我|来晚了', 'Perdón, llego tarde']],
+        },
+        {
+          title: 'Días y fechas', icon: '📅',
+          note: {
+            text: 'Días: 星期 + número (星期一 lunes … 星期六 sábado), pero el domingo es 星期天. Meses: número + 月 (一月 enero). Fecha: mes + día + 号: 五月三号 = 3 de mayo.',
+            ex: [['今天星期几？', 'jīntiān xīngqī jǐ?', '¿Qué día es hoy?']],
+          },
+          items: [
+            ['今天', 'jīntiān', 'Hoy'], ['明天', 'míngtiān', 'Mañana'], ['昨天', 'zuótiān', 'Ayer'], ['星期一', 'xīngqīyī', 'Lunes'],
+            ['星期五', 'xīngqīwǔ', 'Viernes'], ['星期天', 'xīngqītiān', 'Domingo'], ['星期几', 'xīngqī jǐ', '¿Qué día de la semana?'],
+            ['月', 'yuè', 'Mes; luna', '🌙'], ['号', 'hào', 'Día (de una fecha)'], ['生日', 'shēngrì', 'Cumpleaños', '🎂'],
+            ['晚上', 'wǎnshang', 'Noche', '🌃'], ['有空', 'yǒukòng', 'Tener tiempo libre'],
+          ],
+          s: [['今天|星期几？', '¿Qué día es hoy?'], ['明天|是|我|的|生日', 'Mañana es mi cumpleaños'], ['你|晚上|有空|吗？', '¿Tienes tiempo libre esta noche?']],
+        },
+        {
+          title: 'Comer e invitar', icon: '🥟',
+          note: { text: '请 también significa "invitar": 我请你吃晚饭 = "te invito a cenar". Para "¿por qué?" se usa 为什么 y para responder, 因为 ("porque").' },
+          items: [
+            ['吃', 'chī', 'Comer', '🍴'], ['晚饭', 'wǎnfàn', 'Cena'], ['菜', 'cài', 'Plato, comida'], ['米饭', 'mǐfàn', 'Arroz', '🍚'],
+            ['饺子', 'jiǎozi', 'Empanadillas (jiaozi)', '🥟'], ['面条', 'miàntiáo', 'Fideos', '🍜'], ['苹果', 'píngguǒ', 'Manzana', '🍎'],
+            ['鸡蛋', 'jīdàn', 'Huevo', '🥚'], ['为什么', 'wèishénme', '¿Por qué?'], ['因为', 'yīnwèi', 'Porque'],
+          ],
+          s: [['我|请|你|吃|晚饭', 'Te invito a cenar'], ['你|为什么|不|吃？', '¿Por qué no comes?'], ['因为|我|很|忙', 'Porque estoy ocupado/a'], ['我|喜欢|吃|饺子', 'Me gusta comer jiaozi']],
+        },
+        {
+          title: 'Escuela y horas', icon: '🕑',
+          note: {
+            text: 'Orden fijo en chino: sujeto + cuándo + dónde + acción. 我两点在学校等你 = "te espero (a las dos) (en la escuela)". 点 indica la hora en punto.',
+            ex: [['我两点在学校等你', 'wǒ liǎng diǎn zài xuéxiào děng nǐ', 'Te espero en la escuela a las dos']],
+          },
+          items: [
+            ['去', 'qù', 'Ir'], ['图书馆', 'túshūguǎn', 'Biblioteca', '📚'], ['等', 'děng', 'Esperar'], ['点', 'diǎn', 'Hora (en punto)'],
+            ['两点', 'liǎng diǎn', 'Las dos', '🕑'], ['中午', 'zhōngwǔ', 'Mediodía'], ['考试', 'kǎoshì', 'Examen', '📝'],
+            ['知道', 'zhīdào', 'Saber'], ['说', 'shuō', 'Hablar, decir', '🗣️'], ['上课', 'shàngkè', 'Ir a clase'], ['有意思', 'yǒu yìsi', 'Interesante'],
+          ],
+          s: [['我|两点|在|学校|等|你', 'Te espero en la escuela a las dos'], ['明天|有|考试', 'Mañana hay examen'], ['中文|很|有意思', 'El chino es interesante'], ['你|去|图书馆|吗？', '¿Vas a la biblioteca?']],
+        },
+        {
+          title: 'Frases útiles', icon: '💬',
+          items: [
+            ['多少钱？', 'duōshao qián?', '¿Cuánto cuesta?', '💰'], ['洗手间在哪儿？', 'xǐshǒujiān zài nǎr?', '¿Dónde está el baño?', '🚻'],
+            ['我不知道', 'wǒ bù zhīdào', 'No lo sé'], ['我听不懂', 'wǒ tīng bu dǒng', 'No entiendo (lo que oigo)'],
+            ['我爱你', 'wǒ ài nǐ', 'Te quiero', '❤️'], ['生日快乐', 'shēngrì kuàilè', '¡Feliz cumpleaños!', '🎉'],
+            ['请慢一点说', 'qǐng màn yìdiǎn shuō', 'Habla más despacio, por favor'], ['加油', 'jiāyóu', '¡Ánimo!', '💪'],
+          ],
+          s: [['请|慢|一点|说', 'Habla más despacio, por favor'], ['我|听|不|懂', 'No entiendo']],
+        },
       ],
     },
   ],

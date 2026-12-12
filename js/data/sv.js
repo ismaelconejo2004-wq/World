@@ -1,96 +1,236 @@
-// Sueco. `r` es una guía de pronunciación aproximada para hispanohablantes.
+// Sueco. Progresión basada en "Teach Yourself Swedish" (R. J. McClean): sonidos, sustantivos en/ett,
+// artículo final, plurales, pronombres, adjetivos, colores, verbos, días, la hora y orden de palabras.
+// Vocabulario actualizado al sueco actual.
+// Palabra: [sueco, pronunciación aproximada, significado, dibujo?, voz?]  · Color: dibujo '#rrggbb'
+// Frase:   ['trozo|trozo', 'traducción']
 export default {
   id: 'sv',
   name: 'Sueco',
   native: 'Svenska',
   glyph: 'Å',
   voice: 'sv-SE',
-  units: [
+  join: ' ',
+  levels: [
     {
-      title: 'Sonidos nuevos',
-      icon: 'ö',
-      hint: 'Sueco usa tres letras extra: å, ä y ö. Escucha cada palabra de ejemplo.',
-      items: [
-        { t: 'år', r: 'oor', es: 'Año (å ≈ "o" larga)' },
-        { t: 'äpple', r: 'é-ple', es: 'Manzana (ä ≈ "e" abierta)' },
-        { t: 'öga', r: 'œ-ga', es: 'Ojo (ö ≈ "e" con labios redondos)' },
-        { t: 'hus', r: 'jʉs', es: 'Casa (u ≈ entre "u" e "i")' },
-        { t: 'ny', r: 'ny', es: 'Nuevo (y ≈ "i" con labios redondos)' },
-        { t: 'sju', r: 'shʉ', es: 'Siete (sj ≈ "sh" soplada)' },
-        { t: 'tjugo', r: 'chú-go', es: 'Veinte (tj ≈ "ch" suave)' },
-        { t: 'kyrka', r: 'chýr-ka', es: 'Iglesia (k ante y/i/e ≈ "ch" suave)' },
+      title: 'Los sonidos',
+      units: [
+        {
+          title: 'Vocales', icon: 'ö',
+          note: { text: 'El sueco tiene 9 vocales: a, e, i, o, u, y, å, ä, ö. Cada una puede ser larga o corta: es larga si le sigue una sola consonante (glad) y corta si le siguen dos (katt). La o larga suena casi como "u".' },
+          items: [
+            ['glad', 'glaad', 'Contento/a (a larga)', '😊'], ['år', 'oor', 'Año (å ≈ "o" larga)', '📆'],
+            ['äpple', 'é-ple', 'Manzana (ä ≈ "e" abierta)', '🍎'], ['öga', 'œ-ga', 'Ojo (ö ≈ "e" con labios redondos)', '👁️'],
+            ['hus', 'huus', 'Casa (u ≈ entre "u" e "i")', '🏠'], ['ny', 'nyy', 'Nuevo (y ≈ "i" con labios redondos)', '✨'],
+            ['sol', 'suul', 'Sol (o larga ≈ "u")', '☀️'], ['vin', 'viin', 'Vino (i larga)', '🍷'],
+          ],
+        },
+        {
+          title: 'Consonantes especiales', icon: 'sj',
+          note: { text: 'K, g y sk se suavizan delante de las vocales "frontales" e, i, y, ä, ö: kyrka suena "chyrka", göra suena "yöra". Sj, stj, skj y rs dan un sonido parecido a "sh".' },
+          items: [
+            ['sju', 'shuu', 'Siete (sj ≈ "sh" soplada)'], ['tjugo', 'chú-go', 'Veinte (tj ≈ "ch" suave)'],
+            ['kyrka', 'chýr-ka', 'Iglesia (k ante y ≈ "ch")', '⛪'], ['göra', 'yœ́-ra', 'Hacer (g ante ö ≈ "y")'],
+            ['skön', 'shœn', 'Agradable (sk ante ö ≈ "sh")'], ['stjärna', 'shǽr-na', 'Estrella (stj ≈ "sh")', '⭐'],
+            ['först', 'fœsht', 'Primero (rs ≈ "sh")', '🥇'], ['hej', 'hei', 'Hola (j ≈ "i")', '👋'],
+          ],
+        },
       ],
     },
     {
-      title: 'Saludos',
-      icon: '👋',
-      items: [
-        { t: 'hej', r: 'jei', es: 'Hola' },
-        { t: 'tack', r: 'tak', es: 'Gracias' },
-        { t: 'ja', r: 'ia', es: 'Sí' },
-        { t: 'nej', r: 'nei', es: 'No' },
-        { t: 'förlåt', r: 'fœr-lóot', es: 'Perdón / lo siento' },
-        { t: 'hej då', r: 'jei doo', es: 'Adiós' },
-        { t: 'god morgon', r: 'gu mó-ron', es: 'Buenos días' },
-        { t: 'varsågod', r: 'va-sho-gúd', es: 'De nada / aquí tienes' },
+      title: 'Primeros pasos',
+      units: [
+        {
+          title: 'Saludos', icon: '👋',
+          note: { text: 'En Suecia se tutea a casi todo el mundo, incluso a jefes y desconocidos. "Tack" (gracias) se usa muchísimo: al pedir, al recibir y al despedirse.' },
+          items: [
+            ['hej', 'hei', 'Hola'], ['tack', 'tak', 'Gracias'], ['ja', 'ia', 'Sí'], ['nej', 'nei', 'No'],
+            ['förlåt', 'fœr-lóot', 'Perdón / lo siento'], ['hej då', 'hei doo', 'Adiós'], ['god morgon', 'gu mó-ron', 'Buenos días', '🌅'],
+            ['varsågod', 'va-sho-gúud', 'De nada / aquí tienes'], ['Hur mår du?', 'hur moor du?', '¿Cómo estás?'], ['bra', 'braa', 'Bien', '👍'],
+          ],
+          s: [['Hej!|Hur|mår|du?', '¡Hola! ¿Cómo estás?'], ['Bra,|tack', 'Bien, gracias'], ['Hej|då!', '¡Adiós!']],
+        },
+        {
+          title: 'Presentarse', icon: '🙋',
+          note: {
+            text: 'Para presentarte: "Jag heter…" (me llamo…). Los nombres de idiomas van en minúscula: svenska, spanska, engelska.',
+            ex: [['Jag heter Ana', 'ia hé-ter Ana', 'Me llamo Ana'], ['Var kommer du ifrån?', 'var kó-mer du i-fróon?', '¿De dónde eres?']],
+          },
+          items: [
+            ['Jag heter…', 'ia hé-ter', 'Me llamo…'], ['Vad heter du?', 'va hé-ter du?', '¿Cómo te llamas?'],
+            ['Jag kommer från Spanien', 'ia kó-mer fron spáa-ni-en', 'Soy de España'], ['Var kommer du ifrån?', 'var kó-mer du i-fróon?', '¿De dónde eres?'],
+            ['Trevligt att träffas', 'trév-ligt at tré-fas', 'Encantado/a de conocerte'], ['Jag talar spanska', 'ia táa-lar spáns-ka', 'Hablo español'],
+            ['Talar du engelska?', 'táa-lar du éng-els-ka?', '¿Hablas inglés?'], ['lite', 'lí-te', 'Un poco'], ['svenska', 'svéns-ka', 'Sueco (idioma)'],
+          ],
+          s: [['Jag|heter|Erik', 'Me llamo Erik'], ['Jag|kommer|från|Spanien', 'Soy de España'], ['Jag|talar|lite|svenska', 'Hablo un poco de sueco'], ['Vad|heter|du?', '¿Cómo te llamas?']],
+        },
+        {
+          title: 'Pronombres, ser y tener', icon: '🧑',
+          note: {
+            text: 'Los verbos no cambian con la persona: jag är, du är, hon är… (är = soy, eres, es). Lo mismo con "har" (tengo, tienes…). "De" (ellos) se pronuncia "dom".',
+            ex: [['Hon har en katt', 'hun har en kat', 'Ella tiene un gato']],
+          },
+          items: [
+            ['jag', 'iaa', 'Yo'], ['du', 'duu', 'Tú'], ['han', 'han', 'Él'], ['hon', 'hun', 'Ella'], ['vi', 'vii', 'Nosotros/as'],
+            ['ni', 'nii', 'Vosotros/as'], ['de', 'dom', 'Ellos/as'], ['är', 'eer', 'Soy / eres / es…'], ['har', 'haar', 'Tengo / tienes / tiene…'],
+            ['student', 'stu-dént', 'Estudiante', '🎒'],
+          ],
+          s: [['Jag|är|student', 'Soy estudiante'], ['Hon|har|en|katt', 'Ella tiene un gato'], ['Vi|är|här', 'Estamos aquí'], ['De|har|tid', 'Ellos tienen tiempo']],
+        },
+        {
+          title: 'En y ett', icon: '🐱',
+          note: {
+            text: 'Cada sustantivo es "en" (común; la mayoría) o "ett" (neutro). No hay regla fija: apréndelo junto a la palabra, como en español aprendes "el" o "la".',
+            ex: [['en bok', 'en buuk', 'Un libro'], ['ett hus', 'et huus', 'Una casa']],
+          },
+          items: [
+            ['en bok', 'en buuk', 'Un libro', '📕'], ['en katt', 'en kat', 'Un gato', '🐱'], ['en hund', 'en hund', 'Un perro', '🐶'],
+            ['en bil', 'en biil', 'Un coche', '🚗'], ['en stol', 'en stuul', 'Una silla', '🪑'], ['ett hus', 'et huus', 'Una casa', '🏠'],
+            ['ett äpple', 'et é-ple', 'Una manzana', '🍎'], ['ett barn', 'et baarn', 'Un niño/a', '🧒'], ['ett bord', 'et buurd', 'Una mesa'],
+          ],
+          s: [['Jag|har|en|hund', 'Tengo un perro'], ['Det|är|ett|hus', 'Es una casa'], ['Det|är|en|bil', 'Es un coche']],
+        },
+        {
+          title: 'El artículo va al final', icon: '📕',
+          note: {
+            text: '"El/la" se pega al final de la palabra: en bok → boken (el libro), ett hus → huset (la casa). Si la palabra acaba en vocal solo se añade -n o -t: ett äpple → äpplet.',
+            ex: [['en katt → katten', 'kat → ká-ten', 'Un gato → el gato']],
+          },
+          items: [
+            ['boken', 'búu-ken', 'El libro', '📕'], ['katten', 'ká-ten', 'El gato', '🐱'], ['hunden', 'hún-den', 'El perro', '🐶'],
+            ['bilen', 'bíi-len', 'El coche', '🚗'], ['huset', 'húu-set', 'La casa', '🏠'], ['äpplet', 'é-plet', 'La manzana', '🍎'],
+            ['barnet', 'báar-net', 'El niño/a', '🧒'], ['bordet', 'búur-det', 'La mesa'],
+          ],
+          s: [['Boken|är|ny', 'El libro es nuevo'], ['Var|är|katten?', '¿Dónde está el gato?'], ['Huset|är|här', 'La casa está aquí']],
+        },
+        {
+          title: 'Números', icon: '3',
+          note: { text: 'Del 13 al 19 acaban en -ton (tretton, fjorton…) y las decenas en -tio o -ti (trettio, fyrtio). Ojo: "sju" (7) y "tjugo" (20) usan los sonidos "sh" y "ch" suaves.' },
+          items: [
+            ['noll', 'nol', '0'], ['ett', 'et', '1'], ['två', 'tvoo', '2'], ['tre', 'tree', '3'], ['fyra', 'fýy-ra', '4'],
+            ['fem', 'fem', '5'], ['sex', 'seks', '6'], ['sju', 'shuu', '7'], ['åtta', 'ó-ta', '8'], ['nio', 'níi-o', '9'],
+            ['tio', 'tíi-o', '10'], ['tjugo', 'chú-go', '20'], ['hundra', 'hún-dra', '100'],
+          ],
+          s: [['Jag|är|tjugo|år', 'Tengo veinte años'], ['Jag|har|två|barn', 'Tengo dos hijos']],
+        },
       ],
     },
     {
-      title: 'Números',
-      icon: '3',
-      items: [
-        { t: 'ett', r: 'et', es: '1' },
-        { t: 'två', r: 'tvoo', es: '2' },
-        { t: 'tre', r: 'tre', es: '3' },
-        { t: 'fyra', r: 'fý-ra', es: '4' },
-        { t: 'fem', r: 'fem', es: '5' },
-        { t: 'sex', r: 'seks', es: '6' },
-        { t: 'sju', r: 'shʉ', es: '7' },
-        { t: 'åtta', r: 'ó-ta', es: '8' },
-        { t: 'nio', r: 'ní-o', es: '9' },
-        { t: 'tio', r: 'tí-o', es: '10' },
-      ],
-    },
-    {
-      title: 'Comida',
-      icon: '🥐',
-      items: [
-        { t: 'vatten', r: 'vá-ten', es: 'Agua' },
-        { t: 'bröd', r: 'brœd', es: 'Pan' },
-        { t: 'kaffe', r: 'ká-fe', es: 'Café' },
-        { t: 'mjölk', r: 'miœlk', es: 'Leche' },
-        { t: 'ost', r: 'ust', es: 'Queso' },
-        { t: 'fisk', r: 'fisk', es: 'Pescado' },
-        { t: 'äpple', r: 'é-ple', es: 'Manzana' },
-        { t: 'kanelbulle', r: 'ka-nél-bu-le', es: 'Bollo de canela' },
-      ],
-    },
-    {
-      title: 'Familia y gente',
-      icon: '👪',
-      items: [
-        { t: 'mamma', r: 'má-ma', es: 'Mamá' },
-        { t: 'pappa', r: 'pá-pa', es: 'Papá' },
-        { t: 'bror', r: 'brur', es: 'Hermano' },
-        { t: 'syster', r: 'sýs-ter', es: 'Hermana' },
-        { t: 'vän', r: 'ven', es: 'Amigo/a' },
-        { t: 'barn', r: 'baarn', es: 'Niño / hijo' },
-        { t: 'mormor', r: 'mur-mur', es: 'Abuela (materna)' },
-        { t: 'farfar', r: 'far-far', es: 'Abuelo (paterno)' },
-      ],
-    },
-    {
-      title: 'Frases útiles',
-      icon: '💬',
-      items: [
-        { t: 'Vad kostar det?', r: 'vad kós-tar de?', es: '¿Cuánto cuesta?' },
-        { t: 'Var är toaletten?', r: 'var er tua-lé-ten?', es: '¿Dónde está el baño?' },
-        { t: 'Jag vet inte', r: 'ia vet ín-te', es: 'No lo sé' },
-        { t: 'Jag förstår inte', r: 'ia fœr-shtóor ín-te', es: 'No entiendo' },
-        { t: 'Det är gott', r: 'de er got', es: 'Está rico' },
-        { t: 'Jag älskar dig', r: 'ia él-skar dei', es: 'Te quiero' },
-        { t: 'Ska vi fika?', r: 'ska vi fí-ka?', es: '¿Tomamos un café? (fika)' },
-        { t: 'Kan du prata långsammare?', r: 'kan dʉ prá-ta long-sá-ma-re?', es: '¿Puedes hablar más despacio?' },
+      title: 'La vida diaria',
+      units: [
+        {
+          title: 'Comida y fika', icon: '🥐',
+          note: { text: 'Fika es la pausa para tomar café con algo dulce, casi una institución en Suecia. Para pedir: "Jag vill ha…" (quiero…) o simplemente la cosa + "tack".' },
+          items: [
+            ['vatten', 'vá-ten', 'Agua', '💧'], ['bröd', 'brœd', 'Pan', '🍞'], ['kaffe', 'ká-fe', 'Café', '☕'], ['mjölk', 'miœlk', 'Leche', '🥛'],
+            ['ost', 'ust', 'Queso', '🧀'], ['fisk', 'fisk', 'Pescado', '🐟'], ['kanelbulle', 'ka-néel-bu-le', 'Bollo de canela', '🥐'],
+            ['Jag vill ha…', 'ia vil haa', 'Quiero…'], ['en kopp', 'en kop', 'Una taza', '☕'], ['fika', 'fíi-ka', 'Pausa para café y dulce'],
+          ],
+          s: [['Jag|vill|ha|kaffe', 'Quiero café'], ['En|kanelbulle,|tack', 'Un bollo de canela, por favor'], ['Ska|vi|fika?', '¿Tomamos un café?']],
+        },
+        {
+          title: 'Plurales', icon: '🐶',
+          note: {
+            text: 'Hay varias terminaciones de plural: -or (en flicka → flickor), -ar (en bil → bilar), -er (en katt → katter), -n (ett äpple → äpplen). Muchas palabras "ett" no cambian (ett hus → två hus). Algunas cambian la vocal: en bok → böcker.',
+          },
+          items: [
+            ['böcker', 'bœ́-ker', 'Libros', '📚'], ['katter', 'ká-ter', 'Gatos', '🐱'], ['hundar', 'hún-dar', 'Perros', '🐶'],
+            ['bilar', 'bíi-lar', 'Coches', '🚗'], ['flickor', 'flí-kor', 'Chicas', '👧'], ['hus', 'huus', 'Casas (igual que en singular)', '🏘️'],
+            ['äpplen', 'é-plen', 'Manzanas', '🍎'], ['barn', 'baarn', 'Niños (igual que en singular)', '🧒'],
+          ],
+          s: [['Jag|har|två|katter', 'Tengo dos gatos'], ['Vi|har|tre|bilar', 'Tenemos tres coches'], ['Barnen|har|två|hundar', 'Los niños tienen dos perros']],
+        },
+        {
+          title: 'Adjetivos', icon: '🏡',
+          note: {
+            text: 'El adjetivo concuerda con el sustantivo: en stor bil (en), ett stort hus (ett: +t), stora bilar (plural: +a). "Bra" nunca cambia.',
+            ex: [['ett stort hus', 'et stuurt huus', 'Una casa grande']],
+          },
+          items: [
+            ['stor', 'stuur', 'Grande', '🐘'], ['liten', 'lí-ten', 'Pequeño', '🐭'], ['ny', 'nyy', 'Nuevo'], ['gammal', 'gá-mal', 'Viejo'],
+            ['bra', 'braa', 'Bueno, bien', '👍'], ['dyr', 'dyyr', 'Caro', '💸'], ['billig', 'bí-lig', 'Barato'], ['vacker', 'vá-ker', 'Bonito', '🌸'],
+            ['stort', 'stuurt', 'Grande (con "ett")'], ['nya', 'nýy-a', 'Nuevos (plural)'],
+          ],
+          s: [['Huset|är|stort', 'La casa es grande'], ['Det|är|en|ny|bil', 'Es un coche nuevo'], ['Katten|är|liten', 'El gato es pequeño']],
+        },
+        {
+          title: 'Colores', icon: '🎨',
+          note: { text: 'La bandera sueca es azul y amarilla: "blå och gul". Los colores son adjetivos y también concuerdan: en röd bil, ett rött hus.' },
+          items: [
+            ['röd', 'rœd', 'Rojo', '#C8102E'], ['blå', 'bloo', 'Azul', '#1F5FBF'], ['gul', 'guul', 'Amarillo', '#F2C230'],
+            ['grön', 'grœn', 'Verde', '#2E8B57'], ['vit', 'viit', 'Blanco', '#FFFFFF'], ['svart', 'svart', 'Negro', '#1A1A1A'],
+            ['brun', 'bruun', 'Marrón', '#7B4A2A'], ['grå', 'groo', 'Gris', '#8A8F98'], ['rosa', 'róo-sa', 'Rosa', '#F29CB7'],
+          ],
+          s: [['Bilen|är|röd', 'El coche es rojo'], ['Flaggan|är|blå|och|gul', 'La bandera es azul y amarilla']],
+        },
+        {
+          title: 'Verbos en presente', icon: '📖',
+          note: {
+            text: 'El presente acaba en -r y es igual para todas las personas: jag talar, du talar, vi talar. El infinitivo lleva "att": att tala (hablar).',
+            ex: [['Jag bor i Stockholm', 'ia buur i stók-holm', 'Vivo en Estocolmo']],
+          },
+          items: [
+            ['talar', 'táa-lar', 'Hablo / habla', '🗣️'], ['äter', 'ée-ter', 'Como / come', '🍴'], ['dricker', 'drí-ker', 'Bebo / bebe', '🥤'],
+            ['bor', 'buur', 'Vivo / vive', '🏠'], ['arbetar', 'ár-bee-tar', 'Trabajo / trabaja', '💼'], ['läser', 'lée-ser', 'Leo / lee', '📖'],
+            ['förstår', 'fœr-shtóor', 'Entiendo / entiende'], ['gillar', 'yí-lar', 'Me gusta / le gusta', '❤️'], ['i', 'ii', 'En (lugar)'],
+          ],
+          s: [['Jag|bor|i|Stockholm', 'Vivo en Estocolmo'], ['Vi|äter|fisk', 'Comemos pescado'], ['Hon|läser|en|bok', 'Ella lee un libro'], ['Jag|gillar|kaffe', 'Me gusta el café']],
+        },
+        {
+          title: 'Días de la semana', icon: '📅',
+          note: {
+            text: 'Regla del verbo en segundo lugar: si la frase empieza con otra cosa (por ejemplo "idag"), el verbo va antes del sujeto. Idag är det fredag, nunca "Idag det är".',
+            ex: [['Idag är det fredag', 'i-dáag er de frée-dag', 'Hoy es viernes']],
+          },
+          items: [
+            ['måndag', 'món-dag', 'Lunes'], ['tisdag', 'tíis-dag', 'Martes'], ['onsdag', 'úns-dag', 'Miércoles'],
+            ['torsdag', 'túursh-dag', 'Jueves'], ['fredag', 'frée-dag', 'Viernes'], ['lördag', 'lœ́r-dag', 'Sábado'],
+            ['söndag', 'sœ́n-dag', 'Domingo'], ['idag', 'i-dáag', 'Hoy'], ['imorgon', 'i-mó-ron', 'Mañana'], ['igår', 'i-góor', 'Ayer'],
+          ],
+          s: [['Idag|är|det|fredag', 'Hoy es viernes'], ['Vi|ses|imorgon', 'Nos vemos mañana'], ['Igår|var|det|söndag', 'Ayer fue domingo']],
+        },
+        {
+          title: 'La hora', icon: '🕞',
+          note: {
+            text: '¡Ojo! "Halv fyra" significa "media hacia las cuatro", es decir, las 3:30. "Kvart över tre" = 3:15 y "kvart i tre" = 2:45.',
+            ex: [['Klockan är halv fyra', 'kló-kan er halv fýy-ra', 'Son las tres y media']],
+          },
+          items: [
+            ['Vad är klockan?', 'va er kló-kan?', '¿Qué hora es?', '🕰️'], ['Klockan är tre', 'kló-kan er tree', 'Son las tres', '🕒'],
+            ['halv fyra', 'halv fýy-ra', 'Las tres y media (¡no las cuatro y media!)', '🕞'], ['kvart över tre', 'kvart œ́-ver tree', 'Las tres y cuarto'],
+            ['kvart i tre', 'kvart i tree', 'Las tres menos cuarto'], ['en timme', 'en tí-me', 'Una hora (duración)', '⏳'],
+            ['nu', 'nuu', 'Ahora'], ['sent', 'seent', 'Tarde'], ['tidigt', 'tíi-digt', 'Temprano'],
+          ],
+          s: [['Klockan|är|halv|fyra', 'Son las tres y media'], ['Vad|är|klockan|nu?', '¿Qué hora es ahora?'], ['Det|är|sent', 'Es tarde']],
+        },
+        {
+          title: 'Familia y gente', icon: '👪',
+          note: { text: 'Los abuelos se nombran según el lado: mormor es la "madre de la madre" y farfar el "padre del padre". Mor = madre, far = padre.' },
+          items: [
+            ['mamma', 'má-ma', 'Mamá'], ['pappa', 'pá-pa', 'Papá'], ['bror', 'bruur', 'Hermano'], ['syster', 'sýs-ter', 'Hermana'],
+            ['vän', 'ven', 'Amigo/a', '🤝'], ['barn', 'baarn', 'Niño / hijo', '🧒'], ['mormor', 'múr-mur', 'Abuela (materna)', '👵'],
+            ['farfar', 'fár-far', 'Abuelo (paterno)', '👴'], ['familj', 'fa-mílj', 'Familia', '👪'],
+          ],
+          s: [['Jag|har|en|bror', 'Tengo un hermano'], ['Det|är|min|familj', 'Es mi familia']],
+        },
+        {
+          title: 'Preguntas', icon: '❓',
+          note: { text: 'En las preguntas también se cumple el verbo en segundo lugar: palabra interrogativa + verbo + sujeto. Var bor du? = "¿Dónde vives?".' },
+          items: [
+            ['vad', 'vaa', 'Qué'], ['var', 'vaar', 'Dónde'], ['när', 'neer', 'Cuándo'], ['vem', 'vem', 'Quién'],
+            ['varför', 'vár-fœr', 'Por qué'], ['hur', 'huur', 'Cómo'], ['vilken', 'víl-ken', 'Cuál'], ['hur mycket', 'hur mý-ke', 'Cuánto'],
+          ],
+          s: [['Var|bor|du?', '¿Dónde vives?'], ['När|kommer|du?', '¿Cuándo vienes?'], ['Vem|är|hon?', '¿Quién es ella?'], ['Hur|mycket|kostar|det?', '¿Cuánto cuesta?']],
+        },
+        {
+          title: 'Frases útiles', icon: '💬',
+          items: [
+            ['Var är toaletten?', 'var er tua-lé-ten?', '¿Dónde está el baño?', '🚻'], ['Jag vet inte', 'ia veet ín-te', 'No lo sé'],
+            ['Jag förstår inte', 'ia fœr-shtóor ín-te', 'No entiendo'], ['Det är gott', 'de er got', 'Está rico', '😋'],
+            ['Jag älskar dig', 'ia él-skar dei', 'Te quiero', '❤️'], ['Grattis på födelsedagen!', 'grá-tis po fœ́-del-se-daa-gen', '¡Feliz cumpleaños!', '🎉'],
+            ['Kan du prata långsammare?', 'kan du práa-ta lóng-sa-ma-re?', '¿Puedes hablar más despacio?'], ['Skål!', 'skool', '¡Salud! (al brindar)', '🥂'],
+          ],
+          s: [['Jag|förstår|inte', 'No entiendo'], ['Kan|du|prata|långsammare?', '¿Puedes hablar más despacio?']],
+        },
       ],
     },
   ],

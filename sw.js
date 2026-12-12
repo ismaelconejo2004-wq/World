@@ -1,8 +1,8 @@
 // Caché sencilla para usar la app sin conexión (la voz depende del sistema).
-const CACHE = 'trio-v1';
+const CACHE = 'trio-v2';
 const FILES = [
   './', 'index.html', 'css/styles.css', 'icon.svg', 'manifest.webmanifest',
-  'js/app.js', 'js/store.js', 'js/speech.js',
+  'js/app.js', 'js/store.js', 'js/speech.js', 'js/scenes.js', 'js/migrate-v1.js',
   'js/data/ko.js', 'js/data/zh.js', 'js/data/sv.js',
 ];
 

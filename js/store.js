@@ -1,22 +1,40 @@
 // Progreso guardado en localStorage, con repetición espaciada tipo Leitner.
-const KEY = 'idiomas-progreso-v1';
+// v2: cada palabra se identifica por idioma + texto ("ko:안녕하세요"), así reordenar unidades no borra nada.
+import migrateV1 from './migrate-v1.js';
+
+const KEY = 'idiomas-progreso-v2';
+const OLD_KEY = 'idiomas-progreso-v1';
+const SETTINGS_KEY = 'idiomas-ajustes';
 const DAY = 86400000;
 // Días hasta el próximo repaso según la caja (0 = nueva o fallada).
 const INTERVALS = [0, 1, 2, 4, 7, 15];
 export const MAX_BOX = INTERVALS.length - 1;
+export const DAILY_GOAL = 50;
 
-const load = () => {
-  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
-};
-const state = Object.assign({ xp: 0, streak: 0, lastDay: null, items: {} }, load());
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* sin almacenamiento: el progreso dura la sesión */ } };
+const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento: dura la sesión */ } };
+
+function load() {
+  const v2 = read(KEY);
+  if (v2) return v2;
+  const v1 = read(OLD_KEY);
+  if (!v1) return {};
+  const items = {};
+  for (const [k, v] of Object.entries(v1.items || {})) if (migrateV1[k]) items[migrateV1[k]] = v;
+  return { ...v1, items };
+}
+
+const state = Object.assign({ xp: 0, streak: 0, lastDay: null, items: {}, days: {} }, load());
+state.days ||= {};
+const save = () => write(KEY, state);
+save();
 
 // Fecha local AAAA-MM-DD (no UTC), para que el día cambie a medianoche local.
 const localDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const today = () => localDay(new Date());
-const yesterdayStr = () => { const d = new Date(); d.setDate(d.getDate() - 1); return localDay(d); };
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return localDay(d); };
 
-export const itemKey = (lang, unit, i) => `${lang}:${unit}:${i}`;
+export const itemKey = (lang, text) => `${lang}:${text}`;
 export const getItem = (key) => state.items[key];
 
 export function answer(key, correct) {
@@ -31,16 +49,17 @@ export function addXp(n) {
   state.xp += n;
   const t = today();
   if (state.lastDay !== t) {
-    state.streak = state.lastDay === yesterdayStr() ? state.streak + 1 : 1;
+    state.streak = state.lastDay === yesterday() ? state.streak + 1 : 1;
     state.lastDay = t;
   }
+  state.days[t] = (state.days[t] || 0) + n;
   save();
 }
 
 export function stats() {
   const t = today();
-  const streak = state.lastDay === t || state.lastDay === yesterdayStr() ? state.streak : 0;
-  return { xp: state.xp, streak, doneToday: state.lastDay === t };
+  const streak = state.lastDay === t || state.lastDay === yesterday() ? state.streak : 0;
+  return { xp: state.xp, streak, todayXp: state.days[t] || 0 };
 }
 
 // Dominio de una lista de claves: 0..1
@@ -61,6 +80,11 @@ export function dueKeys(prefix = '') {
 }
 
 export function reset() {
-  try { localStorage.removeItem(KEY); } catch { /* nada que borrar */ }
+  try { localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY); } catch { /* nada que borrar */ }
   location.reload();
 }
+
+// Ajustes (voz, velocidad, última unidad).
+const settings = read(SETTINGS_KEY) || {};
+export const getSetting = (k) => settings[k];
+export function setSetting(k, v) { settings[k] = v; write(SETTINGS_KEY, settings); }
