@@ -14,13 +14,16 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
 ## Qué incluye
 
 - **Tres idiomas con temario por niveles**, basado en estos libros:
-  - **Coreano** (21 unidades, unas 200 palabras): Hangul y después las lecciones 1-25 de *Talk To Me In Korean, Level 1*
-    (ser, partículas, tener/haber, querer, presente, pasado, negación, preguntas, números, lugares).
-  - **Chino** (18 unidades, unas 190 palabras): tonos (con el cambio de tono del 3.º y de 不), pinyin y radicales,
-    y después las unidades 1-8 de *Chino A1.1* (UOC), con la gramática de *Basic Chinese*.
-  - **Sueco** (18 unidades, unas 165 palabras): el orden de *Teach Yourself Swedish*: sonidos, en/ett, artículo final,
-    plurales, adjetivos, colores, presente, días, la hora y el verbo en segundo lugar.
-- **Diálogos** al final de cada nivel (3 en coreano, 2 en chino, 2 en sueco): se leen como un chat con audio
+  - **Coreano** (26 unidades, unas 250 palabras): Hangul y después las lecciones 1-25 de *Talk To Me In Korean, Level 1*
+    (ser, partículas, tener/haber, querer, presente, pasado, negación, preguntas, números, lugares),
+    y un nivel de vida diaria: horas, 을/를 y 하고, futuro, poder y transporte.
+  - **Chino** (23 unidades, unas 235 palabras): tonos (con el cambio de tono del 3.º y de 不), pinyin y radicales,
+    y después las unidades 1-8 de *Chino A1.1* (UOC), con la gramática de *Basic Chinese*:
+    al final, transporte, compras con 块 y 毛, el pasado con 了/没/过, 会/能/想 y el tiempo.
+  - **Sueco** (23 unidades, unas 215 palabras): el orden de *Teach Yourself Swedish*: sonidos, en/ett, artículo final,
+    plurales, adjetivos, colores, presente, días, la hora y el verbo en segundo lugar;
+    después verbos modales, el pasado, ropa y cuerpo, el tiempo y moverse por la ciudad.
+- **Diálogos** al final de cada nivel (4 en coreano, 3 en chino, 3 en sueco): se leen como un chat con audio
   y traducción que se puede ocultar, y luego se practican completando huecos.
 - **Curva de aprendizaje**: cada unidad se abre al dominar un 30 % de la anterior (se puede saltar);
   cada lección empieza con una explicación corta y las prácticas mezclan palabras de unidades anteriores.

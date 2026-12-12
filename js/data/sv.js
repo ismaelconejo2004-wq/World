@@ -261,5 +261,89 @@ export default {
         },
       ],
     },
+    {
+      title: 'Por la ciudad',
+      dialog: {
+        title: '¿Dónde está la estación?', intro: 'Lucía se ha perdido y pregunta a una señora. Fíjate en las indicaciones y en los verbos modales.',
+        people: { A: 'Lucía', B: 'Una señora' },
+        lines: [
+          ['A', 'Ursäkta, var ligger stationen?', '', 'Perdone, ¿dónde está la estación?', 'ligger'],
+          ['B', 'Gå rakt fram och sedan till vänster.', '', 'Vaya todo recto y luego a la izquierda.', 'rakt fram'],
+          ['A', 'Är det långt?', '', '¿Está lejos?', 'långt'],
+          ['B', 'Nej, det är nära. Tio minuter.', '', 'No, está cerca. Diez minutos.', 'nära'],
+          ['A', 'Tack! Jag ska åka till Uppsala.', '', '¡Gracias! Voy a ir a Uppsala.', 'ska'],
+          ['B', 'Ta en jacka, det regnar där idag.', '', 'Coja una chaqueta, hoy llueve allí.', 'regnar'],
+          ['A', 'Oj! Då måste jag köpa ett paraply.', '', '¡Vaya! Entonces tengo que comprar un paraguas.', 'måste'],
+          ['B', 'Det finns en affär bredvid stationen.', '', 'Hay una tienda al lado de la estación.', 'bredvid'],
+        ],
+      },
+      units: [
+        {
+          title: 'Verbos modales', icon: '💪',
+          note: {
+            text: 'Los verbos modales (kan, vill, måste, ska, får) van seguidos del infinitivo, sin "att": Jag kan simma. Ska también sirve para el futuro: Jag ska resa = voy a viajar.',
+            ex: [['Jag kan simma', 'iaa kan sí-ma', 'Sé nadar'], ['Vi ska äta', 'vii ska ée-ta', 'Vamos a comer']],
+          },
+          items: [
+            ['kan', 'kan', 'Puedo / sé'], ['vill', 'vil', 'Quiero'], ['måste', 'mós-te', 'Tengo que'], ['ska', 'skaa', 'Voy a / he de'],
+            ['får', 'foor', 'Puedo (tengo permiso)'], ['simma', 'sí-ma', 'Nadar', '🏊'], ['köra bil', 'chœ́-ra biil', 'Conducir', '🚗'],
+            ['laga mat', 'láa-ga maat', 'Cocinar', '🍳'], ['sjunga', 'shú-nga', 'Cantar', '🎤'], ['dansa', 'dán-sa', 'Bailar', '💃'],
+          ],
+          s: [['Jag|kan|simma', 'Sé nadar'], ['Jag|måste|arbeta', 'Tengo que trabajar'], ['Vi|ska|dansa', 'Vamos a bailar']],
+        },
+        {
+          title: 'El pasado', icon: '⏪',
+          note: {
+            text: 'El pasado (preteritum) no cambia con la persona. Los verbos regulares añaden -de o -te: arbetar → arbetade, köper → köpte. Muchos verbos frecuentes son irregulares: är → var, går → gick, äter → åt.',
+            ex: [['Jag åt fisk igår', 'iaa oot fisk i-góor', 'Ayer comí pescado']],
+          },
+          items: [
+            ['var', 'vaar', 'Era / estaba / fui'], ['hade', 'háa-de', 'Tenía / tuve'], ['gick', 'yik', 'Fui (andando)', '🚶'], ['åt', 'oot', 'Comí'],
+            ['drack', 'drak', 'Bebí'], ['arbetade', 'ár-bee-ta-de', 'Trabajé'], ['köpte', 'chœ́p-te', 'Compré', '🛍️'], ['läste', 'lés-te', 'Leí', '📖'],
+            ['såg', 'soog', 'Vi'], ['i söndags', 'i sœ́n-dags', 'El domingo pasado'],
+          ],
+          s: [['Jag|var|i|Stockholm', 'Estuve en Estocolmo'], ['Vi|drack|kaffe', 'Bebimos café'], ['Hon|läste|en|bok', 'Ella leyó un libro']],
+        },
+        {
+          title: 'Ropa y cuerpo', icon: '👕',
+          note: {
+            text: 'Para decir que algo duele: Jag har ont i + parte del cuerpo en forma definida: Jag har ont i huvudet = me duele la cabeza. Para la ropa: Jag har på mig en tröja = llevo puesto un jersey.',
+            ex: [['Jag har ont i magen', 'iaa haar unt i máa-gen', 'Me duele la tripa']],
+          },
+          items: [
+            ['en tröja', 'en trœ́-ia', 'Un jersey', '🧶'], ['byxor', 'býk-sor', 'Pantalones', '👖'], ['skor', 'skuur', 'Zapatos', '👟'],
+            ['en jacka', 'en iá-ka', 'Una chaqueta', '🧥'], ['en mössa', 'en mœ́-sa', 'Un gorro', '🧢'], ['huvudet', 'húu-vu-det', 'La cabeza'],
+            ['handen', 'hán-den', 'La mano', '✋'], ['foten', 'fúu-ten', 'El pie', '🦶'], ['magen', 'máa-gen', 'La tripa'], ['Jag har ont', 'iaa haar unt', 'Me duele (algo)', '🤕'],
+          ],
+          s: [['Jag|har|ont|i|huvudet', 'Me duele la cabeza'], ['Jag|har|ont|i|foten', 'Me duele el pie']],
+        },
+        {
+          title: 'El tiempo y las estaciones', icon: '🌦️',
+          note: {
+            text: 'Para el tiempo se usa det como sujeto vacío: Det regnar (llueve), Det är kallt (hace frío). Las estaciones van con på y en forma definida: på sommaren = en verano.',
+            ex: [['Det är varmt idag', 'de eer varmt i-dáag', 'Hoy hace calor']],
+          },
+          items: [
+            ['vädret', 'vée-dret', 'El tiempo (clima)', '🌤️'], ['Det regnar', 'de rég-nar', 'Llueve', '🌧️'], ['Det snöar', 'de snœ́-ar', 'Nieva', '❄️'],
+            ['kallt', 'kalt', 'Frío', '🥶'], ['varmt', 'varmt', 'Calor', '🥵'], ['våren', 'vóo-ren', 'La primavera', '🌸'], ['sommaren', 'só-ma-ren', 'El verano', '☀️'],
+            ['hösten', 'hœ́s-ten', 'El otoño', '🍂'], ['vintern', 'vín-tern', 'El invierno', '⛄'], ['blåsigt', 'blóo-sigt', 'Hace viento', '💨'],
+          ],
+          s: [['Det|är|kallt|idag', 'Hoy hace frío'], ['Jag|gillar|sommaren', 'Me gusta el verano'], ['Hur|är|vädret?', '¿Qué tiempo hace?']],
+        },
+        {
+          title: 'En la ciudad', icon: '🏙️',
+          note: {
+            text: 'Para preguntar dónde está algo: Var ligger…? (ligger = está situado). Indicaciones básicas: till höger (a la derecha), till vänster (a la izquierda), rakt fram (todo recto).',
+            ex: [['Var ligger stationen?', 'vaar lí-ger sta-shúu-nen?', '¿Dónde está la estación?']],
+          },
+          items: [
+            ['stationen', 'sta-shúu-nen', 'La estación', '🚉'], ['affären', 'a-fée-ren', 'La tienda', '🏪'], ['banken', 'bán-ken', 'El banco', '🏦'],
+            ['ligger', 'lí-ger', 'Está (situado)'], ['till höger', 'til hœ́-ger', 'A la derecha', '➡️'], ['till vänster', 'til vén-ster', 'A la izquierda', '⬅️'],
+            ['rakt fram', 'rakt fram', 'Todo recto', '⬆️'], ['bredvid', 'bre-víid', 'Al lado de'], ['nära', 'née-ra', 'Cerca'], ['långt', 'longt', 'Lejos'],
+          ],
+          s: [['Var|ligger|banken?', '¿Dónde está el banco?'], ['Gå|rakt|fram', 'Ve todo recto'], ['Affären|ligger|bredvid|banken', 'La tienda está al lado del banco']],
+        },
+      ],
+    },
   ],
 };

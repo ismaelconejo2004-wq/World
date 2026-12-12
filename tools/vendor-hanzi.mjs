@@ -18,7 +18,9 @@ const outLib = path.join(root, 'vendor', 'hanzi-writer');
 const outData = path.join(root, 'vendor', 'hanzi-data');
 await mkdir(outLib, { recursive: true });
 await mkdir(outData, { recursive: true });
-await copyFile(path.join(libDir, 'dist', 'index.esm.js'), path.join(outLib, 'hanzi-writer.esm.js'));
+// Sin la línea del sourcemap: el .map no se copia y el navegador daría un 404.
+const lib = (await readFile(path.join(libDir, 'dist', 'index.esm.js'), 'utf8')).replace(/\n?\/\/# sourceMappingURL=.*\s*$/, '\n');
+await writeFile(path.join(outLib, 'hanzi-writer.esm.js'), lib);
 await copyFile(path.join(libDir, 'LICENSE'), path.join(outLib, 'LICENSE'));
 await copyFile(path.join(dataDir, 'ARPHICPL.TXT'), path.join(outData, 'ARPHICPL.TXT'));
 const version = JSON.parse(await readFile(path.join(libDir, 'package.json'), 'utf8')).version;

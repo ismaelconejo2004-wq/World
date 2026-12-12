@@ -279,5 +279,89 @@ export default {
         },
       ],
     },
+    {
+      title: 'Moverse y comprar',
+      dialog: {
+        title: 'En la tienda', intro: 'Anna va de compras. Repasa el dinero, 太…了, 会 y el pasado con 了.',
+        people: { A: 'Ānnà', B: 'Dependiente' },
+        lines: [
+          ['A', '你好！这件衣服多少钱？', 'nǐ hǎo! zhè jiàn yīfu duōshao qián?', '¡Hola! ¿Cuánto cuesta esta prenda?', '件'],
+          ['B', '一百二十块。', 'yìbǎi èrshí kuài.', 'Ciento veinte yuanes.', '块'],
+          ['A', '太贵了！有便宜的吗？', 'tài guì le! yǒu piányi de ma?', '¡Es demasiado cara! ¿Tiene alguna más barata?', '便宜'],
+          ['B', '有，这件八十块。', 'yǒu, zhè jiàn bāshí kuài.', 'Sí, esta cuesta ochenta.', ''],
+          ['A', '好，我买这件。', 'hǎo, wǒ mǎi zhè jiàn.', 'Vale, me llevo esta.', '买'],
+          ['B', '你会说中文！你是哪国人？', 'nǐ huì shuō Zhōngwén! nǐ shì nǎ guó rén?', '¡Sabe hablar chino! ¿De dónde es?', '会'],
+          ['A', '我是西班牙人。我学了两年中文。', 'wǒ shì Xībānyá rén. wǒ xué le liǎng nián Zhōngwén.', 'Soy española. He estudiado chino dos años.', '学了'],
+          ['B', '太好了！欢迎你再来！', 'tài hǎo le! huānyíng nǐ zài lái!', '¡Genial! ¡Vuelva cuando quiera!', '再'],
+        ],
+      },
+      units: [
+        {
+          title: 'Ir y venir: transporte', icon: '🚇',
+          note: {
+            text: 'Para decir cómo vas, el medio va antes del verbo con 坐 (ir sentado en un vehículo) o 开 (conducir): 我坐地铁去学校 = voy a la escuela en metro. Para distancias: A 离 B 很远 / 很近.',
+            ex: [['我坐地铁去学校', 'wǒ zuò dìtiě qù xuéxiào', 'Voy a la escuela en metro'], ['我家离这儿很近', 'wǒ jiā lí zhèr hěn jìn', 'Mi casa está muy cerca de aquí']],
+          },
+          items: [
+            ['坐', 'zuò', 'Ir en (vehículo) / sentarse'], ['地铁', 'dìtiě', 'Metro', '🚇'], ['公共汽车', 'gōnggòng qìchē', 'Autobús', '🚌'],
+            ['出租车', 'chūzūchē', 'Taxi', '🚕'], ['飞机', 'fēijī', 'Avión', '✈️'], ['火车', 'huǒchē', 'Tren', '🚆'], ['走路', 'zǒulù', 'Ir andando', '🚶'],
+            ['开车', 'kāichē', 'Conducir', '🚗'], ['远', 'yuǎn', 'Lejos'], ['近', 'jìn', 'Cerca'],
+          ],
+          s: [['我|坐|地铁|去','Voy en metro'], ['你|坐|飞机|去|吗?', '¿Vas en avión?'], ['我|家|很|近', 'Mi casa está muy cerca']],
+        },
+        {
+          title: 'Ir de compras', icon: '🛍️',
+          note: {
+            text: 'Al hablar, el dinero se cuenta en 块 (yuan) y 毛 (diez céntimos): 八块五 = 8,50. La ropa se cuenta con el clasificador 件. 太…了 = demasiado: 太贵了！',
+            ex: [['这件衣服太贵了', 'zhè jiàn yīfu tài guì le', 'Esta prenda es demasiado cara'], ['八块五', 'bā kuài wǔ', '8,50 yuanes']],
+          },
+          items: [
+            ['买', 'mǎi', 'Comprar'], ['卖', 'mài', 'Vender'], ['块', 'kuài', 'Yuan (hablado)', '💴'], ['毛', 'máo', 'Diez céntimos (hablado)'],
+            ['钱', 'qián', 'Dinero', '💰'], ['便宜', 'piányi', 'Barato'], ['太贵了', 'tài guì le', '¡Demasiado caro!'], ['衣服', 'yīfu', 'Ropa', '👕'],
+            ['件', 'jiàn', 'Clasificador de ropa y asuntos'], ['商店', 'shāngdiàn', 'Tienda', '🏪'],
+          ],
+          s: [['我|想|买|衣服', 'Quiero comprar ropa'], ['这|件|太贵了', 'Esta es demasiado cara'], ['有|便宜|的|吗?', '¿Hay alguna más barata?']],
+        },
+        {
+          title: 'El pasado con 了', icon: '✅',
+          note: {
+            text: '了 detrás del verbo indica que la acción se completó: 我买了一件衣服. Para negar el pasado se usa 没 (y desaparece 了): 我没去. 过 indica una experiencia: 我去过中国 = he estado en China.',
+            ex: [['我吃了饭', 'wǒ chī le fàn', 'He comido'], ['我没去', 'wǒ méi qù', 'No fui'], ['我去过中国', 'wǒ qù guo Zhōngguó', 'He estado en China']],
+          },
+          items: [
+            ['了', 'le', 'Partícula de acción completada'], ['没', 'méi', 'No (en pasado)'], ['过', 'guo', 'Haber tenido la experiencia'],
+            ['已经', 'yǐjīng', 'Ya'], ['还没', 'hái méi', 'Todavía no'], ['刚才', 'gāngcái', 'Hace un momento'], ['看见', 'kànjiàn', 'Ver (llegar a ver)', '👀'],
+            ['回家', 'huí jiā', 'Volver a casa', '🏠'], ['睡觉', 'shuìjiào', 'Dormir', '😴'], ['起床', 'qǐchuáng', 'Levantarse', '⏰'],
+          ],
+          s: [['我|已经|回家|了', 'Ya he vuelto a casa'], ['他|还没|起床', 'Él todavía no se ha levantado'], ['你|去|过|中国|吗?', '¿Has estado en China?']],
+        },
+        {
+          title: 'Poder y querer', icon: '🎯',
+          note: {
+            text: '会 = saber hacer algo aprendido (我会游泳). 能 = poder, tener la capacidad o las condiciones (今天我不能去). 可以 = tener permiso (我可以进来吗？). 想 = querer, tener ganas.',
+            ex: [['我会说一点儿中文', 'wǒ huì shuō yìdiǎnr Zhōngwén', 'Sé hablar un poco de chino'], ['我可以进来吗？', 'wǒ kěyǐ jìnlái ma?', '¿Puedo entrar?']],
+          },
+          items: [
+            ['会', 'huì', 'Saber (hacer algo)'], ['能', 'néng', 'Poder (capacidad)'], ['想', 'xiǎng', 'Querer / tener ganas'], ['可以', 'kěyǐ', 'Poder (permiso)'],
+            ['游泳', 'yóuyǒng', 'Nadar', '🏊'], ['做饭', 'zuò fàn', 'Cocinar', '🍳'], ['唱歌', 'chàng gē', 'Cantar', '🎤'], ['跳舞', 'tiàowǔ', 'Bailar', '💃'],
+            ['汉字', 'Hànzì', 'Caracteres chinos'], ['写', 'xiě', 'Escribir', '✍️'],
+          ],
+          s: [['我|会|游泳', 'Sé nadar'], ['你|会|写|汉字|吗?', '¿Sabes escribir caracteres?'], ['我|想|去|中国', 'Quiero ir a China']],
+        },
+        {
+          title: 'El tiempo y las estaciones', icon: '🌦️',
+          note: {
+            text: '天气怎么样？ = ¿qué tiempo hace? Los adjetivos van con 很 y sin verbo "ser": 今天很冷. Para la lluvia y la nieve se usa 下: 下雨, 下雪.',
+            ex: [['今天天气怎么样？', 'jīntiān tiānqì zěnmeyàng?', '¿Qué tiempo hace hoy?'], ['今天很冷', 'jīntiān hěn lěng', 'Hoy hace mucho frío']],
+          },
+          items: [
+            ['天气', 'tiānqì', 'El tiempo (clima)', '🌤️'], ['怎么样', 'zěnmeyàng', '¿Qué tal?'], ['冷', 'lěng', 'Frío', '🥶'], ['热', 'rè', 'Calor', '🥵'],
+            ['下雨', 'xià yǔ', 'Llover', '🌧️'], ['下雪', 'xià xuě', 'Nevar', '❄️'], ['春天', 'chūntiān', 'Primavera', '🌸'], ['夏天', 'xiàtiān', 'Verano', '☀️'],
+            ['秋天', 'qiūtiān', 'Otoño', '🍂'], ['冬天', 'dōngtiān', 'Invierno', '⛄'],
+          ],
+          s: [['今天|很|冷', 'Hoy hace frío'], ['明天|下雨', 'Mañana llueve'], ['我|喜欢|秋天', 'Me gusta el otoño']],
+        },
+      ],
+    },
   ],
 };

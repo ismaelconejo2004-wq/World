@@ -324,5 +324,91 @@ export default {
         },
       ],
     },
+    {
+      title: 'Vida diaria',
+      dialog: {
+        title: 'Planes para el fin de semana', intro: 'Minsu le propone un plan a Mina. Repasa el futuro, 하고, las horas y 못.',
+        people: { A: 'Minsu', B: 'Mina' },
+        lines: [
+          ['A', '미나 씨, 주말에 뭐 할 거예요?', 'mina ssi, jumare mwo hal geoyeyo?', 'Mina, ¿qué harás el fin de semana?', '할 거예요'],
+          ['B', '토요일에 친구하고 영화를 볼 거예요.', 'toyoire chinguhago yeonghwareul bol geoyeyo.', 'El sábado veré una película con una amiga.', '하고'],
+          ['A', '일요일에는요?', 'iryoireneunyo?', '¿Y el domingo?', ''],
+          ['B', '일요일에는 쉴 거예요. 왜요?', 'iryoireneun swil geoyeyo. waeyo?', 'El domingo descansaré. ¿Por qué?', '쉴'],
+          ['A', '일요일에 같이 점심 먹어요!', 'iryoire gachi jeomsim meogeoyo!', '¡Comamos juntos el domingo!', '같이'],
+          ['B', '좋아요! 몇 시에 만나요?', 'joayo! myeot sie mannayo?', '¡Vale! ¿A qué hora quedamos?', '몇 시'],
+          ['A', '열두 시 반 어때요?', 'yeoldu si ban eottaeyo?', '¿Qué tal a las doce y media?', '반'],
+          ['B', '미안해요, 열두 시에는 못 가요. 한 시는 어때요?', 'mianhaeyo, yeoldu sieneun mot gayo. han sineun eottaeyo?', 'Lo siento, a las doce no puedo. ¿Qué tal a la una?', '못'],
+          ['A', '좋아요! 지하철역에서 만나요.', 'joayo! jihacheollyeogeseo mannayo.', '¡Vale! Quedamos en la estación de metro.', '지하철'],
+        ],
+      },
+      units: [
+        {
+          title: 'Días y horas', icon: '🕒',
+          note: {
+            text: 'Para la hora se usan los números nativos (한 시, 두 시, 세 시) y para los minutos los sino-coreanos (십 분, 삼십 분). Ojo: delante de un contador 하나 → 한, 둘 → 두, 셋 → 세 y 넷 → 네.',
+            ex: [['세 시 십 분', 'se si sip bun', 'Las tres y diez'], ['몇 시예요?', 'myeot siyeyo?', '¿Qué hora es?']],
+          },
+          items: [
+            ['시', 'si', 'Hora (en punto)', '🕐'], ['분', 'bun', 'Minuto'], ['한 시', 'han si', 'La una'], ['두 시', 'du si', 'Las dos'],
+            ['반', 'ban', 'Y media'], ['월요일', 'woryoil', 'Lunes'], ['금요일', 'geumyoil', 'Viernes'], ['주말', 'jumal', 'Fin de semana', '🏖️'],
+            ['아침', 'achim', 'Mañana (temprano)', '🌅'], ['저녁', 'jeonyeok', 'Tarde-noche / cena', '🌆'],
+          ],
+          s: [['지금|몇|시예요?', '¿Qué hora es ahora?'], ['두|시|반이에요', 'Son las dos y media'], ['주말에|뭐|해요?', '¿Qué haces el fin de semana?']],
+        },
+        {
+          title: 'Objeto y compañía', icon: '🎧',
+          note: {
+            text: 'El objeto directo lleva 을 si la palabra acaba en consonante (책을) y 를 si acaba en vocal (커피를). 하고 significa "y" o "con": 친구하고 = con un amigo.',
+            ex: [['커피를 마셔요', 'keopireul masyeoyo', 'Bebo café'], ['책을 읽어요', 'chaegeul ilgeoyo', 'Leo un libro']],
+          },
+          items: [
+            ['을 / 를', 'eul / reul', 'Partícula de objeto directo'], ['하고', 'hago', 'Y / con (alguien)'], ['음악', 'eumak', 'Música', '🎵'],
+            ['듣다', 'deutda', 'Escuchar (forma de diccionario)'], ['들어요', 'deureoyo', 'Escucho / escuchas', '🎧'],
+            ['읽다', 'ikda', 'Leer (forma de diccionario)'], ['읽어요', 'ilgeoyo', 'Leo / lees', '📖'], ['같이', 'gachi', 'Juntos'],
+            ['노래', 'norae', 'Canción', '🎤'], ['신문', 'sinmun', 'Periódico', '📰'],
+          ],
+          s: [['음악을|들어요', 'Escucho música'], ['친구하고|영화를|봐요', 'Veo una película con un amigo'], ['책을|읽어요', 'Leo un libro'], ['같이|커피를|마셔요', 'Tomemos un café juntos']],
+        },
+        {
+          title: 'El futuro', icon: '🔮',
+          note: {
+            text: 'Para hablar del futuro se añade -ㄹ 거예요 a la raíz si acaba en vocal (가다 → 갈 거예요) y -을 거예요 si acaba en consonante (먹다 → 먹을 거예요). 하다 → 할 거예요.',
+            ex: [['내일 영화를 볼 거예요', 'naeil yeonghwareul bol geoyeyo', 'Mañana veré una película']],
+          },
+          items: [
+            ['갈 거예요', 'gal geoyeyo', 'Iré'], ['먹을 거예요', 'meogeul geoyeyo', 'Comeré'], ['볼 거예요', 'bol geoyeyo', 'Veré'],
+            ['할 거예요', 'hal geoyeyo', 'Haré'], ['만날 거예요', 'mannal geoyeyo', 'Quedaré (con alguien)'], ['만나다', 'mannada', 'Quedar / encontrarse con'],
+            ['쉬다', 'swida', 'Descansar', '😌'], ['여행', 'yeohaeng', 'Viaje', '✈️'], ['다음 주', 'daeum ju', 'La semana que viene'], ['내년', 'naenyeon', 'El año que viene'],
+          ],
+          s: [['내일|친구를|만날|거예요', 'Mañana quedaré con un amigo'], ['주말에|쉴|거예요', 'El fin de semana descansaré'], ['내년에|한국에|갈|거예요', 'El año que viene iré a Corea']],
+        },
+        {
+          title: 'Poder y saber', icon: '💪',
+          note: {
+            text: '-(으)ㄹ 수 있어요 = poder o saber hacer algo; -(으)ㄹ 수 없어요 = no poder. Más corto: 못 delante del verbo (못 가요 = no puedo ir). 잘 = bien: 잘 해요 = lo hago bien.',
+            ex: [['한국말을 할 수 있어요', 'hangungmareul hal su isseoyo', 'Sé hablar coreano'], ['수영 못 해요', 'suyeong mot haeyo', 'No sé nadar']],
+          },
+          items: [
+            ['할 수 있어요', 'hal su isseoyo', 'Puedo / sé hacerlo'], ['할 수 없어요', 'hal su eopseoyo', 'No puedo hacerlo'], ['못', 'mot', 'No poder (delante del verbo)'],
+            ['못 가요', 'mot gayo', 'No puedo ir'], ['수영', 'suyeong', 'Natación', '🏊'], ['운전', 'unjeon', 'Conducción', '🚗'],
+            ['요리', 'yori', 'Cocina (cocinar)', '🍳'], ['잘', 'jal', 'Bien'], ['조금', 'jogeum', 'Un poco'], ['한국말', 'hangungmal', 'Idioma coreano (hablado)'],
+          ],
+          s: [['한국말을|조금|할|수|있어요', 'Sé hablar un poco de coreano'], ['수영을|잘|해요', 'Nado bien'], ['내일은|못|가요', 'Mañana no puedo ir']],
+        },
+        {
+          title: 'De compras y transporte', icon: '🚇',
+          note: {
+            text: '로 / 으로 indica el medio: 버스로 (en autobús), 지하철로 (en metro). Tras consonante se usa 으로, salvo si acaba en ㄹ. Para pedir que te enseñen algo: 보여 주세요.',
+            ex: [['지하철로 가요', 'jihacheollo gayo', 'Voy en metro'], ['이 옷 보여 주세요', 'i ot boyeo juseyo', 'Enséñeme esta ropa, por favor']],
+          },
+          items: [
+            ['옷', 'ot', 'Ropa', '👕'], ['신발', 'sinbal', 'Zapatos', '👟'], ['가게', 'gage', 'Tienda', '🏪'], ['원', 'won', 'Won (moneda)', '💴'],
+            ['보여 주세요', 'boyeo juseyo', 'Enséñemelo, por favor'], ['버스', 'beoseu', 'Autobús', '🚌'], ['지하철', 'jihacheol', 'Metro', '🚇'],
+            ['택시', 'taeksi', 'Taxi', '🚕'], ['역', 'yeok', 'Estación', '🚉'], ['로 / 으로', 'ro / euro', 'En (medio de transporte)'],
+          ],
+          s: [['버스로|가요', 'Voy en autobús'], ['이|신발|보여|주세요', 'Enséñeme estos zapatos, por favor'], ['역이|어디예요?', '¿Dónde está la estación?']],
+        },
+      ],
+    },
   ],
 };
