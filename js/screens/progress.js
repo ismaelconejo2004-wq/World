@@ -28,7 +28,7 @@ export function progress() {
       ${bars(d14.map((d) => ({ label: shortDay(d), value: hist.wd[d] || 0, title: `${shortDay(d)}: ${hist.wd[d] || 0} palabras${(hist.wd[d] || 0) >= goalW ? ' (meta cumplida)' : ''}` })), { color: 'var(--ink)', caption: 'Palabras acertadas cada día, últimos 14 días', threshold: goalW, max: goalW })}
       <p class="muted chart-note">Últimos 14 días. La línea es tu meta diaria (${goalW}).</p>
     </section>
-    <a class="settings-link" href="#ajustes"><span>⚙️ Ajustes</span><span class="muted">Voz, velocidad, tonos, tema oscuro, metas y recordatorio diario</span></a>
+    <a class="settings-link" href="#ajustes"><span>⚙️ Ajustes</span><span class="muted">Tema (claro, oscuro…), instalar la app, voz, metas y recordatorio</span></a>
     ${ALL.map((l) => `
       <section class="prog-lang">
         <h2><span class="${gl(l)}" aria-hidden="true">${l.glyph}</span> ${l.name}</h2>

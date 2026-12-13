@@ -90,6 +90,7 @@ export function profilePage() {
       ${avatar(me, 'pf-avatar-lg')}
       <div><h2>${esc(me.name)}</h2><p class="muted">${statsLine(mine)}</p>${me.pin ? '<p class="muted">🔒 Protegido con PIN</p>' : ''}</div>
     </section>
+    <a class="settings-link" href="#ajustes"><span>⚙️ Ajustes</span><span class="muted">Tema (claro, oscuro…), instalar la app, voz, metas y recordatorio</span></a>
     <details class="pf-card pf-edit">
       <summary>Editar mi perfil</summary>
       <form data-edit>
