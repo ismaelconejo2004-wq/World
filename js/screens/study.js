@@ -1,7 +1,7 @@
 // Secciones de estudio de cada idioma: gramática, vocabulario, lectura y escucha.
 import * as store from '../store.js';
 import * as voice from '../speech.js';
-import { LANGS, EXTRA, levelUnits, unlocked, readingOpen } from '../content.js';
+import { LANGS, EXTRA, levelUnits, unlocked, readingOpen, levelTag } from '../content.js';
 import { quiz, readingQuestions, hearQuestions, choiceQuestion } from '../exercises.js';
 import { view, esc, shuffle, word, rom, unitIcon, speakerBtn, say, setTheme, updateNav, toneLegend, plural } from '../ui.js';
 import { noteExamples, exampleSpeech } from './unit.js';
@@ -64,7 +64,7 @@ function page(id, active, title, sub) {
 
 // ---------- gramática: todas las explicaciones, por nivel ----------
 export function grammarPage(id) {
-  const lang = page(id, 'gram', 'Gramática', 'Todas las explicaciones del curso, ordenadas por nivel. Toca un ejemplo para oírlo.');
+  const lang = page(id, 'gram', 'Gramática', 'Todas las explicaciones del curso, ordenadas por nivel (A1, A2…) y tema. Toca un ejemplo para oírlo.');
   if (!lang) return home();
   const body = view.querySelector('.study-body');
   body.innerHTML = `${pronGuide(lang)}${toneLegend(lang)}${lang.levels.map((lv, li) => {
@@ -72,14 +72,14 @@ export function grammarPage(id) {
     if (!units.length) return '';
     const sents = levelUnits(lang, li).reduce((n, u) => n + u.sents.length, 0);
     return `<section class="gram-level">
-      <h2><span class="level-num">Nivel ${li + 1}</span> ${esc(lv.title)}</h2>
+      <h2><span class="level-num">${levelTag(lang, li)}</span> ${esc(lv.title)}</h2>
       ${units.map((u) => `<article class="gram-card" data-u="${u.idx}">
         <header>${unitIcon(lang, u)}<h3>${esc(u.title)}</h3>${unlocked(lang, u.idx) ? '' : '<span class="tag">🔒 más adelante</span>'}</header>
         <p>${esc(u.note.text)}</p>
         ${noteExamples(lang, u.note.ex, true)}
         <a class="link" href="#unit-${id}-${u.idx}">Ver la unidad ›</a>
       </article>`).join('')}
-      ${sents ? `<a class="btn btn-small btn-ghost" href="#gquiz-${id}-${li}">Practicar las frases del nivel ${li + 1}</a>` : ''}
+      ${sents ? `<a class="btn btn-small btn-ghost" href="#gquiz-${id}-${li}">Practicar las frases del tema ${li + 1}</a>` : ''}
     </section>`;
   }).join('')}`;
   wirePron(lang);
@@ -122,7 +122,7 @@ export function vocabPage(id) {
     </a>` : ''}
     ${toneLegend(lang)}
     ${lang.levels.map((lv, li) => `<section class="vocab-level" data-li="${li}">
-      <h2><span class="level-num">Nivel ${li + 1}</span> ${esc(lv.title)}</h2>
+      <h2><span class="level-num">${levelTag(lang, li)}</span> ${esc(lv.title)}</h2>
       ${levelUnits(lang, li).map((u) => `<div class="vocab-unit">
         <h3>${unitIcon(lang, u)} ${esc(u.title)}</h3>
         <ul class="vocab-list">
@@ -131,7 +131,7 @@ export function vocabPage(id) {
             return `<li data-u="${u.idx}" data-i="${i}" data-box="${box}" data-q="${esc(norm(`${it.t} ${it.r} ${it.es}`))}">
               <span class="vocab-word">${it.p && !it.p.startsWith('#') ? `<span class="vocab-pic" aria-hidden="true">${it.p}</span>` : ''}${word(lang, it.t, it.r)} ${rom(lang, it.r)}</span>
               <span class="vocab-es">${esc(it.es)}</span>
-              <span class="vocab-box ${box ? 'on' : ''}" title="Nivel ${box} de ${store.MAX_BOX}">${box ? '✓' : ''}</span>
+              <span class="vocab-box ${box ? 'on' : ''}" title="Memoria ${box} de ${store.MAX_BOX}">${box ? '✓' : ''}</span>
               ${speakerBtn(lang, it.say || it.t)}
             </li>`;
           }).join('')}
@@ -187,7 +187,7 @@ export function extraVocabPage(id) {
           return `<li data-i="${i}" data-box="${box}" data-q="${esc(norm(`${it.t} ${it.r} ${it.es}`))}">
             <span class="vocab-word">${word(lang, it.t, it.r)} ${rom(lang, it.r)}</span>
             <span class="vocab-es">${esc(it.es)}${it.more ? ' <span class="tag">ampliación</span>' : ''}</span>
-            <span class="vocab-box ${box ? 'on' : ''}" title="Nivel ${box} de ${store.MAX_BOX}">${box ? '✓' : ''}</span>
+            <span class="vocab-box ${box ? 'on' : ''}" title="Memoria ${box} de ${store.MAX_BOX}">${box ? '✓' : ''}</span>
             ${speakerBtn(lang, it.t)}
           </li>`;
         }).join('')}
@@ -239,7 +239,7 @@ export function readingList(id) {
       const open = readingOpen(lang, r);
       return `<li><a class="read-item ${open ? '' : 'is-locked'}" href="#text-${id}-${r.idx}">
         <span class="read-icon" aria-hidden="true">${open ? r.icon : '🔒'}</span>
-        <span><span class="muted">Nivel ${r.level + 1}</span><br><b>${esc(r.title)}</b></span>
+        <span><span class="muted">${levelTag(lang, r.level)}</span><br><b>${esc(r.title)}</b></span>
         <span class="read-score">${score ? `${Math.round(score * 100)}%` : ''}</span>
       </a></li>`;
     }).join('')}
@@ -258,7 +258,7 @@ export function readingPage(id, i) {
   view.innerHTML = `
     <header class="sub-head">
       <a class="back" href="#read-${id}" aria-label="Volver a las lecturas">‹</a>
-      <div><p class="muted">${lang.name}, lectura del nivel ${r.level + 1}</p><h1>${esc(r.title)}</h1></div>
+      <div><p class="muted">${lang.name}, lectura de ${levelTag(lang, r.level)}</p><h1>${esc(r.title)}</h1></div>
     </header>
     ${readingOpen(lang, r) ? '' : '<p class="notice">🔒 Este texto usa palabras de todo el nivel. Puedes leerlo ya, pero será más fácil al terminar sus unidades.</p>'}
     <div class="chat-tools">
@@ -274,7 +274,7 @@ export function readingPage(id, i) {
         <span class="msg-es">${esc(l.es)}</span>
       </p>`).join('')}
     </article>
-    ${reportButton(`${lang.name}, lectura del nivel ${r.level + 1}, «${r.title}»`)}
+    ${reportButton(`${lang.name}, lectura de ${levelTag(lang, r.level)}, «${r.title}»`)}
     <div class="actions sticky">
       <a class="btn btn-ghost" href="#read-${id}">Volver</a>
       <a class="btn" href="#rquiz-${id}-${i}">Preguntas (${r.questions.length})</a>
@@ -325,7 +325,7 @@ export function listenPage(id) {
         const open = unlocked(lang, levelUnits(lang, li)[0].idx);
         return `<li><a class="read-item ${open ? '' : 'is-locked'}" href="#hear-${id}-${li}">
           <span class="read-icon" aria-hidden="true">${open ? '🎧' : '🔒'}</span>
-          <span><span class="muted">Nivel ${li + 1}, ${plural(n, 'frase', 'frases')}</span><br><b>${esc(lv.title)}</b></span>
+          <span><span class="muted">${levelTag(lang, li)}, ${plural(n, 'frase', 'frases')}</span><br><b>${esc(lv.title)}</b></span>
           <span class="read-score">${best ? `${Math.round(best * 100)}%` : ''}</span>
         </a></li>`;
       }).join('')}

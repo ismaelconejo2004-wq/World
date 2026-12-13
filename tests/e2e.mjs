@@ -221,6 +221,22 @@ try {
   await playSession();
   assert.ok(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('idiomas-progreso-v2')).items).some((k) => k.startsWith('zh:x:'))), 'lo practicado no entra en el repaso');
 
+  step('niveles MCER y examen');
+  await go('#lang-sv');
+  assert.equal((await p.$$('.band')).length, 6, 'faltan los niveles A1-C2');
+  assert.equal((await p.$$('.exam-card')).length, 2, 'falta el examen de A1 o A2');
+  await go('#exam-sv-A1');
+  await shot('18-examen');
+  await p.click('.actions a.btn:not(.btn-ghost)');
+  await p.waitForTimeout(300);
+  const examKinds = await playSession(40);
+  assert.ok(examKinds.has('build') && examKinds.has('type'), 'el examen no mezcla tipos de pregunta');
+  assert.ok((await p.$$('.exam-result li')).length >= 4, 'el resultado no muestra las secciones');
+  await shot('19-resultado-examen');
+  assert.ok(await p.evaluate(() => JSON.parse(localStorage.getItem('idiomas-ajustes'))['exam:sv-A1'] >= 0), 'no se guardó la nota del examen');
+  await go('#progress');
+  assert.ok((await p.textContent('.band-chips')).includes('A1'), 'Progreso no muestra los exámenes');
+
   step('señalar un error');
   await go('#unit-sv-0');
   await p.click('[data-report]');

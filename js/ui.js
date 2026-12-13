@@ -113,7 +113,7 @@ function confetti(lang) {
   setTimeout(() => box.remove(), 2200);
 }
 
-export function finish({ lang, title, line, xp, primary, secondary }) {
+export function finish({ lang, title, line, xp, primary, secondary, extra = '', celebrate = xp > 0 }) {
   setTheme(lang);
   setKeys(null);
   view.innerHTML = `
@@ -122,11 +122,12 @@ export function finish({ lang, title, line, xp, primary, secondary }) {
       <h1>${title}</h1>
       <p>${line}</p>
       ${xp > 0 ? `<p class="xp-gain">+${xp} XP</p>` : ''}
+      ${extra}
       <div class="actions stack">
         <a class="btn" href="${primary[0]}">${primary[1]}</a>
         <a class="btn btn-ghost" href="${secondary[0]}">${secondary[1]}</a>
       </div>
     </section>`;
-  if (xp > 0) confetti(lang);
+  if (celebrate) confetti(lang);
   view.querySelector('.btn').focus();
 }

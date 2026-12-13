@@ -1,7 +1,7 @@
 // Diálogo de final de nivel: lectura con audio y después ejercicio de huecos.
 import * as store from '../store.js';
 import * as voice from '../speech.js';
-import { LANGS, dialogOpen } from '../content.js';
+import { LANGS, dialogOpen, levelTag } from '../content.js';
 import { gapQuestions, quiz } from '../exercises.js';
 import { view, esc, word, rom, speakerBtn, setTheme, updateNav, toneLegend } from '../ui.js';
 import { home } from './home.js';
@@ -22,7 +22,7 @@ export function dialogPage(id, li) {
   view.innerHTML = `
     <header class="sub-head">
       <a class="back" href="#lang-${id}" aria-label="Volver a ${lang.name}">‹</a>
-      <div><p class="muted">${lang.name}, diálogo del nivel ${li + 1}</p><h1>${esc(dialog.title)}</h1></div>
+      <div><p class="muted">${lang.name}, diálogo de ${levelTag(lang, li)}</p><h1>${esc(dialog.title)}</h1></div>
     </header>
     ${dialogOpen(lang, li) ? '' : '<p class="notice">🔒 Este diálogo usa las palabras de todo el nivel. Puedes leerlo ya, pero será más fácil al terminar las unidades.</p>'}
     ${dialog.intro ? `<p class="hint">${esc(dialog.intro)}</p>` : ''}
@@ -42,7 +42,7 @@ export function dialogPage(id, li) {
         ${speakerBtn(lang, l.t)}
       </div>`).join('')}
     </div>
-    ${reportButton(`${lang.name}, diálogo del nivel ${li + 1}, «${dialog.title}»`)}
+    ${reportButton(`${lang.name}, diálogo de ${levelTag(lang, li)}, «${dialog.title}»`)}
     <div class="actions sticky">
       <a class="btn btn-ghost" href="#lang-${id}">Volver</a>
       <a class="btn" href="#gaps-${id}-${li}">${score ? `Practicar (${Math.round(score * 100)}%)` : 'Practicar huecos'}</a>

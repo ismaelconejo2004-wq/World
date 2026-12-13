@@ -166,3 +166,18 @@ test('guía de pronunciación: ejemplos coherentes', async () => {
   for (const [, , t, r] of GUIDE.zh.rows) assert.ok(charTones(t, r), `${t} ${r}`);
   for (const [, , t] of GUIDE.ko.rows) assert.ok(/^[가-힣]+$/.test(t), t);
 });
+
+test('niveles MCER: cada tema tiene su nivel, en orden', () => {
+  const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  for (const l of LANGS) {
+    const idx = l.levels.map((lv) => ORDER.indexOf(lv.cefr));
+    assert.ok(idx.every((i) => i >= 0), `${l.id}: tema sin nivel MCER`);
+    assert.deepEqual(idx, [...idx].sort((a, b) => a - b), `${l.id}: niveles desordenados`);
+    // Cada nivel con contenido tiene material para su examen: frases y al menos una lectura.
+    for (const c of new Set(l.levels.map((lv) => lv.cefr))) {
+      const lis = l.levels.map((lv, i) => (lv.cefr === c ? i : -1)).filter((i) => i >= 0);
+      assert.ok(lis.flatMap((i) => l.levels[i].units).some((u) => (u.s || []).length), `${l.id} ${c}: sin frases`);
+      assert.ok((l.readings || []).some((r) => lis.includes(r.level)), `${l.id} ${c}: sin lectura`);
+    }
+  }
+});

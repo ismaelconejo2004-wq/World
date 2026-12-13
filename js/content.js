@@ -62,6 +62,26 @@ for (const [t, r, es, lesson, more] of zhExtra) {
 }
 EXTRA.zh.sort((a, b) => a.lesson - b.lesson);
 
+// Niveles del Marco Común Europeo (MCER). Cada nivel interno del temario ("tema") pertenece a uno.
+export const CEFR = [
+  { id: 'A1', name: 'Acceso', desc: 'Te presentas, pides cosas sencillas y entiendes frases muy básicas.' },
+  { id: 'A2', name: 'Plataforma', desc: 'Hablas de tu día a día, compras, te orientas y cuentas lo que hiciste.' },
+  { id: 'B1', name: 'Umbral', desc: 'Te desenvuelves de viaje, cuentas experiencias y das opiniones sencillas.' },
+  { id: 'B2', name: 'Avanzado', desc: 'Conversas con nativos con fluidez y entiendes textos complejos.' },
+  { id: 'C1', name: 'Dominio operativo eficaz', desc: 'Usas el idioma con soltura en el trabajo y en los estudios.' },
+  { id: 'C2', name: 'Maestría', desc: 'Entiendes prácticamente todo y te expresas con precisión y matices.' },
+];
+export const EXAM_PASS = 0.7; // nota para aprobar el examen de un nivel
+for (const l of ALL) {
+  l.bands = CEFR.map((c) => ({ ...c, levels: l.levels.map((_, li) => li).filter((li) => l.levels[li].cefr === c.id) }));
+}
+export const bandOf = (lang, li) => lang.bands.find((b) => b.levels.includes(li));
+export const bandById = (lang, id) => lang.bands.find((b) => b.id === id && b.levels.length);
+// «A1 · Tema 2»: el nivel MCER y el tema del temario.
+export const levelTag = (lang, li) => `${lang.levels[li].cefr} · Tema ${li + 1}`;
+export const examScore = (lang, band) => store.getSetting(`exam:${lang.id}-${band.id}`, 0);
+export const examPassed = (lang, band) => examScore(lang, band) >= EXAM_PASS;
+
 export const keysOf = (unit) => unit.items.map((i) => i.key);
 export const langKeys = (lang) => lang.units.flatMap(keysOf);
 export const levelUnits = (lang, li) => lang.units.filter((u) => u.level === li);

@@ -12,6 +12,7 @@ export default {
   levels: [
     {
       title: 'Sonidos y escritura',
+      cefr: 'A1',
       units: [
         {
           title: 'Los cuatro tonos', icon: 'ā',
@@ -56,6 +57,7 @@ export default {
     },
     {
       title: 'Primeras conversaciones',
+      cefr: 'A1',
       dialog: {
         title: 'Nuevos amigos', intro: 'Wang Ming y Anna se conocen en la universidad. Fíjate en 叫, 是 y 呢.',
         people: { A: 'Wáng Míng', B: 'Ānnà' },
@@ -166,6 +168,7 @@ export default {
     },
     {
       title: 'La vida diaria',
+      cefr: 'A1',
       dialog: {
         title: 'Una cena de cumpleaños', intro: 'Li Hua invita a Anna a cenar. Repasa la familia, las fechas y las horas.',
         people: { A: 'Lǐ Huá', B: 'Ānnà' },
@@ -281,6 +284,7 @@ export default {
     },
     {
       title: 'Moverse y comprar',
+      cefr: 'A2',
       dialog: {
         title: 'En la tienda', intro: 'Anna va de compras. Repasa el dinero, 太…了, 会 y el pasado con 了.',
         people: { A: 'Ānnà', B: 'Dependiente' },
@@ -365,6 +369,7 @@ export default {
     },
     {
       title: 'Comer, estudiar y orientarse',
+      cefr: 'A2',
       dialog: {
         title: 'En el restaurante', intro: 'Mary cena en un restaurante de Pekín. Repasa 还是, 极了 y cómo pedir.',
         people: { A: 'Camarero', B: 'Mǎlì' },
@@ -449,6 +454,7 @@ export default {
     },
     {
       title: 'Compras, ocio y salud',
+      cefr: 'A2',
       dialog: {
         title: 'Un fin de semana con fiebre', intro: 'Wang Ming quiere quedar con Anna, pero ella está resfriada. Repasa el ocio, la salud y las compras.',
         people: { A: 'Wáng Míng', B: 'Ānnà' },

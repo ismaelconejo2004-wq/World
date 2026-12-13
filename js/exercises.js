@@ -118,6 +118,28 @@ export function hearQuestions(lang, li, n = 8) {
   return shuffle(pool).slice(0, n).map((x) => hearQuestion(lang, pool, x));
 }
 
+// Examen de un nivel MCER: vocabulario, producción, gramática (ordenar frases), diálogo, lectura y escucha,
+// con preguntas de todos los temas del nivel. Cada pregunta lleva su sección para el resultado.
+export function examQuestions(lang, band) {
+  const units = band.levels.flatMap((li) => levelUnits(lang, li)).filter((u) => u.items.length >= 2);
+  const pairs = shuffle(units.flatMap((u) => u.items.map((it) => [u, it])));
+  const tag = (section) => (q) => ({ ...q, section });
+  const vocab = pairs.slice(0, 8).map(([u, it]) => choiceQuestion(lang, u, it));
+  const write = pairs.slice(8).filter(([, it]) => it.r || lang.id === 'sv').slice(0, 3).map(([u, it]) => ({ kind: 'type', lang, unit: u, item: it }));
+  const build = shuffle(units.flatMap((u) => u.sents)).slice(0, 4).map((s) => ({ kind: 'build', lang, s }));
+  const dialogs = band.levels.map((li) => lang.dialogs[li]).filter(Boolean);
+  const gaps = dialogs.length ? shuffle(gapQuestions(lang, shuffle(dialogs)[0])).slice(0, 2) : [];
+  const readings = lang.readings.filter((r) => band.levels.includes(r.level));
+  const read = readings.length ? readingQuestions(lang, shuffle(readings)[0]).slice(0, 3) : [];
+  const canHear = voice.canSpeak(lang.voice, lang.units[0].items[0].t);
+  const hearLevels = band.levels.filter((li) => hearPool(lang, li).length >= 4);
+  const hear = canHear && hearLevels.length ? hearQuestions(lang, shuffle(hearLevels)[0], 3) : [];
+  return [
+    ...vocab.map(tag('Vocabulario')), ...write.map(tag('Escritura')), ...build.map(tag('Gramática')),
+    ...gaps.map(tag('Diálogo')), ...read.map(tag('Lectura')), ...hear.map(tag('Escucha')),
+  ];
+}
+
 // Pregunta de repaso para una clave de lectura o de escucha (o null si ya no existe).
 function studyQuestion(key) {
   const m = /^(\w+):([qs]):(.*)$/.exec(key);
@@ -137,14 +159,16 @@ function studyQuestion(key) {
 }
 
 // ---------- motor de la sesión ----------
-export function quiz(questions, { back, backLabel, onEnd }) {
+export function quiz(questions, { back, backLabel, onEnd, result }) {
   updateNav(null);
   let pos = 0;
   let right = 0;
+  const marks = [];
   if (!questions.length) { location.hash = back; return; }
 
   const done = (ok, fbHtml, after) => {
     if (ok) right++;
+    marks[pos] = ok;
     const fb = view.querySelector('.feedback');
     fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
     fb.innerHTML = `<div><p class="fb-title">${ok ? '✓ ¡Correcto!' : '✗ Casi'}</p>${fbHtml}</div><button class="btn" data-next>Continuar</button>`;
@@ -162,6 +186,7 @@ export function quiz(questions, { back, backLabel, onEnd }) {
       const xp = right * 10;
       store.addXp(xp);
       onEnd?.(right, questions.length);
+      if (result) return finish({ lang: questions[0].lang, xp, ...result(right, questions.length, questions.map((q, i) => [q, Boolean(marks[i])])) });
       return finish({
         lang: questions[0].lang, xp,
         title: right === questions.length ? '¡Perfecto!' : right >= questions.length / 2 ? '¡Bien hecho!' : 'Buen intento',

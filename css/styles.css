@@ -622,6 +622,40 @@ h1:focus { outline: none; }
 .report-dlg h2 { margin: 0 0 4px; }
 .report-dlg textarea { width: 100%; margin: 8px 0 12px; font: inherit; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: inherit; }
 .report-list { padding-left: 20px; display: grid; gap: 10px; }
+.band { margin: 26px 0 10px; }
+.band-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 14px 16px; background: var(--surface); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); }
+.band-head h2 { margin: 0; font: 800 1.25rem var(--font-display); }
+.band-head p { margin: 2px 0 0; font-size: .875rem; }
+.band-head .tag { margin: 0; font-weight: 700; }
+.band-id { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--accent); color: var(--paper); font: 800 1.25rem var(--font-display); }
+.band-soon { margin: 12px 0; opacity: .6; }
+.band-soon .band-id { background: var(--line); color: var(--muted); }
+.tag-ok { color: var(--ok); }
+.exam-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; margin: 48px 0 30px; padding: 16px 18px; border-radius: var(--r-md); text-decoration: none; background: color-mix(in oklab, var(--accent) 10%, var(--surface)); box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--accent) 45%, transparent), 0 4px 0 color-mix(in oklab, var(--accent) 30%, var(--line)); }
+.exam-card.is-done { box-shadow: inset 0 0 0 2px var(--ok), 0 4px 0 color-mix(in oklab, var(--ok) 40%, var(--line)); }
+.exam-icon { font-size: 2rem; }
+.exam-hero { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin-bottom: 14px; }
+.exam-hero p { margin: 0 0 6px; }
+.exam-badge { font: 800 1.75rem var(--font-display); color: var(--accent); }
+.exam-status { font: 700 1.0625rem var(--font-display); }
+.exam-status.ok { color: var(--ok); }
+.exam-sections { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.exam-sections li { display: grid; grid-template-columns: 28px auto 1fr auto; align-items: baseline; gap: 10px; padding: 10px 14px; background: var(--surface); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); }
+.exam-sec-score { font-weight: 700; }
+.exam-result { list-style: none; padding: 0; margin: 6px auto 18px; display: grid; gap: 6px; max-width: 320px; text-align: left; }
+.exam-result li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 14px; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.exam-result li.ok b { color: var(--ok); }
+.exam-result li.ko b { color: var(--err); }
+@media (max-width: 460px) {
+  .band-head { grid-template-columns: auto 1fr; }
+  .band-head .tag { grid-column: 1 / -1; justify-self: start; }
+  .exam-sections li { grid-template-columns: 28px 1fr auto; }
+  .exam-sections li .muted { grid-column: 2; }
+}
+.band-chips { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.band-chips li > * { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: .8125rem; text-decoration: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.band-chips li.ok > * { box-shadow: inset 0 0 0 2px var(--ok); }
+.band-chips li.soon > * { opacity: .55; }
 .extra-link { margin-bottom: 18px; }
 .xlesson { margin-bottom: 12px; }
 .xlesson > summary { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; cursor: pointer; padding: 10px 0; font: 700 1.0625rem var(--font-display); }

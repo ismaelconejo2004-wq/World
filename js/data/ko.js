@@ -12,6 +12,7 @@ export default {
   levels: [
     {
       title: 'El alfabeto',
+      cefr: 'A1',
       units: [
         {
           title: 'Vocales', icon: 'ㅏ',
@@ -66,6 +67,7 @@ export default {
     },
     {
       title: 'Primeras conversaciones',
+      cefr: 'A1',
       dialog: {
         title: 'En la cafetería', intro: 'Minsu y Mina se conocen en una cafetería. Fíjate en 이에요 / 예요 y en cómo se piden las cosas.',
         people: { A: 'Minsu', B: 'Mina' },
@@ -164,6 +166,7 @@ export default {
     },
     {
       title: 'Verbos',
+      cefr: 'A1',
       dialog: {
         title: 'Un regalo', intro: 'Hyeonju le cuenta a Minsu qué hizo ayer. Busca los verbos en pasado (-았어요 / -었어요).',
         people: { A: 'Hyeonju', B: 'Minsu' },
@@ -236,6 +239,7 @@ export default {
     },
     {
       title: 'Preguntas, números y lugares',
+      cefr: 'A1',
       dialog: {
         title: '¿Cuánto cuesta?', intro: 'Un viajero entra en una cafetería de Seúl. Repasa las preguntas, los números y 에서.',
         people: { A: 'Cliente', B: 'Camarera' },
@@ -326,6 +330,7 @@ export default {
     },
     {
       title: 'Vida diaria',
+      cefr: 'A2',
       dialog: {
         title: 'Planes para el fin de semana', intro: 'Minsu le propone un plan a Mina. Repasa el futuro, 하고, las horas y 못.',
         people: { A: 'Minsu', B: 'Mina' },

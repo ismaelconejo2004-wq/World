@@ -8,10 +8,12 @@ import { learn } from './screens/learn.js';
 import { review, unitQuiz } from './screens/review.js';
 import { dialogPage, gapsPage } from './screens/dialog.js';
 import { progress } from './screens/progress.js';
+import { examPage, examRun } from './screens/exam.js';
 import { settings } from './screens/settings.js';
 import { grammarPage, grammarQuiz, vocabPage, readingList, readingPage, readingQuiz, listenPage, hearQuiz, extraVocabPage, extraQuiz } from './screens/study.js';
 
 // Rutas: #lang-ko, #unit-ko-2, #learn-ko-2, #quiz-ko-2, #dialog-ko-1, #gaps-ko-1, #review, #progress, #ajustes
+// Exámenes MCER: #exam-ko-A1 (portada), #examgo-ko-A1 (la prueba)
 // Estudio: #gram-ko, #gquiz-ko-1, #vocab-ko, #xvocab-zh, #xquiz-zh-3, #read-ko, #text-ko-0, #rquiz-ko-0, #listen-ko, #hear-ko-1
 const ROUTES = {
   lang: (p) => langPage(p[1]),
@@ -30,6 +32,8 @@ const ROUTES = {
   rquiz: (p) => readingQuiz(p[1], +p[2]),
   listen: (p) => listenPage(p[1]),
   hear: (p) => hearQuiz(p[1], +p[2]),
+  exam: (p) => examPage(p[1], p[2]),
+  examgo: (p) => examRun(p[1], p[2]),
   review,
   progress,
   ajustes: settings,

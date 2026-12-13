@@ -1,7 +1,7 @@
 // Página de una unidad: explicación, palabras con audio y frases.
 import * as store from '../store.js';
 import * as voice from '../speech.js';
-import { LANGS, keysOf, unlocked, sentenceText, sentenceTones } from '../content.js';
+import { LANGS, keysOf, unlocked, sentenceText, sentenceTones, levelTag } from '../content.js';
 import { hasStrokes, openStrokes } from '../hanzi.js';
 import { view, esc, gl, word, rom, sentence, picture, ring, unitIcon, speakerBtn, say, setTheme, updateNav, toneLegend } from '../ui.js';
 import { home } from './home.js';
@@ -34,7 +34,7 @@ export function unitPage(id, u) {
     <header class="sub-head">
       <a class="back" href="#lang-${id}" aria-label="Volver a ${lang.name}">‹</a>
       ${ring(store.mastery(keysOf(unit)), `var(--${id})`, unitIcon(lang, unit))}
-      <div><p class="muted">${lang.name}, nivel ${unit.level + 1}</p><h1>${esc(unit.title)}</h1></div>
+      <div><p class="muted">${lang.name}, ${levelTag(lang, unit.level)}</p><h1>${esc(unit.title)}</h1></div>
     </header>
     ${open ? '' : `<p class="notice">🔒 Te recomendamos terminar antes «${esc(lang.units[u - 1].title)}». Si ya sabes esto, puedes empezar igualmente.</p>`}
     ${unit.hint ? `<p class="hint">${esc(unit.hint)}</p>` : ''}
@@ -49,7 +49,7 @@ export function unitPage(id, u) {
           ${word(lang, it.t, it.r, 'wcard-t')}
           ${rom(lang, it.r)}
           <span class="wcard-es">${esc(it.es)}</span>
-          <span class="pips" aria-label="Nivel ${box} de ${store.MAX_BOX}">${'<i class="on"></i>'.repeat(box)}${'<i></i>'.repeat(store.MAX_BOX - box)}</span>
+          <span class="pips" aria-label="Memoria ${box} de ${store.MAX_BOX}">${'<i class="on"></i>'.repeat(box)}${'<i></i>'.repeat(store.MAX_BOX - box)}</span>
           <span class="wcard-tools">
             ${strokes ? `<button class="speak" data-strokes aria-label="Ver el orden de trazos de ${esc(it.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>` : ''}
             ${speakerBtn(lang, it.say || it.t)}
@@ -64,7 +64,7 @@ export function unitPage(id, u) {
         ${speakerBtn(lang, sentenceText(lang, s))}
       </li>`).join('')}
     </ul>` : ''}
-    ${reportButton(`${lang.name}, nivel ${unit.level + 1}, unidad «${unit.title}»`)}
+    ${reportButton(`${lang.name}, ${levelTag(lang, unit.level)}, unidad «${unit.title}»`)}
     <div class="actions sticky">
       <a class="btn btn-ghost" href="#learn-${id}-${u}">Lección</a>
       <a class="btn" href="#quiz-${id}-${u}">Practicar</a>

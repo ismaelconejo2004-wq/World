@@ -13,6 +13,7 @@ export default {
   levels: [
     {
       title: 'Los sonidos',
+      cefr: 'A1',
       units: [
         {
           title: 'Vocales', icon: 'ö',
@@ -38,6 +39,7 @@ export default {
     },
     {
       title: 'Primeros pasos',
+      cefr: 'A1',
       dialog: {
         title: 'Un encuentro', intro: 'Erik y Lucía se conocen en Estocolmo. Repasa cómo presentarse.',
         people: { A: 'Erik', B: 'Lucía' },
@@ -130,6 +132,7 @@ export default {
     },
     {
       title: 'La vida diaria',
+      cefr: 'A1',
       dialog: {
         title: 'Hora de fika', intro: 'Anna y Johan hacen una pausa para el café. Fíjate en los verbos en presente (-r).',
         people: { A: 'Anna', B: 'Johan' },
@@ -263,6 +266,7 @@ export default {
     },
     {
       title: 'Por la ciudad',
+      cefr: 'A2',
       dialog: {
         title: '¿Dónde está la estación?', intro: 'Lucía se ha perdido y pregunta a una señora. Fíjate en las indicaciones y en los verbos modales.',
         people: { A: 'Lucía', B: 'Una señora' },

@@ -1,6 +1,6 @@
 // Progreso por unidad, copia de seguridad y borrado.
 import * as store from '../store.js';
-import { ALL, keysOf, langKeys } from '../content.js';
+import { ALL, keysOf, langKeys, examScore, EXAM_PASS } from '../content.js';
 import { view, esc, gl, setTheme, updateNav, weekStrip } from '../ui.js';
 import { reports, reportsText } from '../report.js';
 
@@ -22,6 +22,14 @@ export function progress() {
     ${ALL.map((l) => `
       <section class="prog-lang">
         <h2><span class="${gl(l)}" aria-hidden="true">${l.glyph}</span> ${l.name}</h2>
+        <ul class="band-chips" aria-label="Exámenes de ${l.name.toLowerCase()}">
+          ${l.bands.map((b) => {
+            const sc = examScore(l, b);
+            const cls = !b.levels.length ? 'soon' : sc >= EXAM_PASS ? 'ok' : '';
+            const txt = !b.levels.length ? 'pronto' : sc >= EXAM_PASS ? `🎓 ${Math.round(sc * 100)} %` : sc ? `${Math.round(sc * 100)} %` : 'sin hacer';
+            return `<li class="${cls}">${b.levels.length ? `<a href="#exam-${l.id}-${b.id}">` : '<span>'}<b>${b.id}</b> ${txt}${b.levels.length ? '</a>' : '</span>'}</li>`;
+          }).join('')}
+        </ul>
         <table class="prog-table">
           <caption class="sr-only">Dominio por unidad en ${l.name}</caption>
           <tbody>

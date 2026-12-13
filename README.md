@@ -25,7 +25,13 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
   - **Sueco** (23 unidades, unas 215 palabras): el orden de *Teach Yourself Swedish*: sonidos, en/ett, artículo final,
     plurales, adjetivos, colores, presente, días, la hora y el verbo en segundo lugar;
     después verbos modales, el pasado, ropa y cuerpo, el tiempo y moverse por la ciudad.
-- **Diálogos** al final de cada nivel (4 en coreano, 5 en chino, 3 en sueco): se leen como un chat con audio
+- **Niveles del MCER (A1-C2)**: el camino de cada idioma se divide en A1, A2, B1, B2, C1 y C2, y cada nivel en temas.
+  Hoy hay contenido de A1 y A2 en los tres idiomas (coreano: temas 1-4 A1 y 5 A2; chino: 1-3 A1 y 4-6 A2;
+  sueco: 1-3 A1 y 4 A2); B1 a C2 aparecen como «próximamente». El nivel de cada tema se marca con `cefr` en `js/data/*.js`.
+- **Examen al final de cada nivel** (unas 20 preguntas): vocabulario, escritura, gramática (ordenar frases), diálogo,
+  lectura y escucha de todos los temas del nivel. Se aprueba con un 70 %; se guarda la mejor nota, se ve el resultado
+  por secciones y lo fallado vuelve al repaso. En Progreso aparecen los exámenes de cada idioma.
+- **Diálogos** al final de cada tema (4 en coreano, 5 en chino, 3 en sueco): se leen como un chat con audio
   y traducción que se puede ocultar, y luego se practican completando huecos.
 - **Secciones de estudio** en cada idioma (pestañas bajo el paisaje):
   - **Gramática**: todas las explicaciones del curso por nivel, con ejemplos que se oyen, y práctica de ordenar las frases de cada nivel.
@@ -78,7 +84,7 @@ npm run test:e2e   # recorrido completo en Chromium con Playwright (SHOTS=carpet
 
 ## Añadir contenido
 
-Cada idioma es un archivo en `js/data/` (`ko.js`, `zh.js`, `sv.js`), organizado en `levels` → `units`. Una unidad es:
+Cada idioma es un archivo en `js/data/` (`ko.js`, `zh.js`, `sv.js`), organizado en `levels` (temas, cada uno con `cefr: 'A1'`…) → `units`. Para abrir B1, añade temas con `cefr: 'B1'` y una lectura: el examen se crea solo. Una unidad es:
 
 ```js
 { title: 'Comida', icon: '🍚',
@@ -108,7 +114,7 @@ Tras añadir caracteres chinos, `npm run vendor:hanzi -- <hanzi-writer> <hanzi-w
 index.html               esqueleto y barra inferior
 css/styles.css           diseño (tokens de color y tema oscuro al principio)
 js/app.js                enrutador (#lang-ko, #unit-zh-2, #dialog-ko-1, #review…)
-js/screens/*.js          pantallas: inicio, camino, unidad, lección, diálogo, repaso, progreso, ajustes
+js/screens/*.js          pantallas: inicio, camino, unidad, lección, diálogo, examen, repaso, progreso, ajustes
 js/exercises.js          ejercicios y motor de las sesiones
 js/content.js            temario preparado (unidades, claves de progreso, diálogos)
 js/answers.js            comprobación de respuestas escritas
