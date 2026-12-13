@@ -134,3 +134,85 @@ test('japonés: hay trazos de todos los kana básicos y de todos los kanji del t
   assert.deepEqual(missing, [], `sin trazos: ${missing.join(' ')}`);
   for (const c of 'あいうえおかきくけこんアイウエオカキクケコン') assert.ok(JA_CHARS.includes(c), c);
 });
+
+// ---------- perfiles ----------
+import * as P from '../js/profiles.js';
+
+test('perfiles: el primero usa las claves de siempre y los demás las suyas', () => {
+  assert.deepEqual(P.keysFor('p1'), { progress: 'idiomas-progreso-v2', settings: 'idiomas-ajustes' });
+  assert.deepEqual(P.keysFor('p3'), { progress: 'idiomas-progreso-v2@p3', settings: 'idiomas-ajustes@p3' });
+});
+
+test('perfiles: el registro se repara si falta o está roto', () => {
+  const mem = (v) => ({ getItem: () => v });
+  assert.equal(P.loadRegistry(mem(null)).active, 'p1');
+  assert.equal(P.loadRegistry(mem('{no es json')).list.length, 1);
+  const r = P.loadRegistry(mem(JSON.stringify({ active: 'p9', list: [{ id: 'p2', name: 'Ana' }] })));
+  assert.equal(r.active, 'p2', 'si el activo no existe, pasa al primero');
+});
+
+test('perfiles: crear, validar nombre y PIN', () => {
+  let reg = P.loadRegistry({ getItem: () => null });
+  assert.match(P.createProfile(reg, { name: '   ' }).error, /nombre/);
+  assert.match(P.createProfile(reg, { name: 'x'.repeat(25) }).error, /24/);
+  assert.match(P.createProfile(reg, { name: 'Ana', pin: '12a4' }).error, /PIN/);
+  const a = P.createProfile(reg, { name: '  José   Luis ', avatar: '🐼', pin: '1234' }, 'T');
+  assert.equal(a.id, 'p2');
+  reg = a.reg;
+  const jose = reg.list.find((p) => p.id === 'p2');
+  assert.equal(jose.name, 'José Luis');
+  assert.notEqual(jose.pin, '1234', 'el PIN no se guarda tal cual');
+  assert.ok(P.checkPin(jose, '1234'));
+  assert.ok(!P.checkPin(jose, '4321'));
+  // «José» con tilde combinada (NFD) es el mismo nombre; mayúsculas y tildes tampoco distinguen.
+  assert.match(P.createProfile(reg, { name: 'José luis' }).error, /Ya hay/);
+  assert.match(P.createProfile(reg, { name: 'jose luis' }).error, /Ya hay/);
+  assert.equal(P.createProfile(reg, { name: '민수' }).id, 'p3');
+});
+
+test('perfiles: editar, cambiar, borrar y cuándo pedir quién estudia', () => {
+  let reg = P.createProfile(P.loadRegistry({ getItem: () => null }), { name: 'Ana' }).reg;
+  assert.ok(P.needsPicker(reg, null), 'con dos perfiles se pregunta al abrir');
+  assert.ok(!P.needsPicker(reg, 'p1'), 'una vez elegido, no');
+  reg = P.updateProfile(reg, 'p1', { name: 'Ismael', pin: '0000' }).reg;
+  assert.ok(P.checkPin(reg.list[0], '0000'));
+  assert.match(P.updateProfile(reg, 'p1', { name: 'ana' }).error, /Ya hay/);
+  reg = P.updateProfile(reg, 'p1', { pin: '' }).reg;
+  assert.equal(reg.list[0].pin, null, 'PIN vacío lo quita');
+  reg = P.setActive(reg, 'p2').reg;
+  const del = P.deleteProfile(reg, 'p2');
+  assert.deepEqual(del.removeKeys, ['idiomas-progreso-v2@p2', 'idiomas-ajustes@p2']);
+  assert.equal(del.reg.active, 'p1', 'al borrar el activo pasa a otro');
+  assert.match(P.deleteProfile(del.reg, 'p1').error, /al menos/);
+  // Un solo perfil: solo se pregunta si tiene PIN.
+  assert.ok(!P.needsPicker(del.reg, null));
+  assert.ok(P.needsPicker(P.updateProfile(del.reg, 'p1', { pin: '1111' }).reg, null));
+});
+
+test('perfiles: resumen sin contar frases ni preguntas', () => {
+  const s = P.summary({ xp: 30, streak: 4, lastDay: '2026-12-12', items: { 'ko:한': { box: 2 }, 'ko:s:x': { box: 3 }, 'sv:hej': { box: 0 } } }, '2026-12-13', '2026-12-12');
+  assert.deepEqual(s, { xp: 30, streak: 4, words: 1, lastDay: '2026-12-12' });
+  assert.equal(P.summary({ streak: 4, lastDay: '2026-12-01' }, '2026-12-13', '2026-12-12').streak, 0, 'racha caducada');
+  assert.equal(P.summary(null, 'a', 'b').xp, 0);
+});
+
+test('perfiles: el progreso de cada perfil va por separado', async () => {
+  const mem = new Map([
+    ['idiomas-perfiles', JSON.stringify({ active: 'p2', list: [{ id: 'p1', name: 'Yo' }, { id: 'p2', name: 'Ana' }] })],
+    ['idiomas-progreso-v2', JSON.stringify({ xp: 99, items: {} })],
+    ['idiomas-progreso-v1', JSON.stringify({ xp: 7, items: {} })],
+  ]);
+  globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  const store = await import('../js/store.js?perfil-p2');
+  assert.equal(store.profileId, 'p2');
+  assert.equal(store.stats().xp, 0, 'Ana empieza de cero, sin heredar la v1 ni el progreso del primero');
+  store.addXp(5);
+  store.setSetting('theme', 'dark');
+  assert.equal(JSON.parse(mem.get('idiomas-progreso-v2@p2')).xp, 5);
+  assert.equal(JSON.parse(mem.get('idiomas-progreso-v2')).xp, 99, 'el primero no cambia');
+  assert.equal(JSON.parse(mem.get('idiomas-ajustes@p2')).theme, 'dark');
+  assert.ok(!mem.has('idiomas-ajustes'));
+  const { data } = store.parseCode(store.exportCode());
+  assert.equal(data.profile.name, 'Ana', 'la copia lleva el nombre para crear el perfil en otro dispositivo');
+  assert.equal(data.progress.xp, 5);
+});

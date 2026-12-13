@@ -34,6 +34,7 @@ export function home() {
         <p><b>${goal >= 1 ? '¡Meta de hoy cumplida!' : 'Meta de hoy'}</b><br><span class="muted">${Math.min(todayWords, target)} de ${plural(target, 'palabra', 'palabras')}</span></p>
       </div>
       <div class="chips">
+        ${store.profile() ? `<a class="chip chip-me" href="#perfil" title="Perfil: ${esc(store.profile().name)}" aria-label="Perfil: ${esc(store.profile().name)}">${esc(store.profile().avatar)}</a>` : ''}
         <span class="chip" title="Días seguidos practicando (mejor racha: ${best})">🔥 <b>${streak}</b></span>
         <span class="chip" title="Experiencia total">⭐ <b>${xp}</b></span>
         <span class="chip ${fresh >= limit ? 'chip-full' : ''}" title="Palabras nuevas hoy (límite ${limit})">🌱 <b>${fresh}</b>/${limit}</span>

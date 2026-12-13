@@ -14,6 +14,7 @@ import { retosPage, wordlePage, frasePage, relojPage } from './screens/challenge
 import { dialogPage, gapsPage } from './screens/dialog.js';
 import { culturePage, topicPage, cultureQuiz, cultureMixQuiz } from './screens/culture.js';
 import { progress } from './screens/progress.js';
+import { profilePage, pickerPage, locked } from './screens/profile.js';
 import { examPage, examRun } from './screens/exam.js';
 import { settings } from './screens/settings.js';
 import { grammarPage, grammarQuiz, vocabPage, readingList, readingPage, readingQuiz, listenPage, hearQuiz, extraVocabPage, extraQuiz } from './screens/study.js';
@@ -24,6 +25,7 @@ import { grammarPage, grammarQuiz, vocabPage, readingList, readingPage, readingQ
 // Escritura (zh, ja): #write-ja, #wtrace-ja-3042, #wdrill-ja, #wdaily-ja · Hablar: #speak-ko, #speak-ko-12, #sdaily-ko
 // Retos diarios: #retos-ko, #wordle-ko, #frase-ko, #reloj-ko
 // Cultura: #cult-ko (temas), #ctema-ko-mesa (un tema), #cquiz-ko-mesa (sus preguntas), #cmix-ko (repaso mezclado)
+// Perfil: #perfil (al abrir, «¿Quién estudia hoy?» si hay varios perfiles o PIN)
 // Estudio: #gram-ko, #gquiz-ko-1, #vocab-ko, #xvocab-zh, #xquiz-zh-3, #read-ko, #text-ko-0, #rquiz-ko-0, #listen-ko, #hear-ko-1
 const ROUTES = {
   lang: (p) => langPage(p[1]),
@@ -62,6 +64,7 @@ const ROUTES = {
   cquiz: (p) => cultureQuiz(p[1], p[2]),
   cmix: (p) => cultureMixQuiz(p[1]),
   progress,
+  perfil: profilePage,
   ajustes: settings,
 };
 
@@ -69,6 +72,8 @@ function route() {
   setKeys(null);
   voice.stop();
   document.querySelectorAll('.confetti, dialog').forEach((c) => c.remove());
+  // Con varios perfiles (o PIN), nada se muestra hasta elegir quién estudia.
+  if (locked()) { pickerPage(route); return; }
   const p = location.hash.slice(1).split('-');
   (ROUTES[p[0]] || home)(p);
   const { todayWords } = store.stats();

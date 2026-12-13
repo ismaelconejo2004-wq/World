@@ -432,6 +432,64 @@ try {
   assert.equal((await progressOf()).xp, xpBefore, 'la copia no restauró la experiencia');
   await shot('10-progreso', true);
 
+  step('perfiles: crear, cambiar con PIN, traer progreso y borrar');
+  const xpYo = (await progressOf()).xp;
+  await go('#perfil');
+  assert.equal(await p.$$eval('#nav a[aria-current]', (a) => a.map((x) => x.dataset.tab).join()), 'perfil');
+  await p.click('.pf-edit summary');
+  await p.fill('[data-edit] [name=name]', 'Ismael');
+  await p.click('[data-edit] > .btn');
+  await p.waitForTimeout(200);
+  assert.match(await p.textContent('.pf-me h2'), /Ismael/);
+  await p.fill('[data-new] [name=name]', 'Ana');
+  await p.click('[data-new] [name=navatar][value="🐼"] + span');
+  await p.fill('[data-new] [name=pin]', '1234');
+  await p.click('[data-new] > .btn');
+  await p.waitForURL(/#inicio$/);
+  await p.waitForTimeout(400);
+  assert.equal(await p.textContent('.chip-me'), '🐼', 'no entró en el perfil nuevo');
+  assert.match(await p.textContent('.chips'), /⭐ 0/, 'el perfil nuevo no empieza de cero');
+  assert.equal((await progressOf()).xp, xpYo, 'el progreso del primero cambió');
+  // Al volver a abrir la app (sesión nueva) se pregunta quién estudia; Ana pide PIN.
+  await p.evaluate(() => sessionStorage.clear());
+  await p.reload();
+  await p.waitForSelector('.pf-pick');
+  assert.equal(await p.isHidden('#nav'), true, 'la barra se ve antes de elegir perfil');
+  await shot('18-quien-estudia');
+  await p.click('.pf-pick-btn:has-text("Ana")');
+  await p.fill('[data-pin]', '9999');
+  await p.click('[data-pin-form] .btn');
+  assert.match(await p.textContent('.pf-msg'), /incorrecto/);
+  await p.fill('[data-pin]', '1234');
+  await p.click('[data-pin-form] .btn');
+  await p.waitForSelector('.home-head');
+  await go('#perfil');
+  assert.equal(await p.$$eval('.pf-list li', (l) => l.length), 1);
+  assert.match(await p.textContent('.pf-list'), new RegExp(`⭐ ${xpYo}`), 'no se ve el resumen del otro perfil');
+  await shot('19-perfil', true);
+  // Volver al primero (sin PIN) y traer su copia como un perfil nuevo, como en otro dispositivo.
+  await p.click('[data-use=p1]');
+  await p.waitForURL(/#inicio$/);
+  await p.waitForSelector('.home-head');
+  assert.equal((await progressOf()).xp, xpYo);
+  await go('#perfil');
+  await p.click('.pf-new summary');
+  await p.click('.pf-import summary');
+  await p.fill('[name=code]', code);
+  await p.dispatchEvent('[name=code]', 'change');
+  await p.fill('[data-new] [name=name]', 'Copia');
+  await p.click('[data-new] > .btn');
+  await p.waitForURL(/#inicio$/);
+  await p.waitForSelector('.home-head');
+  assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('idiomas-progreso-v2@p3')).xp), xpBefore, 'no se trajo la copia');
+  // Borrar a Ana: dos pulsaciones, y desaparecen sus datos.
+  await go('#perfil');
+  await p.click('[data-del=p2]');
+  await p.click('[data-del=p2]');
+  await p.waitForTimeout(200);
+  assert.equal(await p.evaluate(() => localStorage.getItem('idiomas-progreso-v2@p2')), null, 'quedaron datos del perfil borrado');
+  assert.ok(!(await p.textContent('.pf-list')).includes('Ana'));
+
   assert.deepEqual(errors, [], 'errores en la consola');
   console.log('Todo bien.');
 } finally {
