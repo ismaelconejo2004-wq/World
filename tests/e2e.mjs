@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const server = createServer(async (req, res) => {
   const file = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   try {
@@ -35,6 +35,12 @@ const shot = async (name, full = false) => { if (shots) await p.screenshot({ pat
 const go = async (hash) => { await p.goto(U + hash); await p.waitForTimeout(350); };
 const progressOf = () => p.evaluate(() => JSON.parse(localStorage.getItem('idiomas-progreso-v2')));
 const step = (name) => console.log(`- ${name}`);
+// Elige un tema en Ajustes como lo haría una persona: tocando su tarjeta (centrada, lejos de la barra inferior).
+const pickTheme = async (v) => {
+  const opt = `.theme-opt:has(input[value=${v}])`;
+  await p.$eval(opt, (el) => el.scrollIntoView({ block: 'center' }));
+  await p.click(`${opt} b`);
+};
 
 // Responde a cualquier ejercicio y devuelve su tipo.
 async function answerOne() {
@@ -158,6 +164,7 @@ try {
   await setAllBoxes(1);
   let sawStroke = false;
   for (let tries = 0; tries < 4 && !sawStroke; tries++) {
+    await go('#'); // misma URL que la sesión terminada: sin pasar por otra, no habría hashchange ni sesión nueva
     await go('#quiz-zh-3');
     for (let n = 0; n < 50 && !(await p.$('.finish')); n++) {
       if (!sawStroke && (await p.$('.hz-box'))) {
@@ -409,14 +416,56 @@ try {
   await go('#ajustes');
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-ics]')]);
   assert.equal(dl.suggestedFilename(), 'recordatorio-idiomas.ics');
-  await p.check('input[name=theme][value=dark]');
+  await pickTheme('dark');
   assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark');
   await go('#lang-sv');
   await shot('08-oscuro');
   await go('#unit-zh-4');
   await shot('09-oscuro-zh');
   await go('#ajustes');
-  await p.check('input[name=theme][value=light]');
+  assert.equal(await p.$$eval('input[name=theme]', (l) => l.length), 6, 'faltan temas en Ajustes');
+  await pickTheme('black');
+  assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'black');
+  assert.equal(await p.getAttribute('meta[name=theme-color]', 'content'), '#000000', 'la barra del sistema no sigue al tema');
+  await pickTheme('sepia');
+  assert.equal(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()), '#F4ECDD');
+  await shot('08b-sepia');
+  await p.reload(); await p.waitForTimeout(300);
+  assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'sepia', 'el tema no se guarda');
+  await pickTheme('light');
+
+  step('instalar la app y barra inferior sobre los botones del móvil');
+  assert.ok(await p.$('[data-install-section]'), 'falta la sección para instalar la app');
+  const manifest = await p.evaluate(() => fetch('manifest.webmanifest').then((r) => r.json()));
+  for (const ic of manifest.icons) assert.equal((await p.request.get(U + ic.src)).status(), 200, `no carga ${ic.src}`);
+  // Simula que el navegador ofrece instalar: aparece el aviso en el inicio y el botón llama a prompt().
+  await go('#');
+  await p.evaluate(() => {
+    const e = new Event('beforeinstallprompt', { cancelable: true });
+    e.prompt = () => { window.prompted = true; };
+    e.userChoice = Promise.resolve({ outcome: 'accepted' });
+    window.dispatchEvent(e);
+  });
+  await p.click('.install-card [data-install]');
+  assert.ok(await p.evaluate(() => window.prompted), 'el botón no abre el diálogo de instalar');
+  assert.equal(await p.$('.install-card'), null);
+  // Barra de navegación de 3 botones (48 px abajo): los iconos de la barra quedan por encima y el contenido no se tapa.
+  const cdp = await ctx.newCDPSession(p);
+  const insetOk = await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 24, bottom: 48, left: 0, right: 0 } }).then(() => true, () => false);
+  if (insetOk) {
+    await p.reload(); await p.waitForTimeout(300);
+    const r = await p.evaluate(() => {
+      scrollTo(0, 1e6);
+      const nav = document.getElementById('nav').getBoundingClientRect();
+      const link = document.querySelector('#nav a').getBoundingClientRect();
+      const last = [...document.querySelectorAll('.lang-list li')].pop().getBoundingClientRect();
+      return { linkBottom: link.bottom, navTop: nav.top, lastBottom: last.bottom, vh: innerHeight };
+    });
+    assert.ok(r.linkBottom <= r.vh - 48, `los botones de la barra pisan la zona del sistema: ${JSON.stringify(r)}`);
+    assert.ok(r.lastBottom <= r.navTop, `la barra tapa el final de la página: ${JSON.stringify(r)}`);
+    await shot('08c-zona-segura');
+    await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: {} }).catch(() => {});
+  }
 
   step('copia de seguridad');
   await go('#progress');

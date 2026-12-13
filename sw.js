@@ -1,9 +1,9 @@
 // Caché sencilla para usar la app sin conexión (la voz depende del sistema).
-const CACHE = 'trio-v12';
+const CACHE = 'trio-v13';
 const FILES = [
-  './', 'index.html', 'css/styles.css', 'icon.svg', 'manifest.webmanifest', 'audio/manifest.json',
+  './', 'index.html', 'css/styles.css', 'icon.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'audio/manifest.json',
   'js/app.js', 'js/store.js', 'js/speech.js', 'js/scenes.js', 'js/migrate-v1.js',
-  'js/content.js', 'js/ui.js', 'js/reminder.js', 'js/srs.js', 'js/profiles.js', 'js/wordle.js', 'js/pitch.js', 'js/charts.js', 'js/report.js', 'js/pronunciation.js', 'js/exercises.js', 'js/hangul.js', 'js/tones.js', 'js/hanzi.js', 'js/kana.js',
+  'js/content.js', 'js/ui.js', 'js/reminder.js', 'js/srs.js', 'js/profiles.js', 'js/wordle.js', 'js/pitch.js', 'js/charts.js', 'js/report.js', 'js/pronunciation.js', 'js/themes.js', 'js/install.js', 'js/exercises.js', 'js/hangul.js', 'js/tones.js', 'js/hanzi.js', 'js/kana.js',
   'js/screens/home.js', 'js/screens/path.js', 'js/screens/unit.js', 'js/screens/learn.js',
   'js/screens/dialog.js', 'js/screens/review.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/study.js', 'js/screens/exam.js',
   'js/screens/writing.js', 'js/screens/speak.js', 'js/screens/challenges.js', 'js/screens/culture.js', 'js/screens/profile.js',
@@ -58,7 +58,7 @@ async function maybeRemind() {
   const [h, m] = String(info.at || '19:00').split(':').map(Number);
   if (shown === today || (info.day === today && info.done) || now.getHours() * 60 + now.getMinutes() < h * 60 + m) return;
   await c.put('avisado.json', new Response(JSON.stringify(today)));
-  await self.registration.showNotification('Hora de practicar idiomas', { body: 'Unos minutos al día: repasa lo pendiente y haz los retos de hoy.', icon: 'icon.svg', tag: 'recordatorio' });
+  await self.registration.showNotification('Hora de practicar idiomas', { body: 'Unos minutos al día: repasa lo pendiente y haz los retos de hoy.', icon: 'icons/icon-192.png', tag: 'recordatorio' });
 }
 self.addEventListener('periodicsync', (e) => { if (e.tag === 'recordatorio') e.waitUntil(maybeRemind()); });
 self.addEventListener('notificationclick', (e) => {

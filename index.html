@@ -6,9 +6,14 @@
   <title>Trío: aprende coreano, chino, japonés y sueco</title>
   <meta name="claude:search" content="App para aprender coreano, chino mandarín, japonés y sueco en español, con temario por niveles basado en libros de texto. Tarjetas con audio, ejercicios de reconocer y de producir (escribir, trazar caracteres chinos, montar sílabas coreanas, leer kana con furigana), diálogos con huecos, tonos del chino en color, repaso espaciado, racha, copia de seguridad y tema oscuro. Camino de lecciones con fotos de cada país; cada idioma con su color: jade, cinabrio, ciruelo y azul lago.">
   <meta name="description" content="Aprende coreano, chino, japonés y sueco con tarjetas, audio y repaso espaciado.">
-  <meta name="theme-color" content="#17203A">
+  <meta name="theme-color" content="#F2F4F7">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Trío">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Serif+KR:wght@500;700&family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
@@ -37,6 +42,9 @@
   </nav>
 
   <script>
+    // Instalar la app: el navegador avisa una vez (beforeinstallprompt) y puede hacerlo antes de que carguen los
+    // módulos; se guarda aquí y js/install.js enseña el botón «Instalar app».
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.trioInstall = e; window.dispatchEvent(new Event('trio-installable')); });
     // Si llega una versión nueva de la app (sw.js nuevo), recarga una vez. Va aquí, en línea y no en js/app.js,
     // porque el index.html siempre llega nuevo pero los módulos JS podían venir viejos de la caché del navegador.
     if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {

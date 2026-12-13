@@ -2,6 +2,7 @@ import * as store from '../store.js';
 import { scene } from '../scenes.js';
 import { LANGS, ALL, keysOf, langKeys } from '../content.js';
 import { view, esc, plural, gl, ring, unitIcon, setTheme, updateNav, weekStrip } from '../ui.js';
+import { installCard, bindInstall } from '../install.js';
 
 // Retos que cuentan en el resumen (el cuarto, carácter o pronunciación, según el idioma).
 const RETOS = (id) => ['wordle', 'frase', 'reloj', ['zh', 'ja'].includes(id) ? 'char' : 'speak'];
@@ -41,6 +42,7 @@ export function home() {
       </div>
     </header>
     ${reminderBanner(goal)}
+    <div data-install-slot>${installCard()}</div>
     ${weekStrip()}
     ${lastUnit ? `<a class="continue" href="#learn-${lastLang.id}-${lastUnit.idx}">
       ${ring(store.mastery(keysOf(lastUnit)), `var(--${lastLang.id})`, unitIcon(lastLang, lastUnit), 'ring-sm')}
@@ -71,4 +73,5 @@ export function home() {
       }).join('')}
     </ul>
     ${due ? `<a class="review-banner" href="#review"><b>${plural(due, 'repaso pendiente', 'repasos pendientes')} para repasar</b><span class="btn btn-small">Repasar</span></a>` : ''}`;
+  bindInstall(view);
 }

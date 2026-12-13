@@ -4,9 +4,17 @@ import * as voice from '../speech.js';
 import { ALL, LANGS } from '../content.js';
 import { view, esc, gl, setTheme, updateNav, applyTheme } from '../ui.js';
 import { reminderIcs, enableNotifications, notifySupported } from '../reminder.js';
+import { THEMES } from '../themes.js';
+import { installSection, bindInstall } from '../install.js';
 
 const SAMPLE = { ko: '안녕하세요, 만나서 반갑습니다', zh: '你好，认识你很高兴', ja: 'はじめまして、よろしくお願いします', sv: 'Hej, trevligt att träffas' };
-const THEMES = [['auto', 'Como el sistema'], ['light', 'Claro'], ['dark', 'Oscuro']];
+
+// Muestra de un tema: fondo, tarjeta, texto y acento. 'auto' se dibuja mitad claro, mitad oscuro.
+function swatch(t) {
+  const [a, b] = t.id === 'auto' ? [THEMES[1], THEMES[2]] : [t, t];
+  return `<span class="theme-swatch" aria-hidden="true" style="--sw-paper:${a.paper};--sw-paper2:${b.paper};--sw-surface:${a.surface};--sw-ink:${a.ink};--sw-accent:${a.accent}">
+    <span class="sw-card"><span class="sw-line"></span><span class="sw-line short"></span><span class="sw-dot"></span></span></span>`;
+}
 
 export function settings() {
   setTheme(null);
@@ -29,10 +37,19 @@ export function settings() {
       </label>
       <label class="switch"><input type="checkbox" data-tones ${store.getSetting('tones', true) ? 'checked' : ''}> Colorear los tonos del chino</label>
       <p class="tone-legend"><span class="t1">1 ā</span><span class="t2">2 á</span><span class="t3">3 ǎ</span><span class="t4">4 à</span><span class="t5">neutro</span></p>
-      <fieldset class="seg"><legend>Tema</legend>
-        ${THEMES.map(([v, label]) => `<label><input type="radio" name="theme" value="${v}" ${theme === v ? 'checked' : ''}> ${label}</label>`).join('')}
-      </fieldset>
     </section>
+    <section class="voice-card">
+      <h2>Tema</h2>
+      <fieldset class="theme-grid"><legend class="sr-only">Tema de la app</legend>
+        ${THEMES.map((t) => `<label class="theme-opt">
+          <input type="radio" name="theme" value="${t.id}" ${theme === t.id ? 'checked' : ''}>
+          ${swatch(t)}
+          <span><b>${t.label}</b><br><span class="muted">${t.desc}</span></span>
+        </label>`).join('')}
+      </fieldset>
+      <p class="muted">Se guarda en tu perfil: cada persona puede tener el suyo.</p>
+    </section>
+    ${installSection()}
     <section class="voice-card">
       <h2>Recordatorio diario</h2>
       <p class="muted">Descarga un evento diario para tu calendario (Google, Apple u Outlook) con aviso a la hora que elijas. Ábrelo en el móvil para añadirlo.</p>
@@ -91,6 +108,7 @@ export function settings() {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
   view.querySelector('[data-tones]').addEventListener('change', (e) => store.setSetting('tones', e.target.checked));
+  bindInstall(view);
   view.querySelectorAll('input[name=theme]').forEach((r) => r.addEventListener('change', () => { store.setSetting('theme', r.value); applyTheme(); }));
   view.querySelectorAll('.voice-card[data-lang]').forEach((card) => {
     const l = LANGS[card.dataset.lang];

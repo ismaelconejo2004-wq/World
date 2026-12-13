@@ -12,6 +12,9 @@ import { targetTiles, guessTiles, score, pinyinTiles, pickDaily, hash, shareGrid
 import { romajiToKana, toRomaji } from '../js/kana.js';
 import { detect, track, normalize, downsample, toneShape } from '../js/pitch.js';
 import { lastDays, learnedSeries, bars, line } from '../js/charts.js';
+import { readFileSync, existsSync } from 'node:fs';
+import { THEMES, resolveTheme, themeAttr, barColor, isDark } from '../js/themes.js';
+import { platformOf } from '../js/install.js';
 
 const NOW = Date.UTC(2026, 11, 13, 12);
 const items = (l) => l.levels.flatMap((lv) => lv.units).flatMap((u) => u.items).map(([t, r, es, p, say, kana]) => ({ t, r, es, kana }));
@@ -215,4 +218,50 @@ test('perfiles: el progreso de cada perfil va por separado', async () => {
   const { data } = store.parseCode(store.exportCode());
   assert.equal(data.profile.name, 'Ana', 'la copia lleva el nombre para crear el perfil en otro dispositivo');
   assert.equal(data.progress.xp, 5);
+});
+
+const ROOT = new URL('../', import.meta.url);
+const readText = (f) => readFileSync(new URL(f, ROOT), 'utf8');
+
+test('temas: «sistema» sigue al móvil y un valor desconocido no rompe nada', () => {
+  assert.equal(resolveTheme('auto', true), 'dark');
+  assert.equal(resolveTheme('auto', false), 'light');
+  assert.equal(resolveTheme('sepia', true), 'sepia', 'un tema elegido no depende del sistema');
+  assert.equal(resolveTheme('lila', false), 'light', 'valor viejo o roto → como el sistema');
+  assert.equal(themeAttr('auto'), null);
+  assert.equal(themeAttr('lila'), null);
+  assert.equal(themeAttr('black'), 'black');
+  assert.equal(barColor('black', false), '#000000', 'las barras del sistema van del color del fondo');
+  assert.equal(barColor('auto', true), '#141B2E');
+  assert.ok(isDark('black', false) && !isDark('contrast', true));
+});
+
+test('temas: cada tema tiene su bloque en el CSS con el mismo fondo que su muestra', () => {
+  const css = readText('css/styles.css');
+  assert.ok(THEMES.length >= 5 && THEMES[0].id === 'auto');
+  for (const t of THEMES.slice(1)) {
+    if (t.id === 'light') { assert.match(css, new RegExp(`--paper: ${t.paper};`)); continue; }
+    const blocks = [...css.matchAll(new RegExp(`:root\\[data-theme="${t.id}"\\][^{]*\\{([^}]*)\\}`, 'g'))].map((m) => m[1]).join('');
+    assert.ok(blocks.includes('--paper'), `falta el bloque CSS del tema ${t.id}`);
+    assert.ok(css.includes(`--paper: ${t.paper}`), `el fondo de ${t.id} no coincide con su muestra (${t.paper})`);
+  }
+});
+
+test('instalar: detecta iPhone, iPad (que se hace pasar por Mac), Android y escritorio', () => {
+  assert.equal(platformOf('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)'), 'ios');
+  assert.equal(platformOf('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5), 'ios');
+  assert.equal(platformOf('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 0), 'desktop');
+  assert.equal(platformOf('Mozilla/5.0 (Linux; Android 14; SM-A266B) Chrome/131'), 'android');
+});
+
+test('instalar: el manifiesto tiene lo que Chrome pide para instalar y sus ficheros existen', () => {
+  const m = JSON.parse(readText('manifest.webmanifest'));
+  assert.ok(m.name && m.short_name && m.start_url && m.id);
+  assert.ok(['standalone', 'fullscreen', 'minimal-ui'].includes(m.display));
+  const sizes = (purpose) => m.icons.filter((i) => i.purpose.split(' ').includes(purpose)).map((i) => i.sizes);
+  assert.ok(sizes('any').includes('192x192') && sizes('any').includes('512x512'), 'faltan los iconos PNG 192 y 512');
+  assert.ok(sizes('maskable').includes('512x512'), 'falta el icono adaptable (maskable) para Android');
+  for (const f of [...m.icons, ...m.screenshots].map((i) => i.src)) assert.ok(existsSync(new URL(f, ROOT)), `no existe ${f}`);
+  const sw = readText('sw.js');
+  for (const f of ['js/themes.js', 'js/install.js', 'icons/icon-192.png']) assert.ok(sw.includes(`'${f}'`), `sw.js no guarda ${f} para usarla sin conexión`);
 });
