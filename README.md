@@ -27,6 +27,12 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
     después verbos modales, el pasado, ropa y cuerpo, el tiempo y moverse por la ciudad.
 - **Diálogos** al final de cada nivel (4 en coreano, 5 en chino, 3 en sueco): se leen como un chat con audio
   y traducción que se puede ocultar, y luego se practican completando huecos.
+- **Secciones de estudio** en cada idioma (pestañas bajo el paisaje):
+  - **Gramática**: todas las explicaciones del curso por nivel, con ejemplos que se oyen, y práctica de ordenar las frases de cada nivel.
+  - **Palabras**: el vocabulario completo con buscador (sin tildes, en el idioma o en español) y filtro de aprendidas o nuevas.
+  - **Lectura**: un texto corto por nivel (4 en coreano, 5 en chino, 3 en sueco) con audio, romanización y traducción
+    que se pueden ocultar, y preguntas de comprensión.
+  - **Escucha**: frases y diálogos del nivel que se oyen sin verlos; hay que elegir qué significan.
 - **Curva de aprendizaje**: cada unidad se abre al dominar un 30 % de la anterior (se puede saltar);
   cada lección empieza con una explicación corta y las prácticas mezclan palabras de unidades anteriores.
   Primero se reconoce y, cuando ya aciertas una palabra, pasa a producirla.

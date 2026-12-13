@@ -545,6 +545,68 @@ h1:focus { outline: none; }
 .backup-msg.is-ko { color: var(--err); font-weight: 700; }
 .notice .btn { margin-left: 8px; }
 
+/* Secciones de estudio: ruta, gramática, vocabulario, lectura y escucha */
+.study-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 10px 0 16px; }
+.study-tabs a {
+  display: grid; justify-items: center; gap: 2px; padding: 8px 2px 7px;
+  border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  font-weight: 600; font-size: .75rem; text-decoration: none; text-align: center;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.study-tabs a span { font-size: 1.25rem; line-height: 1.1; }
+.study-tabs a[aria-current] { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+
+.gram-level { margin-bottom: 28px; }
+.gram-level h2, .vocab-level h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.gram-card {
+  margin-bottom: 12px; padding: 14px 16px; background: var(--surface); border-radius: var(--r-md);
+  border-left: 6px solid var(--accent); display: grid; gap: 10px;
+}
+.gram-card header { display: flex; align-items: center; gap: 10px; }
+.gram-card header .node-icon { font-size: 1.5rem; }
+.gram-card h3 { font: 700 1.0625rem var(--font-display); }
+.gram-card .link { justify-self: start; padding: 0; }
+.tag { margin-left: auto; font-size: .8125rem; color: var(--muted); white-space: nowrap; }
+
+.vocab-tools { display: grid; gap: 10px; margin-bottom: 14px; }
+.vocab-tools .seg { flex-wrap: nowrap; gap: 6px; }
+.vocab-tools .seg label { padding: 7px 11px; font-size: .875rem; }
+.type-input.search { min-height: 48px; font: 400 1rem var(--font-ui); text-align: left; }
+.vocab-level { margin-bottom: 22px; }
+.vocab-unit h3 { display: flex; align-items: center; gap: 8px; margin: 12px 0 6px; font: 700 1rem var(--font-display); }
+.vocab-unit h3 .node-icon { font-size: 1.25rem; }
+.vocab-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); }
+.vocab-list li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 22px auto; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; }
+.vocab-list li + li { border-top: 1px solid var(--line); }
+.vocab-list li[hidden], .vocab-unit[hidden], .vocab-level[hidden] { display: none; }
+.vocab-word { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.vocab-word .glyph { font-size: 1.25rem; }
+.vocab-pic { font-size: 1.125rem; }
+.vocab-es { font-size: .9375rem; color: var(--muted); }
+.vocab-box { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; box-shadow: inset 0 0 0 2px var(--line); }
+.vocab-box.on { background: var(--ok); color: #fff; box-shadow: none; }
+
+.read-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.read-item {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 14px 16px;
+  background: var(--surface); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line), 0 3px 0 var(--line);
+  text-decoration: none;
+}
+.read-item.is-locked { opacity: .7; }
+.read-icon { font-size: 1.75rem; }
+.read-score { font-weight: 700; color: var(--ok); }
+.reading { display: grid; gap: 4px; padding: 6px 18px; background: var(--surface); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); }
+.read-line { display: grid; gap: 2px; padding: 10px 0; }
+.read-line + .read-line { border-top: 1px dashed var(--line); }
+.read-line .glyph { font-size: 1.375rem; line-height: 1.5; }
+.read-line .link-say { justify-self: start; text-align: left; color: inherit; }
+.read-line.speaking { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); border-radius: 10px; }
+.reading.hide-es .msg-es, .reading.hide-rom .rom { display: none; }
+.read-box { margin: 4px 0 14px; padding: 6px 16px; background: var(--surface); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); }
+.read-box summary { padding: 6px 0; font-weight: 700; cursor: pointer; }
+.read-text { padding-bottom: 10px; line-height: 1.7; }
+.read-text .glyph { font-size: 1.125rem; }
+
 @media (max-width: 460px) {
   .chips { gap: 4px; }
   .chip { padding: 5px 8px; font-size: .875rem; }
@@ -555,6 +617,8 @@ h1:focus { outline: none; }
   .cards { grid-template-columns: 1fr 1fr; }
   .node { width: 124px; }
   .tile-body { max-width: 70%; }
+  .vocab-list li { grid-template-columns: minmax(0, 1fr) 22px auto; }
+  .vocab-es { grid-column: 1; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

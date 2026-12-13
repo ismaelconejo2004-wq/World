@@ -25,6 +25,7 @@ const exists = (f) => access(f).then(() => true, () => false);
 function texts(data) {
   const out = new Set();
   for (const lv of data.levels) for (const [, t] of lv.dialog?.lines || []) out.add(t);
+  for (const r of data.readings || []) for (const [t] of r.lines) out.add(t);
   for (const lv of data.levels) for (const u of lv.units) {
     for (const [t, , , , sayText] of u.items) out.add(sayText || t);
     for (const [tok] of u.s || []) out.add(tok.split('|').join(data.join));

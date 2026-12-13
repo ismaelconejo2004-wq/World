@@ -532,4 +532,92 @@ export default {
       ],
     },
   ],
+  // Lecturas: un texto corto por nivel con preguntas de comprensión (la primera opción es la correcta).
+  readings: [
+    {
+      level: 1, title: 'Mi amigo Li Ming', icon: '🧑‍🤝‍🧑',
+      lines: [
+        ['我叫安娜，我是西班牙人。', 'wǒ jiào Ānnà, wǒ shì Xībānyá rén.', 'Me llamo Anna y soy española.'],
+        ['我的朋友叫李明。', 'wǒ de péngyou jiào Lǐ Míng.', 'Mi amigo se llama Li Ming.'],
+        ['他是中国人，他很高。', 'tā shì Zhōngguó rén, tā hěn gāo.', 'Es chino y es muy alto.'],
+        ['李明喜欢喝茶，不喜欢喝咖啡。', 'Lǐ Míng xǐhuan hē chá, bù xǐhuan hē kāfēi.', 'A Li Ming le gusta el té, no el café.'],
+        ['我喜欢喝咖啡。', 'wǒ xǐhuan hē kāfēi.', 'A mí me gusta el café.'],
+        ['我们是好朋友。', 'wǒmen shì hǎo péngyou.', 'Somos buenos amigos.'],
+      ],
+      questions: [
+        ['¿De dónde es Anna?', 'De España', 'De China', 'De Corea', 'De Suecia'],
+        ['¿Cómo es Li Ming?', 'Alto', 'Bajo', 'Mayor', 'Muy joven'],
+        ['¿Qué le gusta beber a Li Ming?', 'Té', 'Café', 'Agua', 'Cerveza'],
+        ['¿Qué relación tienen?', 'Son buenos amigos', 'Son hermanos', 'Son compañeros de trabajo', 'No se conocen'],
+      ],
+    },
+    {
+      level: 2, title: 'Mi día', icon: '⏰',
+      lines: [
+        ['我是大学生，我在北京学习。', 'wǒ shì dàxuéshēng, wǒ zài Běijīng xuéxí.', 'Soy universitaria y estudio en Pekín.'],
+        ['我每天七点起床。', 'wǒ měi tiān qī diǎn qǐchuáng.', 'Me levanto todos los días a las siete.'],
+        ['八点我去学校上课。', 'bā diǎn wǒ qù xuéxiào shàng kè.', 'A las ocho voy a clase.'],
+        ['中午我和同学一起吃饭。', 'zhōngwǔ wǒ hé tóngxué yìqǐ chī fàn.', 'A mediodía como con mis compañeros.'],
+        ['下午我去图书馆看书。', 'xiàwǔ wǒ qù túshūguǎn kàn shū.', 'Por la tarde voy a la biblioteca a leer.'],
+        ['晚上我给妈妈打电话。', 'wǎnshang wǒ gěi māma dǎ diànhuà.', 'Por la noche llamo a mi madre.'],
+      ],
+      questions: [
+        ['¿Dónde estudia?', 'En Pekín', 'En Shanghái', 'En Madrid', 'En Seúl'],
+        ['¿A qué hora se levanta?', 'A las siete', 'A las ocho', 'A las seis', 'A mediodía'],
+        ['¿Qué hace por la tarde?', 'Lee en la biblioteca', 'Trabaja', 'Duerme', 'Juega al fútbol'],
+        ['¿A quién llama por la noche?', 'A su madre', 'A su padre', 'A un amigo', 'A su profesor'],
+      ],
+    },
+    {
+      level: 3, title: 'Un día de compras', icon: '🛍️',
+      lines: [
+        ['昨天天气很冷，还下雪了。', 'zuótiān tiānqì hěn lěng, hái xià xuě le.', 'Ayer hizo mucho frío y además nevó.'],
+        ['我想买一件衣服。', 'wǒ xiǎng mǎi yí jiàn yīfu.', 'Quería comprar una prenda de ropa.'],
+        ['我坐地铁去商店。', 'wǒ zuò dìtiě qù shāngdiàn.', 'Fui a la tienda en metro.'],
+        ['商店离我家不远。', 'shāngdiàn lí wǒ jiā bù yuǎn.', 'La tienda no está lejos de mi casa.'],
+        ['那件衣服太贵了，三百块！', 'nà jiàn yīfu tài guì le, sānbǎi kuài!', '¡Esa prenda era demasiado cara: trescientos yuanes!'],
+        ['我没买，我买了一件便宜的。', 'wǒ méi mǎi, wǒ mǎi le yí jiàn piányi de.', 'No la compré; compré una barata.'],
+      ],
+      questions: [
+        ['¿Qué tiempo hizo ayer?', 'Frío y nieve', 'Calor', 'Lluvia', 'Viento'],
+        ['¿Cómo fue a la tienda?', 'En metro', 'En taxi', 'Andando', 'En autobús'],
+        ['¿Cuánto costaba la primera prenda?', '300 yuanes', '30 yuanes', '100 yuanes', '3.000 yuanes'],
+        ['¿Qué compró al final?', 'Una prenda barata', 'La prenda cara', 'Nada', 'Unos zapatos'],
+      ],
+    },
+    {
+      level: 4, title: 'En la Universidad de Pekín', icon: '🎓',
+      lines: [
+        ['我是留学生，我在北京大学学习中文。', 'wǒ shì liúxuéshēng, wǒ zài Běijīng Dàxué xuéxí Zhōngwén.', 'Soy estudiante extranjera y estudio chino en la Universidad de Pekín.'],
+        ['我觉得汉字很难，口语不难。', 'wǒ juéde Hànzì hěn nán, kǒuyǔ bù nán.', 'Creo que los caracteres son difíciles, pero hablar no.'],
+        ['学校旁边有一个饭馆。', 'xuéxiào pángbiān yǒu yí ge fànguǎn.', 'Al lado de la universidad hay un restaurante.'],
+        ['中午我常常去那儿吃饭。', 'zhōngwǔ wǒ chángcháng qù nàr chī fàn.', 'A mediodía suelo ir allí a comer.'],
+        ['那儿的糖醋鱼好吃极了。', 'nàr de tángcù yú hǎochī jíle.', 'Su pescado agridulce está buenísimo.'],
+        ['下午我骑自行车回家。', 'xiàwǔ wǒ qí zìxíngchē huí jiā.', 'Por la tarde vuelvo a casa en bici.'],
+      ],
+      questions: [
+        ['¿Qué estudia?', 'Chino', 'Inglés', 'Matemáticas', 'Español'],
+        ['¿Qué le parece difícil?', 'Los caracteres', 'Hablar', 'Los tonos', 'Nada'],
+        ['¿Qué hay al lado de la universidad?', 'Un restaurante', 'Un banco', 'Una tienda', 'Un hospital'],
+        ['¿Cómo vuelve a casa?', 'En bici', 'En metro', 'Andando', 'En taxi'],
+      ],
+    },
+    {
+      level: 5, title: 'Me he resfriado', icon: '🤒',
+      lines: [
+        ['上个周末，我和朋友去踢足球。', 'shàng ge zhōumò, wǒ hé péngyou qù tī zúqiú.', 'El fin de semana pasado fui a jugar al fútbol con unos amigos.'],
+        ['那天很冷，还下雨了。', 'nà tiān hěn lěng, hái xià yǔ le.', 'Ese día hacía mucho frío y además llovió.'],
+        ['星期一我感冒了，还发烧。', 'xīngqīyī wǒ gǎnmào le, hái fāshāo.', 'El lunes me resfrié y tenía fiebre.'],
+        ['我去了医院，医生给了我一些药。', 'wǒ qù le yīyuàn, yīshēng gěi le wǒ yìxiē yào.', 'Fui al hospital y el médico me dio unas medicinas.'],
+        ['他说我要多喝水，多休息。', 'tā shuō wǒ yào duō hē shuǐ, duō xiūxi.', 'Me dijo que bebiera mucha agua y descansara mucho.'],
+        ['现在我的身体好多了。', 'xiànzài wǒ de shēntǐ hǎo duō le.', 'Ahora estoy mucho mejor.'],
+      ],
+      questions: [
+        ['¿Qué hizo el fin de semana pasado?', 'Jugar al fútbol', 'Ir de compras', 'Ir al cine', 'Estudiar'],
+        ['¿Qué tiempo hacía?', 'Frío y lluvia', 'Calor', 'Nieve', 'Sol'],
+        ['¿Qué le pasó el lunes?', 'Se resfrió y tuvo fiebre', 'Perdió el autobús', 'Se hizo daño en el pie', 'Nada'],
+        ['¿Qué le dijo el médico?', 'Que bebiera agua y descansara', 'Que hiciera deporte', 'Que comiera más', 'Que fuera a trabajar'],
+      ],
+    },
+  ],
 };

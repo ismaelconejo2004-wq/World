@@ -23,7 +23,13 @@ function prepare(raw) {
     ...lv.dialog, level: li,
     lines: lv.dialog.lines.map(([who, t, r, es, gap = '']) => ({ who, t, r, es, gap })),
   } : null));
-  return { ...raw, units, dialogs };
+  // Lecturas: la primera opción de cada pregunta es la correcta.
+  const readings = (raw.readings || []).map((r, i) => ({
+    ...r, idx: i,
+    lines: r.lines.map(([t, rom, es]) => ({ t, r: rom, es })),
+    questions: r.questions.map(([q, ...options]) => ({ q, answer: options[0], options })),
+  }));
+  return { ...raw, units, dialogs, readings };
 }
 
 export const LANGS = Object.fromEntries([ko, zh, sv].map((l) => [l.id, prepare(l)]));
@@ -60,6 +66,9 @@ export function dialogOpen(lang, li) {
   const units = levelUnits(lang, li);
   return unlocked(lang, units[units.length - 1].idx);
 }
+
+// Una lectura se abre como el diálogo de su nivel.
+export const readingOpen = (lang, r) => dialogOpen(lang, r.level);
 
 // Tonos de una frase troceada: cada trozo se busca en el vocabulario.
 export function sentenceTones(lang, s) {

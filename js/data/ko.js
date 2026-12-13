@@ -411,4 +411,78 @@ export default {
       ],
     },
   ],
+  // Lecturas: un texto corto por nivel con preguntas de comprensión (la primera opción es la correcta).
+  readings: [
+    {
+      level: 1, title: 'En la cafetería', icon: '☕',
+      lines: [
+        ['안녕하세요. 저는 마리아예요.', 'annyeonghaseyo. jeoneun mariayeyo.', 'Hola. Soy María.'],
+        ['저는 스페인 사람이에요.', 'jeoneun seupein saramieyo.', 'Soy española.'],
+        ['이 사람은 민수예요.', 'i sarameun minsuyeyo.', 'Esta persona es Minsu.'],
+        ['민수는 한국 사람이에요.', 'minsuneun hanguk saramieyo.', 'Minsu es coreano.'],
+        ['여기는 카페예요.', 'yeogineun kapeyeyo.', 'Esto es una cafetería.'],
+        ['커피 주세요!', 'keopi juseyo!', '¡Un café, por favor!'],
+      ],
+      questions: [
+        ['¿De dónde es María?', 'De España', 'De Corea', 'De China', 'De Suecia'],
+        ['¿Quién es Minsu?', 'Un chico coreano', 'Un profesor español', 'El camarero', 'El hermano de María'],
+        ['¿Dónde están?', 'En una cafetería', 'En casa', 'En la escuela', 'En el banco'],
+        ['¿Qué piden?', 'Café', 'Agua', 'Té', 'Zumo'],
+      ],
+    },
+    {
+      level: 2, title: 'Un domingo', icon: '☀️',
+      lines: [
+        ['어제는 일요일이었어요.', 'eojeneun iryoirieosseoyo.', 'Ayer fue domingo.'],
+        ['저는 아침에 빵을 먹었어요.', 'jeoneun achime ppangeul meogeosseoyo.', 'Por la mañana comí pan.'],
+        ['그리고 커피를 마셨어요.', 'geurigo keopireul masyeosseoyo.', 'Y bebí café.'],
+        ['오후에 친구를 만나고 싶었어요.', 'ohue chingureul mannago sipeosseoyo.', 'Por la tarde quería ver a un amigo.'],
+        ['그런데 친구는 바빴어요.', 'geureonde chinguneun bappasseoyo.', 'Pero mi amigo estaba ocupado.'],
+        ['그래서 저는 영화를 봤어요.', 'geuraeseo jeoneun yeonghwareul bwasseoyo.', 'Así que vi una película.'],
+        ['영화는 재미있었어요!', 'yeonghwaneun jaemiisseosseoyo!', '¡La película fue divertida!'],
+      ],
+      questions: [
+        ['¿Qué día fue ayer?', 'Domingo', 'Lunes', 'Viernes', 'Sábado'],
+        ['¿Qué desayunó?', 'Pan y café', 'Arroz y té', 'Nada', 'Fruta y agua'],
+        ['¿Por qué no vio a su amigo?', 'Su amigo estaba ocupado', 'Estaba enfermo', 'Llovía', 'Su amigo estaba en Busan'],
+        ['¿Qué tal la película?', 'Divertida', 'Aburrida', 'Muy larga', 'Triste'],
+      ],
+    },
+    {
+      level: 3, title: 'La familia de Jisu', icon: '👪',
+      lines: [
+        ['제 이름은 지수예요.', 'je ireumeun jisuyeyo.', 'Me llamo Jisu.'],
+        ['저는 스무 살이에요.', 'jeoneun seumu sarieyo.', 'Tengo veinte años.'],
+        ['우리 가족은 다섯 명이에요.', 'uri gajogeun daseot myeongieyo.', 'En mi familia somos cinco.'],
+        ['엄마, 아빠, 오빠, 동생, 그리고 저예요.', 'eomma, appa, oppa, dongsaeng, geurigo jeoyeyo.', 'Mamá, papá, mi hermano mayor, mi hermano pequeño y yo.'],
+        ['우리는 서울에 살아요.', 'urineun seoure sarayo.', 'Vivimos en Seúl.'],
+        ['오빠는 부산에서 일해요.', 'oppaneun busaneseo ilhaeyo.', 'Mi hermano mayor trabaja en Busan.'],
+        ['저는 오빠를 정말 좋아해요.', 'jeoneun oppareul jeongmal joahaeyo.', 'Quiero mucho a mi hermano mayor.'],
+      ],
+      questions: [
+        ['¿Cuántos años tiene Jisu?', 'Veinte', 'Doce', 'Quince', 'Treinta'],
+        ['¿Cuántas personas hay en su familia?', 'Cinco', 'Cuatro', 'Tres', 'Seis'],
+        ['¿Dónde vive la familia?', 'En Seúl', 'En Busan', 'En Madrid', 'En Pekín'],
+        ['¿Dónde trabaja su hermano mayor?', 'En Busan', 'En Seúl', 'En una cafetería', 'En casa'],
+      ],
+    },
+    {
+      level: 4, title: 'Un fin de semana ocupado', icon: '🗓️',
+      lines: [
+        ['이번 주말에 저는 바빠요.', 'ibeon jumare jeoneun bappayo.', 'Este fin de semana estoy ocupado.'],
+        ['토요일 아침에 수영을 할 거예요.', 'toyoil achime suyeongeul hal geoyeyo.', 'El sábado por la mañana iré a nadar.'],
+        ['저는 수영을 잘 해요.', 'jeoneun suyeongeul jal haeyo.', 'Nado bien.'],
+        ['오후에는 친구하고 가게에 갈 거예요.', 'ohueneun chinguhago gagee gal geoyeyo.', 'Por la tarde iré a una tienda con un amigo.'],
+        ['새 신발을 살 거예요.', 'sae sinbareul sal geoyeyo.', 'Compraré zapatos nuevos.'],
+        ['일요일에는 쉴 거예요.', 'iryoireneun swil geoyeyo.', 'El domingo descansaré.'],
+        ['집에서 음악을 듣고 책을 읽을 거예요.', 'jibeseo eumageul deutgo chaegeul ilgeul geoyeyo.', 'En casa escucharé música y leeré un libro.'],
+      ],
+      questions: [
+        ['¿Qué hará el sábado por la mañana?', 'Nadar', 'Ir de compras', 'Descansar', 'Leer'],
+        ['¿Con quién irá a la tienda?', 'Con un amigo', 'Con su madre', 'Solo', 'Con su hermana'],
+        ['¿Qué va a comprar?', 'Zapatos', 'Ropa', 'Un libro', 'Comida'],
+        ['¿Qué hará el domingo?', 'Descansar en casa', 'Trabajar', 'Viajar', 'Ir al cine'],
+      ],
+    },
+  ],
 };

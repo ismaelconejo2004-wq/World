@@ -45,12 +45,29 @@ for (const l of LANGS) {
   });
 }
 
+for (const l of LANGS) {
+  test(`${l.id}: las lecturas tienen texto y preguntas válidas`, () => {
+    assert.ok(l.readings?.length >= 3, `${l.id}: faltan lecturas`);
+    for (const r of l.readings) {
+      assert.ok(r.title && r.icon && l.levels[r.level], `${l.id}: lectura sin título, icono o nivel válido`);
+      assert.ok(r.lines.length >= 4, `${l.id} «${r.title}»: texto demasiado corto`);
+      for (const [t, rom, es] of r.lines) assert.ok(t && es && (l.id === 'sv' || rom), `${l.id} «${r.title}»: línea incompleta`);
+      assert.ok(r.questions.length >= 3, `${l.id} «${r.title}»: pocas preguntas`);
+      for (const [q, ...opts] of r.questions) {
+        assert.ok(q && opts.length === 4, `${l.id} «${r.title}»: la pregunta «${q}» necesita 4 opciones`);
+        assert.equal(new Set(opts).size, 4, `${l.id} «${r.title}»: opciones repetidas en «${q}»`);
+      }
+    }
+  });
+}
+
 test('zh: el pinyin cuadra con los caracteres y hay trazos para todos', () => {
   for (const u of units(zh)) for (const [t, r] of u.items) {
     assert.ok(charTones(t, r), `sin tonos para ${t} ${r} (${syllables(r).join('/')})`);
     for (const c of t) if (/\p{Script=Han}/u.test(c)) assert.ok(CHARS.includes(c), `faltan los trazos de ${c}`);
   }
   for (const lv of zh.levels) for (const [, t, r] of lv.dialog?.lines || []) assert.ok(charTones(t, r), `diálogo sin tonos: ${t}`);
+  for (const rd of zh.readings) for (const [t, r] of rd.lines) assert.ok(charTones(t, r), `lectura sin tonos: ${t}`);
 });
 
 test('tonos: sílabas y números', () => {

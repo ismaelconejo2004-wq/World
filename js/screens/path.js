@@ -4,6 +4,7 @@ import { scene } from '../scenes.js';
 import { LANGS, DONE_AT, keysOf, langKeys, levelUnits, nextUnit, unlocked, dialogOpen } from '../content.js';
 import { view, esc, gl, ring, unitIcon, setTheme, updateNav } from '../ui.js';
 import { home } from './home.js';
+import { studyTabs } from './study.js';
 
 // Posiciones horizontales del camino (en % del ancho).
 const WIND = [50, 72, 80, 68, 46, 26, 18, 30];
@@ -26,6 +27,7 @@ export function langPage(id) {
         <div><h1>${lang.name}</h1><p>${lang.native}, ${store.learnedCount(langKeys(lang))} de ${langKeys(lang).length} palabras</p></div>
       </div>
     </header>
+    ${studyTabs(lang, 'lang')}
     ${lang.levels.map((lv, li) => {
       const units = levelUnits(lang, li);
       const dialog = lang.dialogs[li];

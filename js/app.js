@@ -9,8 +9,10 @@ import { review, unitQuiz } from './screens/review.js';
 import { dialogPage, gapsPage } from './screens/dialog.js';
 import { progress } from './screens/progress.js';
 import { settings } from './screens/settings.js';
+import { grammarPage, grammarQuiz, vocabPage, readingList, readingPage, readingQuiz, listenPage, hearQuiz } from './screens/study.js';
 
 // Rutas: #lang-ko, #unit-ko-2, #learn-ko-2, #quiz-ko-2, #dialog-ko-1, #gaps-ko-1, #review, #progress, #ajustes
+// Estudio: #gram-ko, #gquiz-ko-1, #vocab-ko, #read-ko, #text-ko-0, #rquiz-ko-0, #listen-ko, #hear-ko-1
 const ROUTES = {
   lang: (p) => langPage(p[1]),
   unit: (p) => unitPage(p[1], +p[2]),
@@ -18,6 +20,14 @@ const ROUTES = {
   quiz: (p) => unitQuiz(p[1], +p[2]),
   dialog: (p) => dialogPage(p[1], +p[2]),
   gaps: (p) => gapsPage(p[1], +p[2]),
+  gram: (p) => grammarPage(p[1]),
+  gquiz: (p) => grammarQuiz(p[1], +p[2]),
+  vocab: (p) => vocabPage(p[1]),
+  read: (p) => readingList(p[1]),
+  text: (p) => readingPage(p[1], +p[2]),
+  rquiz: (p) => readingQuiz(p[1], +p[2]),
+  listen: (p) => listenPage(p[1]),
+  hear: (p) => hearQuiz(p[1], +p[2]),
   review,
   progress,
   ajustes: settings,

@@ -91,6 +91,22 @@ export function gapQuestions(lang, dialog) {
   });
 }
 
+// Comprensión lectora: una pregunta por pregunta del texto, con las opciones mezcladas.
+export const readingQuestions = (lang, reading) =>
+  reading.questions.map((q) => ({ kind: 'read', lang, reading, q, options: shuffle(q.options) }));
+
+// Comprensión auditiva: frases y líneas de diálogo de un nivel; se elige el significado.
+export function hearQuestions(lang, li, n = 8) {
+  const pool = [
+    ...levelUnits(lang, li).flatMap((u) => u.sents.map((s) => ({ t: sentenceText(lang, s), r: '', es: s.es }))),
+    ...(lang.dialogs[li]?.lines || []).map((l) => ({ t: l.t, r: l.r, es: l.es })),
+  ].filter((x, i, a) => a.findIndex((y) => y.es === x.es) === i);
+  return shuffle(pool).slice(0, n).map((x) => ({
+    kind: 'hear', lang, item: x,
+    options: shuffle([x.es, ...shuffle(pool.filter((y) => y.es !== x.es)).slice(0, 3).map((y) => y.es)]),
+  }));
+}
+
 // ---------- motor de la sesión ----------
 export function quiz(questions, { back, backLabel, onEnd }) {
   updateNav(null);
@@ -128,7 +144,7 @@ export function quiz(questions, { back, backLabel, onEnd }) {
     setTheme(q.lang);
     setKeys(null);
     const head = progressBar(pos, questions.length, back);
-    const R = { choice: renderChoice, match: renderMatch, build: renderBuild, type: renderType, stroke: renderStroke, compose: renderCompose, gap: renderGap };
+    const R = { choice: renderChoice, match: renderMatch, build: renderBuild, type: renderType, stroke: renderStroke, compose: renderCompose, gap: renderGap, read: renderRead, hear: renderHear };
     R[q.kind](q, head, done, wordFb);
   };
   render();
@@ -406,4 +422,54 @@ function renderGap(q, head, done) {
   };
   buttons.forEach((b) => b.addEventListener('click', () => choose(+b.dataset.k)));
   setKeys((e) => { const n = parseInt(e.key, 10); if (n >= 1 && n <= buttons.length) choose(n - 1); });
+}
+
+// Opciones en español con una respuesta correcta (lectura y escucha).
+function chooseEs(q, correct, done, fbHtml, after) {
+  const buttons = [...view.querySelectorAll('.option')];
+  let answered = false;
+  const choose = (k) => {
+    if (answered) return;
+    answered = true;
+    const ok = q.options[k] === correct;
+    buttons.forEach((b, j) => {
+      b.disabled = true;
+      if (q.options[j] === correct) b.classList.add('correct');
+      else if (j === k) b.classList.add('wrong');
+    });
+    done(ok, fbHtml, after);
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => choose(+b.dataset.k)));
+  setKeys((e) => { const n = parseInt(e.key, 10); if (n >= 1 && n <= buttons.length) choose(n - 1); });
+}
+const esOptions = (q) => `<ol class="options">
+  ${q.options.map((o, k) => `<li><button class="option" data-k="${k}"><kbd>${k + 1}</kbd><span>${esc(o)}</span></button></li>`).join('')}
+</ol>`;
+
+function renderRead(q, head, done) {
+  const { lang, reading } = q;
+  view.innerHTML = `${head}
+    <details class="read-box" open>
+      <summary>${esc(reading.title)}</summary>
+      <div class="read-text">${reading.lines.map((l) => word(lang, l.t, l.r)).join(' ')}</div>
+    </details>
+    <section class="question"><p class="prompt">${esc(q.q.q)}</p></section>
+    ${esOptions(q)}
+    <div class="feedback" hidden></div>`;
+  chooseEs(q, q.q.answer, done, `<p>${esc(q.q.answer)}</p>`);
+}
+
+function renderHear(q, head, done) {
+  const { lang, item } = q;
+  view.innerHTML = `${head}
+    <section class="question">
+      <p class="prompt">Escucha: ¿qué significa?</p>
+      <div class="listen">${speakerBtn(lang, item.t, 'speak-xl')}<button class="link" data-slow>Más despacio</button></div>
+    </section>
+    ${esOptions(q)}
+    <div class="feedback" hidden></div>`;
+  view.querySelector('[data-speak]').addEventListener('click', () => voice.speak(item.t, lang.voice));
+  view.querySelector('[data-slow]').addEventListener('click', () => voice.speak(item.t, lang.voice, true));
+  voice.speak(item.t, lang.voice);
+  chooseEs(q, item.es, done, `<p class="fb-word">${word(lang, item.t, item.r)}</p>${rom(lang, item.r)}<p>${esc(item.es)}</p>`);
 }

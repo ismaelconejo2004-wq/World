@@ -346,4 +346,58 @@ export default {
       ],
     },
   ],
+  // Lecturas: un texto corto por nivel con preguntas de comprensión (la primera opción es la correcta).
+  readings: [
+    {
+      level: 1, title: 'Me llamo Lucía', icon: '🙋',
+      lines: [
+        ['Hej! Jag heter Lucía.', '', '¡Hola! Me llamo Lucía.'],
+        ['Jag är från Spanien.', '', 'Soy de España.'],
+        ['Jag är student och jag bor i Stockholm.', '', 'Soy estudiante y vivo en Estocolmo.'],
+        ['Jag har en katt. Katten heter Max.', '', 'Tengo un gato. El gato se llama Max.'],
+        ['Min vän heter Erik. Han har en hund.', '', 'Mi amigo se llama Erik. Tiene un perro.'],
+        ['Hunden är stor!', '', '¡El perro es grande!'],
+      ],
+      questions: [
+        ['¿De dónde es Lucía?', 'De España', 'De Suecia', 'De Italia', 'De Francia'],
+        ['¿Dónde vive?', 'En Estocolmo', 'En Madrid', 'En Uppsala', 'En Gotemburgo'],
+        ['¿Qué animal tiene Lucía?', 'Un gato', 'Un perro', 'Un pájaro', 'Ninguno'],
+        ['¿Cómo es el perro de Erik?', 'Grande', 'Pequeño', 'Viejo', 'Negro'],
+      ],
+    },
+    {
+      level: 2, title: 'Un día normal', icon: '☕',
+      lines: [
+        ['Anna bor i ett litet hus i Uppsala.', '', 'Anna vive en una casa pequeña en Uppsala.'],
+        ['Hon arbetar på ett kafé.', '', 'Trabaja en una cafetería.'],
+        ['Varje dag dricker hon kaffe och äter en kanelbulle.', '', 'Cada día bebe café y come un bollo de canela.'],
+        ['På kvällen läser hon en bok.', '', 'Por la noche lee un libro.'],
+        ['Hennes bror heter Johan. Han är tolv år.', '', 'Su hermano se llama Johan. Tiene doce años.'],
+        ['Johan gillar fisk, men Anna gillar inte fisk.', '', 'A Johan le gusta el pescado, pero a Anna no.'],
+      ],
+      questions: [
+        ['¿Dónde vive Anna?', 'En una casa pequeña en Uppsala', 'En un piso en Estocolmo', 'En una casa grande', 'En España'],
+        ['¿Dónde trabaja?', 'En una cafetería', 'En un banco', 'En una escuela', 'En una tienda'],
+        ['¿Cuántos años tiene Johan?', 'Doce', 'Diez', 'Veinte', 'Dos'],
+        ['¿Qué no le gusta a Anna?', 'El pescado', 'El café', 'Los libros', 'Los bollos de canela'],
+      ],
+    },
+    {
+      level: 3, title: 'Un domingo de lluvia', icon: '🌧️',
+      lines: [
+        ['I söndags var jag i stan.', '', 'El domingo pasado estuve en el centro.'],
+        ['Det regnade och det var kallt.', '', 'Llovía y hacía frío.'],
+        ['Jag gick till affären bredvid stationen.', '', 'Fui a la tienda que está al lado de la estación.'],
+        ['Där köpte jag en ny jacka och en mössa.', '', 'Allí compré una chaqueta nueva y un gorro.'],
+        ['Sedan drack jag kaffe med min vän Erik.', '', 'Después tomé un café con mi amigo Erik.'],
+        ['Erik hade ont i huvudet, så han gick hem tidigt.', '', 'A Erik le dolía la cabeza, así que se fue pronto a casa.'],
+      ],
+      questions: [
+        ['¿Qué tiempo hacía?', 'Llovía y hacía frío', 'Hacía sol', 'Nevaba', 'Hacía calor'],
+        ['¿Dónde está la tienda?', 'Al lado de la estación', 'Lejos del centro', 'Al lado del banco', 'Enfrente de su casa'],
+        ['¿Qué compró?', 'Una chaqueta y un gorro', 'Zapatos', 'Un jersey', 'Un paraguas'],
+        ['¿Por qué se fue Erik pronto?', 'Le dolía la cabeza', 'Tenía que trabajar', 'Llovía', 'Estaba cansado'],
+      ],
+    },
+  ],
 };

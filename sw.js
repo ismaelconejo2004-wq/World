@@ -5,7 +5,7 @@ const FILES = [
   'js/app.js', 'js/store.js', 'js/speech.js', 'js/scenes.js', 'js/migrate-v1.js',
   'js/content.js', 'js/ui.js', 'js/exercises.js', 'js/hangul.js', 'js/tones.js', 'js/hanzi.js',
   'js/screens/home.js', 'js/screens/path.js', 'js/screens/unit.js', 'js/screens/learn.js',
-  'js/screens/dialog.js', 'js/screens/review.js', 'js/screens/progress.js', 'js/screens/settings.js',
+  'js/screens/dialog.js', 'js/screens/review.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/study.js',
   'js/data/ko.js', 'js/data/zh.js', 'js/data/sv.js',
   'vendor/hanzi-writer/hanzi-writer.esm.js', 'vendor/hanzi-data/chars.js',
 ];
