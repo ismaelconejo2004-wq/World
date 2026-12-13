@@ -3,7 +3,9 @@
 // Vocabulario actualizado al sueco actual.
 // Palabra: [sueco, pronunciación aproximada, significado, dibujo?, voz?]  · Color: dibujo '#rrggbb'
 // Frase:   ['trozo|trozo', 'traducción']
-export default {
+import more from './sv-more.js';
+
+const base = {
   id: 'sv',
   name: 'Sueco',
   native: 'Svenska',
@@ -404,4 +406,11 @@ export default {
       ],
     },
   ],
+};
+
+// Temas añadidos (A2 y B1) en sv-more.js: sus lecturas cuentan los temas desde el primero de ese archivo.
+export default {
+  ...base,
+  levels: [...base.levels, ...more.levels],
+  readings: [...base.readings, ...more.readings.map((r) => ({ ...r, level: r.level + base.levels.length }))],
 };

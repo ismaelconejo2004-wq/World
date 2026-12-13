@@ -14,24 +14,34 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
 ## Qué incluye
 
 - **Tres idiomas con temario por niveles**, basado en estos libros:
-  - **Coreano** (26 unidades, unas 250 palabras): Hangul y después las lecciones 1-25 de *Talk To Me In Korean, Level 1*
+  - **Coreano** (39 unidades, unas 380 palabras): Hangul y después las lecciones 1-25 de *Talk To Me In Korean, Level 1*
     (ser, partículas, tener/haber, querer, presente, pasado, negación, preguntas, números, lugares),
     y un nivel de vida diaria: horas, 을/를 y 하고, futuro, poder y transporte.
-  - **Chino** (33 unidades, unas 335 palabras): tonos (con el cambio de tono del 3.º y de 不), pinyin y radicales,
+    Ampliación A2: unir frases (-고, -지만), describir, pedir (-아/어 주세요, -지 마세요), el tiempo y comparar.
+    B1: experiencias (-아/어 보다, -(으)ㄴ 적이 있다), razones (-아서, -(으)니까), planes (-(으)려고, -기로), trabajo,
+    honoríficos, condiciones y obligación (-(으)면, -아/어도, -아/어야), salud y cultura (설날, 추석).
+  - **Chino** (45 unidades, unas 455 palabras): tonos (con el cambio de tono del 3.º y de 不), pinyin y radicales,
     y después las unidades 1-8 de *Chino A1.1* (UOC), con la gramática de *Basic Chinese*:
     al final, transporte, compras con 块 y 毛, el pasado con 了/没/过, 会/能/想 y el tiempo.
     Los dos últimos niveles (restaurante, universidad, orientarse, la hora, ropa, pagar, deportes, fiestas y médico)
     siguen los temas y el vocabulario del glosario español-chino de *学中文，做翻译* (lecciones 4-12).
-  - **Sueco** (23 unidades, unas 215 palabras): el orden de *Teach Yourself Swedish*: sonidos, en/ett, artículo final,
+    Ampliación A2 (≈ HSK 2-3): comparar con 比, la casa, 正在 y el complemento de grado 得.
+    B1 (≈ HSK 3-4): experiencias con 过, complementos de resultado y de dirección, 把, conectores
+    (如果…就, 虽然…但是, 不但…而且), trabajo, medio ambiente y la pasiva con 被.
+  - **Sueco** (36 unidades, unas 345 palabras): el orden de *Teach Yourself Swedish*: sonidos, en/ett, artículo final,
     plurales, adjetivos, colores, presente, días, la hora y el verbo en segundo lugar;
     después verbos modales, el pasado, ropa y cuerpo, el tiempo y moverse por la ciudad.
+    Ampliación A2: rutinas y reflexivos, la casa, comparativos, el perfecto (har + supino) y posesivos (sin/hans).
+    B1: trabajo, subordinadas («inte» delante del verbo), futuro (ska, kommer att), opinar (tycka/tro),
+    salud, la pasiva con -s, viajes y naturaleza (allemansrätten).
 - **Niveles del MCER (A1-C2)**: el camino de cada idioma se divide en A1, A2, B1, B2, C1 y C2, y cada nivel en temas.
-  Hoy hay contenido de A1 y A2 en los tres idiomas (coreano: temas 1-4 A1 y 5 A2; chino: 1-3 A1 y 4-6 A2;
-  sueco: 1-3 A1 y 4 A2); B1 a C2 aparecen como «próximamente». El nivel de cada tema se marca con `cefr` en `js/data/*.js`.
+  Hoy hay contenido de A1, A2 y B1 en los tres idiomas (coreano: temas 1-4 A1, 5-6 A2 y 7-8 B1;
+  chino: 1-3 A1, 4-7 A2 y 8-9 B1; sueco: 1-3 A1, 4-5 A2 y 6-7 B1); B2 a C2 aparecen como «próximamente».
+  Los temas añadidos están en `js/data/*-more.js`. El nivel de cada tema se marca con `cefr` en `js/data/*.js`.
 - **Examen al final de cada nivel** (unas 20 preguntas): vocabulario, escritura, gramática (ordenar frases), diálogo,
   lectura y escucha de todos los temas del nivel. Se aprueba con un 70 %; se guarda la mejor nota, se ve el resultado
   por secciones y lo fallado vuelve al repaso. En Progreso aparecen los exámenes de cada idioma.
-- **Diálogos** al final de cada tema (4 en coreano, 5 en chino, 3 en sueco): se leen como un chat con audio
+- **Diálogos** al final de cada tema (7 en coreano, 8 en chino, 6 en sueco): se leen como un chat con audio
   y traducción que se puede ocultar, y luego se practican completando huecos.
 - **Secciones de estudio** en cada idioma (pestañas bajo el paisaje):
   - **Gramática**: todas las explicaciones del curso por nivel, con ejemplos que se oyen, y práctica de ordenar las frases de cada nivel.
@@ -41,7 +51,7 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
     En chino, además, el **vocabulario ampliado**: unas 1.000 palabras más del glosario de *学中文，做翻译*
     (Helena Casas, Sara Rovira y Anne-Hélène Suárez, UAB), por lecciones 1-12, con la primera acepción abreviada,
     audio y práctica por lección; lo practicado entra en el repaso.
-  - **Lectura**: un texto corto por nivel (4 en coreano, 5 en chino, 3 en sueco) con audio, romanización y traducción
+  - **Lectura**: un texto corto por tema (7 en coreano, 8 en chino, 6 en sueco) con audio, romanización y traducción
     que se pueden ocultar, y preguntas de comprensión.
   - **Escucha**: frases y diálogos del nivel que se oyen sin verlos; hay que elegir qué significan.
 - **Curva de aprendizaje**: cada unidad se abre al dominar un 30 % de la anterior (se puede saltar);

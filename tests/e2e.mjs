@@ -224,7 +224,7 @@ try {
   step('niveles MCER y examen');
   await go('#lang-sv');
   assert.equal((await p.$$('.band')).length, 6, 'faltan los niveles A1-C2');
-  assert.equal((await p.$$('.exam-card')).length, 2, 'falta el examen de A1 o A2');
+  assert.equal((await p.$$('.exam-card')).length, 3, 'falta el examen de A1, A2 o B1');
   await go('#exam-sv-A1');
   await shot('18-examen');
   await p.click('.actions a.btn:not(.btn-ghost)');

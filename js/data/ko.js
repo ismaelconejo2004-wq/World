@@ -2,7 +2,9 @@
 // precedida de un bloque de Hangul.
 // Palabra: [escritura, romanización, significado, dibujo?, lo-que-pronuncia-la-voz?]
 // Frase:   ['trozo|trozo|trozo', 'traducción']  (los trozos son las fichas para ordenar)
-export default {
+import more from './ko-more.js';
+
+const base = {
   id: 'ko',
   name: 'Coreano',
   native: '한국어',
@@ -490,4 +492,11 @@ export default {
       ],
     },
   ],
+};
+
+// Temas añadidos (A2 y B1) en ko-more.js: sus lecturas cuentan los temas desde el primero de ese archivo.
+export default {
+  ...base,
+  levels: [...base.levels, ...more.levels],
+  readings: [...base.readings, ...more.readings.map((r) => ({ ...r, level: r.level + base.levels.length }))],
 };

@@ -10,7 +10,7 @@ export const UNLOCK_AT = 0.3; // dominio de la unidad anterior para abrir la sig
 export const DONE_AT = 0.6;   // dominio para considerar una unidad dominada
 
 // Misma escritura, significado distinto: cada sentido lleva su propia clave de progreso.
-const HOMOGRAPHS = new Set(['ko:저', 'ko:이', 'zh:在', 'sv:hus', 'sv:barn', 'sv:var']);
+const HOMOGRAPHS = new Set(['ko:저', 'ko:이', 'ko:보다', 'zh:在', 'sv:hus', 'sv:barn', 'sv:var']);
 const keyFor = (lang, t, es) => (HOMOGRAPHS.has(`${lang}:${t}`) ? `${lang}:${t}|${es}` : store.itemKey(lang, t));
 
 function prepare(raw) {

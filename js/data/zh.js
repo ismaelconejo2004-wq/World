@@ -2,7 +2,9 @@
 // y en "Basic Chinese: A Grammar and Workbook" para la gramática.
 // Palabra: [caracteres, pinyin, significado, dibujo?, lo-que-pronuncia-la-voz?]
 // Frase:   ['trozo|trozo', 'traducción']
-export default {
+import more from './zh-more.js';
+
+const base = {
   id: 'zh',
   name: 'Chino',
   native: '中文',
@@ -626,4 +628,11 @@ export default {
       ],
     },
   ],
+};
+
+// Temas añadidos (A2 y B1) en zh-more.js: sus lecturas cuentan los temas desde el primero de ese archivo.
+export default {
+  ...base,
+  levels: [...base.levels, ...more.levels],
+  readings: [...base.readings, ...more.readings.map((r) => ({ ...r, level: r.level + base.levels.length }))],
 };
