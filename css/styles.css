@@ -36,8 +36,9 @@
 /* Tonos del chino (validados con el script de paleta: claro sobre blanco, oscuro sobre --surface) */
 :root { --t1: #2F6FD6; --t2: #1E8A4F; --t3: #8E44C4; --t4: #C62D32; --t5: var(--muted); --shade: black; --on-accent: #fff; }
 
-/* Modo oscuro: tinta clara sobre índigo profundo; acentos más claros para mantener el contraste */
-:root[data-theme="dark"] {
+/* Temas (lista y descripción en js/themes.js). Sin data-theme, sigue al sistema (prefers-color-scheme). */
+/* Oscuro: tinta clara sobre índigo profundo; acentos más claros para mantener el contraste */
+:root[data-theme="dark"], :root[data-theme="black"] {
   --paper: #141B2E; --surface: #1C2540; --ink: #E8ECF5; --muted: #A3ACC2; --line: #2E3A5C;
   --ko: #2EB394; --zh: #F06B5B; --ja: #E46FA4; --sv: #6C9BEA; --gold: #F0B43A; --ok: #45B979; --err: #F0716A;
   --t1: #5B93EC; --t2: #3DAE6E; --t3: #B07AE0; --t4: #E5605E;
@@ -54,7 +55,23 @@
   }
   :root:not([data-theme]) .scene { filter: brightness(.72) saturate(.9); }
 }
-:root[data-theme="dark"] .scene { filter: brightness(.72) saturate(.9); }
+:root[data-theme="dark"] .scene, :root[data-theme="black"] .scene { filter: brightness(.72) saturate(.9); }
+/* Negro: como el oscuro pero con fondo negro puro (los píxeles OLED apagados no gastan) */
+:root[data-theme="black"] { --paper: #000000; --surface: #121419; --muted: #A0A6B4; --line: #2A2E38; --ink: #ECEEF3; }
+/* Sepia: papel cálido y tinta marrón; acentos algo más oscuros para mantener 4.5:1 sobre el crema */
+:root[data-theme="sepia"] {
+  --paper: #F4ECDD; --surface: #FBF6EC; --ink: #3B2F22; --muted: #6A5B47; --line: #E0D2BA;
+  --ko: #0B7F68; --zh: #B0321F; --ja: #9E3264; --sv: #2A5AA3; --gold: #D9960F; --ok: #2E7A45; --err: #A8321F;
+  --t1: #2A63C2; --t2: #1B7C47; --t3: #7F3CB0; --t4: #B42A2E;
+}
+:root[data-theme="sepia"] .scene { filter: sepia(.25); }
+/* Alto contraste: negro sobre blanco, bordes negros y colores oscuros (≥ 7:1 en el texto) */
+:root[data-theme="contrast"] {
+  --paper: #FFFFFF; --surface: #FFFFFF; --ink: #000000; --muted: #2E2E2E; --line: #000000;
+  --ko: #005A47; --zh: #9A1D16; --ja: #7E1A4D; --sv: #17428A; --gold: #B57400; --ok: #0B5E33; --err: #9A130E;
+  --t1: #1A4FA8; --t2: #0E6136; --t3: #62229A; --t4: #9A161B;
+}
+:root[data-theme="contrast"] :focus-visible { outline-width: 4px; }
 
 body[data-lang="ko"] { --accent: var(--ko); }
 body[data-lang="zh"] { --accent: var(--zh); }
@@ -95,7 +112,14 @@ h1:focus { outline: none; }
 .glyph-sv { font-family: var(--font-display); color: var(--sv); }
 .rom { font-style: italic; color: var(--muted); }
 
-.app { max-width: 640px; margin: 0 auto; padding: 20px 20px calc(var(--tab-h) + 48px); }
+/* Zonas seguras: con viewport-fit=cover la app puede dibujarse bajo la barra de estado, el notch y los botones
+   de navegación del móvil (Android de pantalla completa, app instalada, iPhone). env(safe-area-inset-*) da lo
+   que ocupan (0 si el sistema ya deja ese hueco), así la barra inferior y los botones fijos quedan por encima. */
+:root { --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px); }
+.app {
+  max-width: 640px; margin: 0 auto;
+  padding: calc(20px + var(--safe-t)) max(20px, var(--safe-r)) calc(var(--tab-h) + 48px + var(--safe-b)) max(20px, var(--safe-l));
+}
 
 /* Botones */
 .btn {
@@ -119,7 +143,7 @@ h1:focus { outline: none; }
 .actions .btn { padding: 0 12px; }
 .actions.stack { grid-template-columns: 1fr; }
 .actions.sticky {
-  position: sticky; bottom: calc(var(--tab-h) + 12px + env(safe-area-inset-bottom)); z-index: 2;
+  position: sticky; bottom: calc(var(--tab-h) + 12px + var(--safe-b)); z-index: 2;
   padding: 10px; margin-inline: -10px; border-radius: 999px;
   background: color-mix(in oklab, var(--paper) 85%, transparent); backdrop-filter: blur(8px);
 }
@@ -384,7 +408,7 @@ h1:focus { outline: none; }
 .feedback {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 20px max(20px, calc((100vw - 640px) / 2 + 20px)) calc(20px + env(safe-area-inset-bottom));
+  padding: 20px max(20px, calc((100vw - 640px) / 2 + 20px)) calc(20px + var(--safe-b));
   animation: rise .25s cubic-bezier(.2,.8,.2,1);
 }
 .feedback.ok { background: color-mix(in oklab, var(--ok) 16%, var(--surface)); }
@@ -458,7 +482,8 @@ h1:focus { outline: none; }
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
   display: flex; justify-content: center; gap: 4px;
-  height: calc(var(--tab-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+  /* La altura incluye la zona de los botones del sistema; los iconos quedan siempre por encima de ella. */
+  height: calc(var(--tab-h) + var(--safe-b)); padding: 0 var(--safe-r) var(--safe-b) var(--safe-l);
   background: color-mix(in oklab, var(--surface) 92%, transparent); backdrop-filter: blur(10px);
   border-top: 1px solid var(--line);
 }
@@ -844,3 +869,28 @@ h1:focus { outline: none; }
 .pf-pick-btn { width: 100%; display: grid; justify-items: center; gap: 8px; padding: 18px 10px; border: 0; border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); }
 .pf-pick-btn[aria-pressed] { box-shadow: inset 0 0 0 3px var(--accent); }
 .pf-pick + .pf-pin-box { display: flex; justify-content: center; }
+
+/* ---------- Ajustes: temas e instalación ---------- */
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; border: 0; padding: 0; margin: 0; }
+.theme-opt { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; font-weight: 400; line-height: 1.3; }
+.theme-opt:has(input:checked) { box-shadow: inset 0 0 0 3px var(--ink); }
+.theme-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.theme-opt:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.theme-opt .muted { font-size: .875rem; }
+.theme-swatch {
+  flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--sw-paper) 50%, var(--sw-paper2) 50%); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 25%, transparent);
+}
+.sw-card { position: relative; display: grid; gap: 4px; width: 36px; padding: 6px; border-radius: 7px; background: var(--sw-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .25); }
+.sw-line { height: 4px; border-radius: 2px; background: var(--sw-ink); }
+.sw-line.short { width: 60%; opacity: .6; }
+.sw-dot { position: absolute; right: -5px; bottom: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--sw-accent); }
+.ok-text { color: var(--ok); font-weight: 700; margin: 0; }
+.install-steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.install-card {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 12px 14px;
+  border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 2px var(--line);
+}
+.install-card img { flex: none; border-radius: 12px; }
+.install-card p { flex: 1; margin: 0; line-height: 1.3; }
+.install-card .install-x { padding: 6px 8px; text-decoration: none; font-size: 1.125rem; }

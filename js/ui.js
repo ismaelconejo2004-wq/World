@@ -4,6 +4,7 @@ import * as voice from './speech.js';
 import { scene } from './scenes.js';
 import { DONE_AT, furigana } from './content.js';
 import { charTones, hanHtml, pinyinHtml } from './tones.js';
+import { themeAttr, barColor } from './themes.js';
 
 export const view = document.getElementById('view');
 const nav = document.getElementById('nav');
@@ -25,11 +26,18 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- tema ----------
+// El tema es un ajuste del perfil activo. Además del atributo para el CSS, pinta las barras del sistema
+// (estado arriba y, en Android, la de navegación) del color del fondo para que no quede una franja de otro color.
+const darkQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
 export function applyTheme() {
   const t = store.getSetting('theme', 'auto');
-  if (t === 'auto') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = t;
+  const attr = themeAttr(t);
+  if (attr) document.documentElement.dataset.theme = attr;
+  else delete document.documentElement.dataset.theme;
+  const meta = document.querySelector('meta[name=theme-color]');
+  if (meta) meta.content = barColor(t, Boolean(darkQuery?.matches));
 }
+darkQuery?.addEventListener?.('change', applyTheme);
 export function setTheme(lang) { document.body.dataset.lang = lang ? lang.id : ''; }
 
 export function updateNav(active) {

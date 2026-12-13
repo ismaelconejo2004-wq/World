@@ -9,7 +9,10 @@ Sin dependencias ni compilación: HTML, CSS y JavaScript.
 npm start          # o: python3 -m http.server 8080
 ```
 
-Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la instala como app.
+Abre http://localhost:8080. Para instalarla como app hace falta servirla por HTTPS (GitHub Pages, Netlify…):
+en Android/Chrome aparece el botón **Instalar app** (en el inicio y en Ajustes) y Chrome crea una app de Android
+de verdad (WebAPK: icono en el cajón, pantalla completa, sin conexión, voz y micrófono). En iPhone/iPad, Ajustes
+explica el paso de Safari: Compartir → Añadir a pantalla de inicio. Iconos PNG y adaptables (maskable) en `icons/`.
 
 ## Qué incluye
 
@@ -103,7 +106,10 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
 - **Pinyin bien separado**: las sílabas se separan con la tabla de sílabas válidas del mandarín (Xī'ān, xiān,
   yìdiǎnr…), así cada carácter lleva el color de su tono.
 - **Móvil, tablet y escritorio**: probado a 390, 768 y 1280 px.
-- **Tema claro y oscuro** (automático según el sistema o elegido en Ajustes).
+- **Temas** en Ajustes, guardados en cada perfil: como el sistema, claro, oscuro, negro (OLED), sepia y alto contraste
+  (lista en `js/themes.js`, colores en `css/styles.css`). Las barras del sistema toman el color del fondo del tema.
+- **Zonas seguras**: la barra inferior y los botones fijos quedan siempre por encima de los botones de navegación
+  del móvil y del notch (`viewport-fit=cover` + `env(safe-area-inset-*)`).
 - **Voz**: si existen audios en `audio/`, se usan siempre; si no, la voz de más calidad del dispositivo.
 
 ## Audios de alta calidad
@@ -150,7 +156,8 @@ Tras añadir caracteres chinos, `npm run vendor:hanzi -- <hanzi-writer> <hanzi-w
 
 ```
 index.html               esqueleto y barra inferior
-css/styles.css           diseño (tokens de color y tema oscuro al principio)
+css/styles.css           diseño (tokens de color y temas al principio)
+js/themes.js, install.js lista de temas; botón e instrucciones para instalar la app
 js/app.js                enrutador (#lang-ko, #unit-zh-2, #dialog-ko-1, #review…)
 js/screens/*.js          pantallas: inicio, camino, unidad, lección, diálogo, examen, repaso, progreso, ajustes
 js/exercises.js          ejercicios y motor de las sesiones
