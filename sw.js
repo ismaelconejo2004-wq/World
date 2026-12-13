@@ -1,5 +1,5 @@
 // Caché sencilla para usar la app sin conexión (la voz depende del sistema).
-const CACHE = 'trio-v11';
+const CACHE = 'trio-v12';
 const FILES = [
   './', 'index.html', 'css/styles.css', 'icon.svg', 'manifest.webmanifest', 'audio/manifest.json',
   'js/app.js', 'js/store.js', 'js/speech.js', 'js/scenes.js', 'js/migrate-v1.js',
@@ -14,7 +14,8 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+  // cache: 'reload' salta la caché HTTP del navegador: si no, la copia sin conexión podía guardar ficheros viejos.
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
   self.skipWaiting();
 });
 
@@ -25,10 +26,13 @@ self.addEventListener('activate', (e) => {
 });
 
 // Red primero (para recibir cambios), caché si no hay conexión.
+// Los ficheros propios se piden con cache: 'no-cache' (revalidar): sin eso, tras una actualización el navegador
+// podía mezclar el index.html nuevo con módulos JS viejos de su caché HTTP (p. ej. la pestaña Perfil sin su ruta).
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const own = new URL(e.request.url).origin === location.origin && e.request.mode !== 'navigate';
   e.respondWith(
-    fetch(e.request)
+    fetch(own ? new Request(e.request, { cache: 'no-cache' }) : e.request)
       .then((res) => {
         if (res.ok && new URL(e.request.url).origin === location.origin) {
           const copy = res.clone();

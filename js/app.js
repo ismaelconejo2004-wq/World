@@ -91,5 +91,6 @@ voice.onVoicesChanged(() => { if (!repainted && !hasKeys()) { repainted = true; 
 route();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  // La recarga al llegar una versión nueva está en index.html: tiene que funcionar aunque este fichero sea viejo.
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 }
