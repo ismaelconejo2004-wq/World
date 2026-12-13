@@ -1,7 +1,7 @@
 // Genera audios MP3 con voces neuronales de Google Cloud Text-to-Speech para todo el contenido
 // (palabras, frases y ejemplos) y escribe audio/manifest.json, que la app usa antes que la voz del sistema.
 //
-// Uso:  GOOGLE_TTS_API_KEY=tu_clave node tools/generate-audio.mjs [ko|zh|sv ...]
+// Uso:  GOOGLE_TTS_API_KEY=tu_clave node tools/generate-audio.mjs [ko|zh|ja|sv ...]
 // Solo genera lo que falta: puedes volver a ejecutarlo tras añadir palabras.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
@@ -14,6 +14,7 @@ const KEY = process.env.GOOGLE_TTS_API_KEY;
 const VOICES = {
   ko: { languageCode: 'ko-KR', name: process.env.TTS_VOICE_KO || 'ko-KR-Neural2-A' },
   zh: { languageCode: 'cmn-CN', name: process.env.TTS_VOICE_ZH || 'cmn-CN-Wavenet-A' },
+  ja: { languageCode: 'ja-JP', name: process.env.TTS_VOICE_JA || 'ja-JP-Neural2-B' },
   sv: { languageCode: 'sv-SE', name: process.env.TTS_VOICE_SV || 'sv-SE-Wavenet-A' },
 };
 

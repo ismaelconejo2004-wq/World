@@ -5,13 +5,15 @@ import assert from 'node:assert/strict';
 import ko from '../js/data/ko.js';
 import zh from '../js/data/zh.js';
 import sv from '../js/data/sv.js';
+import ja from '../js/data/ja.js';
 import zhExtra from '../js/data/zh-extra.js';
 import CHARS from '../vendor/hanzi-data/chars.js';
 import { charTones, numbered, syllables } from '../js/tones.js';
 import { compose, decompose, isSyllable } from '../js/hangul.js';
 import { checkTyped, lev } from '../js/answers.js';
+import { toRomaji, romajiKey, hasKanji } from '../js/kana.js';
 
-const LANGS = [ko, zh, sv];
+const LANGS = [ko, zh, ja, sv];
 const units = (l) => l.levels.flatMap((lv) => lv.units);
 
 for (const l of LANGS) {
@@ -168,12 +170,13 @@ test('recordatorio diario (.ics)', async () => {
 
 test('guía de pronunciación: ejemplos coherentes', async () => {
   const { GUIDE } = await import('../js/pronunciation.js');
-  for (const id of ['ko', 'zh', 'sv']) {
+  for (const id of ['ko', 'zh', 'ja', 'sv']) {
     assert.ok(GUIDE[id].rows.length >= 8, id);
     for (const row of GUIDE[id].rows) assert.equal(row.length, 5, row[0]);
   }
   for (const [, , t, r] of GUIDE.zh.rows) assert.ok(charTones(t, r), `${t} ${r}`);
   for (const [, , t] of GUIDE.ko.rows) assert.ok(/^[가-힣]+$/.test(t), t);
+  for (const [, , t, r] of GUIDE.ja.rows) assert.equal(romajiKey(t), romajiKey(r), `${t} ${r}`);
 });
 
 test('niveles MCER: cada tema tiene su nivel, en orden', () => {
@@ -189,4 +192,43 @@ test('niveles MCER: cada tema tiene su nivel, en orden', () => {
       assert.ok((l.readings || []).some((r) => lis.includes(r.level)), `${l.id} ${c}: sin lectura`);
     }
   }
+});
+
+test('kana: rōmaji de hiragana, katakana, っ, ー y combinaciones', () => {
+  assert.equal(toRomaji('ありがとう'), 'arigatou');
+  assert.equal(toRomaji('がっこう'), 'gakkou');
+  assert.equal(toRomaji('コーヒー'), 'koohii');
+  assert.equal(toRomaji('きょう'), 'kyou');
+  assert.equal(toRomaji('ちょっと'), 'chotto');
+  assert.equal(toRomaji('まっちゃ'), 'matcha');
+  assert.equal(toRomaji('しんぶん'), 'shinbun');
+  assert.equal(toRomaji('パーティー'), 'paatii');
+  // Distintas romanizaciones de la misma lectura dan la misma clave.
+  for (const [a, b] of [['gakkō', 'gakkou'], ['kōhī', 'koohii'], ['shi', 'si'], ['tsukue', 'tukue'], ['fuji', 'huzi'], ['konnichiwa', 'こんにちは'], ['shimbun', 'shinbun']]) {
+    assert.equal(romajiKey(a), romajiKey(b), `${a} = ${b}`);
+  }
+});
+
+test('ja: la furigana y el rōmaji cuadran con la escritura', () => {
+  for (const u of units(ja)) for (const [t, r, es, , , kana] of u.items) {
+    if (hasKanji(t)) assert.ok(kana && !hasKanji(kana), `${t}: falta la furigana`);
+    else assert.ok(!kana, `${t}: furigana sin kanji`);
+    assert.equal(romajiKey(kana || t), romajiKey(r), `${t} (${kana || t}) no se lee «${r}» (${es})`);
+  }
+});
+
+test('ja: respuestas escritas en kana, kanji o rōmaji', () => {
+  const lang = { id: 'ja' };
+  const unit = { items: [] };
+  const gakko = { t: '学校', r: 'gakkō', kana: 'がっこう' };
+  assert.equal(checkTyped(lang, unit, gakko, '学校').ok, true);
+  assert.equal(checkTyped(lang, unit, gakko, 'がっこう').ok, true);
+  assert.equal(checkTyped(lang, unit, gakko, 'ガッコウ').ok, true);
+  assert.equal(checkTyped(lang, unit, gakko, 'gakkou').ok, true);
+  assert.equal(checkTyped(lang, unit, gakko, 'gakko').ok, true);
+  assert.equal(checkTyped(lang, unit, gakko, 'がこう').ok, false);
+  assert.equal(checkTyped(lang, unit, gakko, '学生').ok, false);
+  const tsu = { t: 'つ', r: 'tsu', kana: '' };
+  assert.equal(checkTyped(lang, unit, tsu, 'tu').ok, true);
+  assert.equal(checkTyped(lang, unit, tsu, 'su').ok, false);
 });

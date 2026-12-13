@@ -247,7 +247,7 @@ function renderChoice(q, head, done, wordFb) {
 
 function renderType(q, head, done, wordFb) {
   const { lang, unit, item } = q;
-  const hint = { ko: 'En coreano o en romanización', zh: 'En pinyin (ni3 hao3 o nǐ hǎo) o en caracteres', sv: 'En sueco' }[lang.id];
+  const hint = { ko: 'En coreano o en romanización', zh: 'En pinyin (ni3 hao3 o nǐ hǎo) o en caracteres', ja: 'En kana, kanji o rōmaji', sv: 'En sueco' }[lang.id];
   view.innerHTML = `${head}
     <section class="question">
       <p class="prompt">Escríbelo en ${lang.name.toLowerCase()}</p>

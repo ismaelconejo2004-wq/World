@@ -1,4 +1,4 @@
-# Trío: aprende coreano, chino y sueco
+# Trío: aprende coreano, chino, japonés y sueco
 
 App web (instalable en el móvil) para aprender idiomas con tarjetas, audio y repaso espaciado.
 Sin dependencias ni compilación: HTML, CSS y JavaScript.
@@ -13,11 +13,12 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
 
 ## Qué incluye
 
-- **Tres idiomas con temario por niveles**, basado en estos libros:
+- **Cuatro idiomas con temario por niveles**, basado en estos libros:
   - **Coreano** (39 unidades, unas 380 palabras): Hangul y después las lecciones 1-25 de *Talk To Me In Korean, Level 1*
     (ser, partículas, tener/haber, querer, presente, pasado, negación, preguntas, números, lugares),
     y un nivel de vida diaria: horas, 을/를 y 하고, futuro, poder y transporte.
-    Ampliación A2: unir frases (-고, -지만), describir, pedir (-아/어 주세요, -지 마세요), el tiempo y comparar.
+    Ampliación A2: unir frases (-고, -지만), describir, pedir (-아/어 주세요, -지 마세요), el tiempo y comparar,
+    y dos unidades de frases de viaje (14 frases del pack *Viajar a Corea* de Coreano Cero: pedir ayuda, orientarse, wifi, mapas…).
     B1: experiencias (-아/어 보다, -(으)ㄴ 적이 있다), razones (-아서, -(으)니까), planes (-(으)려고, -기로), trabajo,
     honoríficos, condiciones y obligación (-(으)면, -아/어도, -아/어야), salud y cultura (설날, 추석).
   - **Chino** (45 unidades, unas 455 palabras): tonos (con el cambio de tono del 3.º y de 不), pinyin y radicales,
@@ -34,16 +35,21 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
     Ampliación A2: rutinas y reflexivos, la casa, comparativos, el perfecto (har + supino) y posesivos (sin/hans).
     B1: trabajo, subordinadas («inte» delante del verbo), futuro (ska, kommer att), opinar (tycka/tro),
     salud, la pasiva con -s, viajes y naturaleza (allemansrätten).
+  - **Japonés** (22 unidades, unas 215 palabras, todo A1): hiragana y katakana (con tenten, maru, っ y ー),
+    y después la progresión habitual de los manuales de iniciación: です y は, これ/それ/あれ y の, números,
+    pedir en una tienda (をください, いくら), verbos en -ます (presente, negativo y pasado), で/に/へ, la familia
+    (palabras humildes y respetuosas), adjetivos en -い y en -な, comida y frases útiles.
+    Las palabras con kanji llevan **furigana** (la lectura en hiragana encima) y se puede responder en kanji, kana o rōmaji.
 - **Niveles del MCER (A1-C2)**: el camino de cada idioma se divide en A1, A2, B1, B2, C1 y C2, y cada nivel en temas.
-  Hoy hay contenido de A1, A2 y B1 en los tres idiomas (coreano: temas 1-4 A1, 5-6 A2 y 7-8 B1;
+  Hoy hay contenido de A1, A2 y B1 en coreano, chino y sueco, y de A1 en japonés (temas 1-4) (coreano: temas 1-4 A1, 5-6 A2 y 7-8 B1;
   chino: 1-3 A1, 4-7 A2 y 8-9 B1; sueco: 1-3 A1, 4-5 A2 y 6-7 B1); B2 a C2 aparecen como «próximamente».
   Los temas añadidos están en `js/data/*-more.js`. El nivel de cada tema se marca con `cefr` en `js/data/*.js`.
 - **Examen al final de cada nivel** (unas 20 preguntas): vocabulario, escritura, gramática (ordenar frases), diálogo,
   lectura y escucha de todos los temas del nivel. Se aprueba con un 70 %; se guarda la mejor nota, se ve el resultado
   por secciones y lo fallado vuelve al repaso. En Progreso aparecen los exámenes de cada idioma.
-- **Diálogos** al final de cada tema (7 en coreano, 8 en chino, 6 en sueco): se leen como un chat con audio
+- **Diálogos** al final de cada tema (7 en coreano, 8 en chino, 3 en japonés, 6 en sueco): se leen como un chat con audio
   y traducción que se puede ocultar, y luego se practican completando huecos.
-- **Secciones de estudio** en cada idioma (pestañas bajo el paisaje):
+- **Secciones de estudio** en cada idioma (pestañas bajo la foto del idioma):
   - **Gramática**: todas las explicaciones del curso por nivel, con ejemplos que se oyen, y práctica de ordenar las frases de cada nivel.
     Arriba, una **guía de pronunciación** plegable: cómo leer la pronunciación aproximada del sueco (vocal doble = larga,
     tilde = sílaba fuerte, œ, æ, sh, ch…), la romanización del coreano y el pinyin con sus tonos, con ejemplos que se oyen.
@@ -51,7 +57,7 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
     En chino, además, el **vocabulario ampliado**: unas 1.000 palabras más del glosario de *学中文，做翻译*
     (Helena Casas, Sara Rovira y Anne-Hélène Suárez, UAB), por lecciones 1-12, con la primera acepción abreviada,
     audio y práctica por lección; lo practicado entra en el repaso.
-  - **Lectura**: un texto corto por tema (7 en coreano, 8 en chino, 6 en sueco) con audio, romanización y traducción
+  - **Lectura**: un texto corto por tema (7 en coreano, 8 en chino, 3 en japonés, 6 en sueco) con audio, romanización y traducción
     que se pueden ocultar, y preguntas de comprensión.
   - **Escucha**: frases y diálogos del nivel que se oyen sin verlos; hay que elegir qué significan.
 - **Curva de aprendizaje**: cada unidad se abre al dominar un 30 % de la anterior (se puede saltar);
@@ -59,7 +65,7 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
   Primero se reconoce y, cuando ya aciertas una palabra, pasa a producirla.
 - **Ejercicios**:
   - reconocer: «¿Qué significa?», «¿Cómo se dice?», «¿Qué es?» (dibujo), «Escucha y elige», emparejar;
-  - producir: **escribir la respuesta** (coreano en Hangul o romanización; chino en caracteres o pinyin, con tonos
+  - producir: **escribir la respuesta** (coreano en Hangul o romanización; japonés en kanji, kana o rōmaji, con «shi»/«si» o «gakkō»/«gakkou» como válidos; chino en caracteres o pinyin, con tonos
     como `ni3 hao3` o `nǐ hǎo`; sueco con teclas å ä ö), **trazar caracteres chinos** en el orden correcto,
     **montar palabras en Hangul** letra a letra y **ordenar frases**.
   - Las opciones falsas se eligen por parecido (sonido y escritura), para que no se pueda acertar por descarte.
@@ -132,7 +138,8 @@ js/tones.js, hangul.js   tonos del pinyin; composición de sílabas coreanas
 js/hanzi.js              orden de trazos (Hanzi Writer, en vendor/)
 js/store.js              progreso, repetición espaciada, ajustes y copia de seguridad
 js/speech.js             pronunciación (audios, mejor voz, ajustes)
-js/scenes.js             paisajes ilustrados de cada idioma
+js/scenes.js             banner (foto) de cada idioma; las fotos están en img/banners/
+js/kana.js               japonés: kana → rōmaji y comparación de lecturas
 js/data/*.js             contenido de cada idioma
 js/data/zh-extra.js      vocabulario ampliado del glosario (generado; palabra, pinyin, sentido, lección)
 js/pronunciation.js      guía de pronunciación de cada idioma

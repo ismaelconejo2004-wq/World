@@ -5,7 +5,7 @@ import { ALL, LANGS } from '../content.js';
 import { view, esc, gl, setTheme, updateNav, applyTheme } from '../ui.js';
 import { reminderIcs } from '../reminder.js';
 
-const SAMPLE = { ko: '안녕하세요, 만나서 반갑습니다', zh: '你好，认识你很高兴', sv: 'Hej, trevligt att träffas' };
+const SAMPLE = { ko: '안녕하세요, 만나서 반갑습니다', zh: '你好，认识你很高兴', ja: 'はじめまして、よろしくお願いします', sv: 'Hej, trevligt att träffas' };
 const THEMES = [['auto', 'Como el sistema'], ['light', 'Claro'], ['dark', 'Oscuro']];
 
 export function settings() {

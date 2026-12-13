@@ -1,5 +1,6 @@
 // Comprobación de respuestas escritas y parecido entre palabras. Sin DOM: se prueba con Node (tests/).
 import { numbered } from './tones.js';
+import { isKana, romajiKey } from './kana.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -18,7 +19,7 @@ export function lev(a, b) {
 export const latin = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 
-const clean = (s) => s.normalize('NFC').toLowerCase().replace(/\(.*?\)/g, '').replace(/[\s'’\-.,!?¡¿…。，？！~]/g, '');
+const clean = (s) => s.normalize('NFC').toLowerCase().replace(/\(.*?\)/g, '').replace(/[\s'’\-.,!?¡¿…。，？！~、・「」]/g, '');
 const toneless = (s) => latin(s).replace(/[0-9]/g, '');
 const userNumbered = (s) => (/[1-5]/.test(s) ? latin(s).replace(/5/g, '').replace(/v/g, 'u') : numbered(s.normalize('NFC')));
 
@@ -32,6 +33,13 @@ export function checkTyped(lang, unit, item, input) {
     if (alts.includes(a)) return { ok: true, note: 'Bien en romanización. Prueba también con el teclado coreano.' };
     if (alts.some((r) => r.length >= 5 && lev(r, a) === 1)) return { ok: true, note: 'Casi perfecto: revisa una letra.' };
     return { ok: false };
+  }
+  if (lang.id === 'ja') {
+    // Vale la escritura exacta, la lectura en kana (de la palabra o de su furigana) o el rōmaji.
+    const key = romajiKey(input);
+    if (!key || key !== romajiKey(item.r)) return { ok: false };
+    if (isKana(input)) return { ok: true, note: item.kana ? `Bien en kana. Con kanji se escribe ${esc(item.t)}.` : '' };
+    return { ok: true, note: 'Bien en rōmaji. Prueba también con el teclado japonés (kana).' };
   }
   if (lang.id === 'zh') {
     const hasTone = /[1-5]/.test(input) || latin(input) !== input.normalize('NFC').toLowerCase().replace(/[^a-zü]/g, '').replace(/ü/g, 'u');
