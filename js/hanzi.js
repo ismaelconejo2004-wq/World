@@ -4,8 +4,14 @@ import CHARS from '../vendor/hanzi-data/chars.js';
 
 let lib = null;
 const load = () => (lib ||= import('../vendor/hanzi-writer/hanzi-writer.esm.js').then((m) => m.default));
-const dataUrl = (ch) => new URL(`../vendor/hanzi-data/${ch.codePointAt(0).toString(16)}.json`, import.meta.url);
-const loader = (ch, onLoad, onError) => fetch(dataUrl(ch)).then((r) => r.json()).then(onLoad).catch(onError);
+// Los trazos van agrupados por bloque Unicode (p4e.json = U+4E00–U+4EFF): pocos archivos, cada uno se baja una vez.
+const packs = new Map();
+const pack = (ch) => {
+  const id = (ch.codePointAt(0) >> 8).toString(16);
+  if (!packs.has(id)) packs.set(id, fetch(new URL(`../vendor/hanzi-data/p${id}.json`, import.meta.url)).then((r) => r.json()).catch((e) => { packs.delete(id); throw e; }));
+  return packs.get(id);
+};
+const loader = (ch, onLoad, onError) => pack(ch).then((p) => { if (!p[ch]) throw new Error(`sin trazos: ${ch}`); onLoad(p[ch]); }).catch(onError);
 
 // ¿Tenemos los trazos de todos los caracteres de esta palabra?
 export const hasStrokes = (text) => {

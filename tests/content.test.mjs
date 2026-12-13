@@ -1,4 +1,5 @@
 // Pruebas del temario y de la lógica sin navegador:  node --test tests/
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import ko from '../js/data/ko.js';
@@ -61,6 +62,14 @@ for (const l of LANGS) {
     }
   });
 }
+
+test('los trazos agrupados por bloque tienen todos los caracteres de chars.js', () => {
+  for (const c of CHARS) {
+    const id = (c.codePointAt(0) >> 8).toString(16);
+    const pack = JSON.parse(readFileSync(new URL(`../vendor/hanzi-data/p${id}.json`, import.meta.url), 'utf8'));
+    assert.ok(pack[c]?.strokes?.length, `sin trazos en p${id}.json: ${c}`);
+  }
+});
 
 test('zh: el pinyin cuadra con los caracteres y hay trazos para todos', () => {
   for (const u of units(zh)) for (const [t, r] of u.items) {
