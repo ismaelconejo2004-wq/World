@@ -3,6 +3,7 @@ import * as store from '../store.js';
 import * as voice from '../speech.js';
 import { ALL, LANGS } from '../content.js';
 import { view, esc, gl, setTheme, updateNav, applyTheme } from '../ui.js';
+import { reminderIcs } from '../reminder.js';
 
 const SAMPLE = { ko: '안녕하세요, 만나서 반갑습니다', zh: '你好，认识你很高兴', sv: 'Hej, trevligt att träffas' };
 const THEMES = [['auto', 'Como el sistema'], ['light', 'Claro'], ['dark', 'Oscuro']];
@@ -19,11 +20,22 @@ export function settings() {
         <input type="range" min="5" max="40" step="5" value="${store.newLimit()}" data-limit>
       </label>
       <p class="muted">Es un aviso, no un bloqueo: al llegar al límite la app te sugiere repasar antes de seguir.</p>
+      <label>Meta semanal <span class="muted" data-week-label>${store.weekGoal()} días</span>
+        <input type="range" min="3" max="7" step="1" value="${store.weekGoal()}" data-week>
+      </label>
       <label class="switch"><input type="checkbox" data-tones ${store.getSetting('tones', true) ? 'checked' : ''}> Colorear los tonos del chino</label>
       <p class="tone-legend"><span class="t1">1 ā</span><span class="t2">2 á</span><span class="t3">3 ǎ</span><span class="t4">4 à</span><span class="t5">neutro</span></p>
       <fieldset class="seg"><legend>Tema</legend>
         ${THEMES.map(([v, label]) => `<label><input type="radio" name="theme" value="${v}" ${theme === v ? 'checked' : ''}> ${label}</label>`).join('')}
       </fieldset>
+    </section>
+    <section class="voice-card">
+      <h2>Recordatorio diario</h2>
+      <p class="muted">Descarga un evento diario para tu calendario (Google, Apple u Outlook) con aviso a la hora que elijas. Ábrelo en el móvil para añadirlo.</p>
+      <div class="backup-row">
+        <label>Hora <input type="time" value="${esc(store.getSetting('remindAt', '19:00'))}" data-remind></label>
+        <button class="btn btn-small" data-ics>Descargar recordatorio (.ics)</button>
+      </div>
     </section>
     ${ALL.map((l) => {
       const list = voice.listVoices(l.voice);
@@ -50,6 +62,17 @@ export function settings() {
     </section>`;
   const limit = view.querySelector('[data-limit]');
   limit.addEventListener('input', () => { store.setSetting('newLimit', Number(limit.value)); view.querySelector('[data-limit-label]').textContent = limit.value; });
+  const week = view.querySelector('[data-week]');
+  week.addEventListener('input', () => { store.setSetting('weekGoal', Number(week.value)); view.querySelector('[data-week-label]').textContent = `${week.value} días`; });
+  const remind = view.querySelector('[data-remind]');
+  remind.addEventListener('change', () => store.setSetting('remindAt', remind.value || '19:00'));
+  view.querySelector('[data-ics]').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([reminderIcs(remind.value || '19:00')], { type: 'text/calendar' }));
+    a.download = 'recordatorio-idiomas.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
   view.querySelector('[data-tones]').addEventListener('change', (e) => store.setSetting('tones', e.target.checked));
   view.querySelectorAll('input[name=theme]').forEach((r) => r.addEventListener('change', () => { store.setSetting('theme', r.value); applyTheme(); }));
   view.querySelectorAll('.voice-card[data-lang]').forEach((card) => {

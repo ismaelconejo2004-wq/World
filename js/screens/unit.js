@@ -5,6 +5,7 @@ import { LANGS, keysOf, unlocked, sentenceText, sentenceTones } from '../content
 import { hasStrokes, openStrokes } from '../hanzi.js';
 import { view, esc, gl, word, rom, sentence, picture, ring, unitIcon, speakerBtn, say, setTheme, updateNav, toneLegend } from '../ui.js';
 import { home } from './home.js';
+import { reportButton, wireReport } from '../report.js';
 
 // Ejemplo de una nota: "好 = 女 + 子" → se pronuncia lo de antes de "="; "가다 → 가요" lo de después de "→".
 export const exampleSpeech = (raw) => (raw.includes('→') ? raw.split('→').pop() : raw.split('=')[0]).trim();
@@ -63,10 +64,12 @@ export function unitPage(id, u) {
         ${speakerBtn(lang, sentenceText(lang, s))}
       </li>`).join('')}
     </ul>` : ''}
+    ${reportButton(`${lang.name}, nivel ${unit.level + 1}, unidad «${unit.title}»`)}
     <div class="actions sticky">
       <a class="btn btn-ghost" href="#learn-${id}-${u}">Lección</a>
       <a class="btn" href="#quiz-${id}-${u}">Practicar</a>
     </div>`;
+  wireReport(view);
   view.querySelectorAll('.wcard').forEach((c) => {
     const it = unit.items[c.dataset.i];
     c.querySelector('[data-speak]').addEventListener('click', () => say(lang, it));

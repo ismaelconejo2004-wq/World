@@ -385,7 +385,7 @@ export default {
         {
           title: 'Poder y saber', icon: '💪',
           note: {
-            text: '-(으)ㄹ 수 있어요 = poder o saber hacer algo; -(으)ㄹ 수 없어요 = no poder. Más corto: 못 delante del verbo (못 가요 = no puedo ir). 잘 = bien: 잘 해요 = lo hago bien.',
+            text: '-(으)ㄹ 수 있어요 = poder o saber hacer algo; -(으)ㄹ 수 없어요 = no poder. Más corto: 못 delante del verbo (못 가요 = no puedo ir). 잘 = bien: 잘해요 = lo hago bien (잘하다 se escribe junto).',
             ex: [['한국말을 할 수 있어요', 'hangungmareul hal su isseoyo', 'Sé hablar coreano'], ['수영 못 해요', 'suyeong mot haeyo', 'No sé nadar']],
           },
           items: [
@@ -393,7 +393,7 @@ export default {
             ['못 가요', 'mot gayo', 'No puedo ir'], ['수영', 'suyeong', 'Natación', '🏊'], ['운전', 'unjeon', 'Conducción', '🚗'],
             ['요리', 'yori', 'Cocina (cocinar)', '🍳'], ['잘', 'jal', 'Bien'], ['조금', 'jogeum', 'Un poco'], ['한국말', 'hangungmal', 'Idioma coreano (hablado)'],
           ],
-          s: [['한국말을|조금|할|수|있어요', 'Sé hablar un poco de coreano'], ['수영을|잘|해요', 'Nado bien'], ['내일은|못|가요', 'Mañana no puedo ir']],
+          s: [['한국말을|조금|할|수|있어요', 'Sé hablar un poco de coreano'], ['수영을|잘해요', 'Nado bien'], ['내일은|못|가요', 'Mañana no puedo ir']],
         },
         {
           title: 'De compras y transporte', icon: '🚇',
@@ -471,7 +471,7 @@ export default {
       lines: [
         ['이번 주말에 저는 바빠요.', 'ibeon jumare jeoneun bappayo.', 'Este fin de semana estoy ocupado.'],
         ['토요일 아침에 수영을 할 거예요.', 'toyoil achime suyeongeul hal geoyeyo.', 'El sábado por la mañana iré a nadar.'],
-        ['저는 수영을 잘 해요.', 'jeoneun suyeongeul jal haeyo.', 'Nado bien.'],
+        ['저는 수영을 잘해요.', 'jeoneun suyeongeul jalhaeyo.', 'Nado bien.'],
         ['오후에는 친구하고 가게에 갈 거예요.', 'ohueneun chinguhago gagee gal geoyeyo.', 'Por la tarde iré a una tienda con un amigo.'],
         ['새 신발을 살 거예요.', 'sae sinbareul sal geoyeyo.', 'Compraré zapatos nuevos.'],
         ['일요일에는 쉴 거예요.', 'iryoireneun swil geoyeyo.', 'El domingo descansaré.'],

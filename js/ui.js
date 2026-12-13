@@ -78,6 +78,18 @@ export const speakerBtn = (lang, text, extra = '') =>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>`;
 
+// Tira de la semana: un punto por día (L a D), relleno si se practicó.
+export function weekStrip() {
+  const { days, active, goal } = store.week();
+  const done = active >= goal;
+  return `<div class="week ${done ? 'is-done' : ''}">
+    <p><b>${done ? '¡Meta semanal cumplida!' : 'Esta semana'}</b> <span class="muted">${active} de ${goal} días</span></p>
+    <ol class="week-days" aria-label="Días practicados esta semana">
+      ${days.map((d, i) => `<li class="${d.xp ? 'on' : ''} ${d.today ? 'today' : ''} ${d.future ? 'future' : ''}" title="${d.day}: ${d.xp} XP"><span aria-hidden="true">${'LMXJVSD'[i]}</span><span class="sr-only">${['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'][i]}: ${d.xp ? 'practicado' : 'sin practicar'}</span></li>`).join('')}
+    </ol>
+  </div>`;
+}
+
 export const ring = (value, color, inner, size = '') =>
   `<span class="ring ${size}" style="--p:${Math.round(value * 100)};--c:${color}">${inner}</span>`;
 

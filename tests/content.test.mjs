@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import ko from '../js/data/ko.js';
 import zh from '../js/data/zh.js';
 import sv from '../js/data/sv.js';
+import zhExtra from '../js/data/zh-extra.js';
 import CHARS from '../vendor/hanzi-data/chars.js';
 import { charTones, numbered, syllables } from '../js/tones.js';
 import { compose, decompose, isSyllable } from '../js/hangul.js';
@@ -68,10 +69,32 @@ test('zh: el pinyin cuadra con los caracteres y hay trazos para todos', () => {
   }
   for (const lv of zh.levels) for (const [, t, r] of lv.dialog?.lines || []) assert.ok(charTones(t, r), `diálogo sin tonos: ${t}`);
   for (const rd of zh.readings) for (const [t, r] of rd.lines) assert.ok(charTones(t, r), `lectura sin tonos: ${t}`);
+  for (const u of units(zh)) for (const [t, r] of u.note?.ex || []) if (!t.includes('=')) assert.ok(charTones(t, r), `ejemplo sin tonos: ${t}`);
+});
+
+test('zh: vocabulario ampliado del glosario', () => {
+  assert.ok(zhExtra.length > 900);
+  const course = new Set(units(zh).flatMap((u) => u.items.map((it) => it[0])));
+  const seen = new Set();
+  for (const [t, r, es, lesson, more] of zhExtra) {
+    assert.ok(/^\p{Script=Han}+$/u.test(t), t);
+    assert.ok(es && r, t);
+    assert.ok(lesson >= 1 && lesson <= 12 && (more === 0 || more === 1), t);
+    assert.ok(!course.has(t), `${t} ya está en el curso`);
+    assert.ok(!seen.has(t + r), `${t} repetida`);
+    seen.add(t + r);
+    assert.ok(charTones(t, r), `${t} ${r}: el pinyin no cuadra`);
+  }
 });
 
 test('tonos: sílabas y números', () => {
   assert.deepEqual(syllables('Xībānyá rén'), ['Xī', 'bān', 'yá', 'rén']);
+  assert.deepEqual(syllables("Xī'ān"), ['Xī', 'ān']);
+  assert.deepEqual(syllables('xiān'), ['xiān']);
+  assert.deepEqual(syllables('Ānnà'), ['Ān', 'nà']);
+  assert.deepEqual(syllables('xīngqīèr'), ['xīng', 'qī', 'èr']);
+  assert.deepEqual(syllables('yìdiǎnr hǎowánr'), ['yì', 'diǎnr', 'hǎo', 'wánr']);
+  assert.deepEqual(syllables('gōnggòng qìchē'), ['gōng', 'gòng', 'qì', 'chē']);
   assert.deepEqual(charTones('哪儿', 'nǎr'), [3, 5]);
   assert.deepEqual(charTones('一点儿', 'yìdiǎnr'), [4, 3, 5]);
   assert.equal(numbered('nǐ hǎo ma?'), 'ni3hao3ma');
@@ -122,4 +145,24 @@ test('copia de seguridad: exportar e importar', async () => {
   store.markSeen('sv:hej');
   assert.equal(store.learnedCount(['sv:hej']), 0, 'ver una tarjeta no cuenta como aprendida');
   assert.ok(!store.dueKeys().includes('sv:hej'), 'una palabra solo vista no entra en el repaso');
+});
+
+test('recordatorio diario (.ics)', async () => {
+  const { reminderIcs } = await import('../js/reminder.js');
+  const ics = reminderIcs('08:30', new Date(2026, 0, 5, 12));
+  assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
+  assert.match(ics, /\r\nDTSTART:20260105T083000\r\n/);
+  assert.match(ics, /\r\nRRULE:FREQ=DAILY\r\n/);
+  assert.match(ics, /BEGIN:VALARM[\s\S]*END:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n$/);
+  assert.match(reminderIcs('xx'), /T190000\r\n/);
+});
+
+test('guía de pronunciación: ejemplos coherentes', async () => {
+  const { GUIDE } = await import('../js/pronunciation.js');
+  for (const id of ['ko', 'zh', 'sv']) {
+    assert.ok(GUIDE[id].rows.length >= 8, id);
+    for (const row of GUIDE[id].rows) assert.equal(row.length, 5, row[0]);
+  }
+  for (const [, , t, r] of GUIDE.zh.rows) assert.ok(charTones(t, r), `${t} ${r}`);
+  for (const [, , t] of GUIDE.ko.rows) assert.ok(/^[가-힣]+$/.test(t), t);
 });

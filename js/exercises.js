@@ -4,7 +4,7 @@
 // Diálogo: gap (completa el hueco).
 import * as store from './store.js';
 import * as voice from './speech.js';
-import { BY_KEY, levelUnits, sentenceText, sentenceTones } from './content.js';
+import { LANGS, BY_KEY, levelUnits, sentenceText, sentenceTones } from './content.js';
 import { compose, composable, decompose, lookalikes } from './hangul.js';
 import { hasStrokes, practice, animate } from './hanzi.js';
 import { lev, latin, checkTyped } from './answers.js';
@@ -25,7 +25,9 @@ function similarity(a, b) {
 
 // Tres opciones falsas: parecidas a la correcta, de esta unidad o de las anteriores.
 function distractors(lang, unit, item, n = 3) {
-  const pool = lang.units.slice(0, unit.idx + 1).flatMap((u) => u.items.map((it) => ({ it, same: u === unit })))
+  // Las palabras del vocabulario ampliado compiten con las de su misma lección.
+  const units = unit.extra ? [unit, ...lang.units] : lang.units.slice(0, unit.idx + 1);
+  const pool = units.flatMap((u) => u.items.map((it) => ({ it, same: u === unit })))
     .filter(({ it }) => it.key !== item.key && it.t !== item.t && it.es !== item.es);
   const seen = new Set();
   const ranked = pool
@@ -74,10 +76,12 @@ export function unitQuestions(lang, unit) {
 }
 
 export function reviewQuestions(keys) {
-  return keys.map((k) => BY_KEY[k]).filter(Boolean).map(({ lang, unit, item }) => {
+  return keys.map((k) => {
+    if (!BY_KEY[k]) return studyQuestion(k);
+    const { lang, unit, item } = BY_KEY[k];
     const box = store.getItem(item.key)?.box || 0;
     return box >= 2 && Math.random() < 0.4 ? productionQuestion(lang, unit, item) : choiceQuestion(lang, unit, item);
-  });
+  }).filter(Boolean);
 }
 
 // Huecos de un diálogo: una pregunta por línea marcada.
@@ -92,19 +96,44 @@ export function gapQuestions(lang, dialog) {
 }
 
 // Comprensión lectora: una pregunta por pregunta del texto, con las opciones mezcladas.
-export const readingQuestions = (lang, reading) =>
-  reading.questions.map((q) => ({ kind: 'read', lang, reading, q, options: shuffle(q.options) }));
+// Cada pregunta tiene su clave de repaso (lang:q:texto:pregunta), así vuelve cuando toca.
+const readingQuestion = (lang, reading, qi) => {
+  const q = reading.questions[qi];
+  return { kind: 'read', lang, reading, q, key: `${lang.id}:q:${reading.idx}:${qi}`, options: shuffle(q.options) };
+};
+export const readingQuestions = (lang, reading) => reading.questions.map((_, qi) => readingQuestion(lang, reading, qi));
 
 // Comprensión auditiva: frases y líneas de diálogo de un nivel; se elige el significado.
+const hearPool = (lang, li) => [
+  ...levelUnits(lang, li).flatMap((u) => u.sents.map((s) => ({ t: sentenceText(lang, s), r: '', es: s.es }))),
+  ...(lang.dialogs[li]?.lines || []).map((l) => ({ t: l.t, r: l.r, es: l.es })),
+].filter((x, i, a) => a.findIndex((y) => y.es === x.es) === i);
+// Clave de repaso de una frase oída: lang:s:frase.
+const hearQuestion = (lang, pool, x) => ({
+  kind: 'hear', lang, item: x, key: `${lang.id}:s:${x.t}`,
+  options: shuffle([x.es, ...shuffle(pool.filter((y) => y.es !== x.es)).slice(0, 3).map((y) => y.es)]),
+});
 export function hearQuestions(lang, li, n = 8) {
-  const pool = [
-    ...levelUnits(lang, li).flatMap((u) => u.sents.map((s) => ({ t: sentenceText(lang, s), r: '', es: s.es }))),
-    ...(lang.dialogs[li]?.lines || []).map((l) => ({ t: l.t, r: l.r, es: l.es })),
-  ].filter((x, i, a) => a.findIndex((y) => y.es === x.es) === i);
-  return shuffle(pool).slice(0, n).map((x) => ({
-    kind: 'hear', lang, item: x,
-    options: shuffle([x.es, ...shuffle(pool.filter((y) => y.es !== x.es)).slice(0, 3).map((y) => y.es)]),
-  }));
+  const pool = hearPool(lang, li);
+  return shuffle(pool).slice(0, n).map((x) => hearQuestion(lang, pool, x));
+}
+
+// Pregunta de repaso para una clave de lectura o de escucha (o null si ya no existe).
+function studyQuestion(key) {
+  const m = /^(\w+):([qs]):(.*)$/.exec(key);
+  const lang = m && LANGS[m[1]];
+  if (!lang) return null;
+  if (m[2] === 'q') {
+    const [ri, qi] = m[3].split(':').map(Number);
+    const reading = lang.readings[ri];
+    return reading?.questions[qi] ? readingQuestion(lang, reading, qi) : null;
+  }
+  for (let li = 0; li < lang.levels.length; li++) {
+    const pool = hearPool(lang, li);
+    const x = pool.find((y) => y.t === m[3]);
+    if (x) return hearQuestion(lang, pool, x);
+  }
+  return null;
 }
 
 // ---------- motor de la sesión ----------
@@ -432,6 +461,7 @@ function chooseEs(q, correct, done, fbHtml, after) {
     if (answered) return;
     answered = true;
     const ok = q.options[k] === correct;
+    if (q.key) store.answer(q.key, ok);
     buttons.forEach((b, j) => {
       b.disabled = true;
       if (q.options[j] === correct) b.classList.add('correct');

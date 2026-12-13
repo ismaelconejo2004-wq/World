@@ -1,11 +1,13 @@
 // Secciones de estudio de cada idioma: gramática, vocabulario, lectura y escucha.
 import * as store from '../store.js';
 import * as voice from '../speech.js';
-import { LANGS, levelUnits, unlocked, readingOpen } from '../content.js';
-import { quiz, readingQuestions, hearQuestions } from '../exercises.js';
+import { LANGS, EXTRA, levelUnits, unlocked, readingOpen } from '../content.js';
+import { quiz, readingQuestions, hearQuestions, choiceQuestion } from '../exercises.js';
 import { view, esc, shuffle, word, rom, unitIcon, speakerBtn, say, setTheme, updateNav, toneLegend, plural } from '../ui.js';
 import { noteExamples, exampleSpeech } from './unit.js';
 import { home } from './home.js';
+import { GUIDE } from '../pronunciation.js';
+import { reportButton, wireReport } from '../report.js';
 
 const TABS = [
   ['lang', '🗺️', 'Ruta'],
@@ -19,6 +21,30 @@ const TABS = [
 export const studyTabs = (lang, active) => `<nav class="study-tabs" aria-label="Secciones de ${lang.name.toLowerCase()}">
   ${TABS.map(([r, icon, label]) => `<a href="#${r}-${lang.id}" ${r === active ? 'aria-current="page"' : ''}><span aria-hidden="true">${icon}</span>${label}</a>`).join('')}
 </nav>`;
+
+// Guía plegable: cómo leer la pronunciación de la app.
+function pronGuide(lang) {
+  const g = GUIDE[lang.id];
+  if (!g) return '';
+  return `<details class="pron-guide" ${store.getSetting(`pron:${lang.id}`, false) ? 'open' : ''}>
+    <summary>🗣️ Cómo leer la pronunciación</summary>
+    <p>${esc(g.intro)}</p>
+    <table class="pron-table">
+      <thead><tr><th scope="col">Ves</th><th scope="col">Suena</th><th scope="col">Ejemplo</th></tr></thead>
+      <tbody>${g.rows.map(([sym, how, t, r, es], k) => `<tr>
+        <th scope="row">${esc(sym)}</th>
+        <td>${esc(how)}</td>
+        <td><span class="pron-ex">${word(lang, t, r)} ${rom(lang, r)} <span class="muted">${esc(es)}</span></span>${speakerBtn(lang, t).replace('data-speak', `data-pron="${k}"`)}</td>
+      </tr>`).join('')}</tbody>
+    </table>
+  </details>`;
+}
+function wirePron(lang) {
+  const d = view.querySelector('.pron-guide');
+  if (!d) return;
+  d.addEventListener('toggle', () => store.setSetting(`pron:${lang.id}`, d.open));
+  d.querySelectorAll('[data-pron]').forEach((b) => b.addEventListener('click', () => voice.speak(GUIDE[lang.id].rows[b.dataset.pron][2], lang.voice)));
+}
 
 function page(id, active, title, sub) {
   const lang = LANGS[id];
@@ -41,7 +67,7 @@ export function grammarPage(id) {
   const lang = page(id, 'gram', 'Gramática', 'Todas las explicaciones del curso, ordenadas por nivel. Toca un ejemplo para oírlo.');
   if (!lang) return home();
   const body = view.querySelector('.study-body');
-  body.innerHTML = `${toneLegend(lang)}${lang.levels.map((lv, li) => {
+  body.innerHTML = `${pronGuide(lang)}${toneLegend(lang)}${lang.levels.map((lv, li) => {
     const units = levelUnits(lang, li).filter((u) => u.note);
     if (!units.length) return '';
     const sents = levelUnits(lang, li).reduce((n, u) => n + u.sents.length, 0);
@@ -56,6 +82,7 @@ export function grammarPage(id) {
       ${sents ? `<a class="btn btn-small btn-ghost" href="#gquiz-${id}-${li}">Practicar las frases del nivel ${li + 1}</a>` : ''}
     </section>`;
   }).join('')}`;
+  wirePron(lang);
   body.querySelectorAll('.gram-card').forEach((card) => {
     const u = lang.units[card.dataset.u];
     card.querySelectorAll('[data-ex]').forEach((b) => b.addEventListener('click', () => voice.speak(exampleSpeech(u.note.ex[b.dataset.ex][0]), lang.voice)));
@@ -88,6 +115,11 @@ export function vocabPage(id) {
       </fieldset>
       <p class="muted vocab-count" aria-live="polite"></p>
     </div>
+    ${EXTRA[lang.id]?.length ? `<a class="read-item extra-link" href="#xvocab-${id}">
+      <span class="read-icon" aria-hidden="true">📚</span>
+      <span><b>Vocabulario ampliado</b><br><span class="muted">${plural(EXTRA[lang.id].reduce((n, u) => n + u.items.length, 0), 'palabra', 'palabras')} más del glosario de <i>学中文，做翻译</i>, por lecciones</span></span>
+      <span class="read-score">›</span>
+    </a>` : ''}
     ${toneLegend(lang)}
     ${lang.levels.map((lv, li) => `<section class="vocab-level" data-li="${li}">
       <h2><span class="level-num">Nivel ${li + 1}</span> ${esc(lv.title)}</h2>
@@ -127,6 +159,72 @@ export function vocabPage(id) {
   body.querySelectorAll('[name=vf]').forEach((r) => r.addEventListener('change', () => { store.setSetting('vocabFilter', r.value); apply(); }));
   rows.forEach((li) => li.querySelector('[data-speak]').addEventListener('click', () => say(lang, lang.units[li.dataset.u].items[li.dataset.i])));
   apply();
+}
+
+// ---------- vocabulario ampliado (glosario), por lecciones ----------
+export function extraVocabPage(id) {
+  const units = EXTRA[id];
+  if (!units?.length) return home();
+  const lang = page(id, 'vocab', 'Vocabulario ampliado', 'Palabras del glosario de <i>学中文，做翻译</i> (UAB), por lecciones. Lo que practiques entra en tus repasos.');
+  const body = view.querySelector('.study-body');
+  const total = units.reduce((n, u) => n + u.items.length, 0);
+  body.innerHTML = `
+    <a class="link" href="#vocab-${id}">‹ Vocabulario del curso</a>
+    <div class="vocab-tools">
+      <label class="sr-only" for="vq">Buscar</label>
+      <input id="vq" class="type-input search" type="search" placeholder="Buscar en chino, pinyin o español" autocomplete="off" spellcheck="false">
+      <p class="muted vocab-count" aria-live="polite"></p>
+    </div>
+    ${toneLegend(lang)}
+    ${units.map((u, ui) => {
+      const learned = u.items.filter((it) => store.getItem(it.key)?.box > 0).length;
+      return `<details class="vocab-level xlesson" data-ui="${ui}" ${ui === 0 ? 'open' : ''}>
+      <summary><span class="level-num">Lección ${u.lesson}</span> ${plural(u.items.length, 'palabra', 'palabras')}<span class="muted"> · ${learned} aprendidas</span></summary>
+      <a class="btn btn-small" href="#xquiz-${id}-${u.lesson}">Practicar la lección ${u.lesson}</a>
+      <ul class="vocab-list">
+        ${u.items.map((it, i) => {
+          const box = store.getItem(it.key)?.box || 0;
+          return `<li data-i="${i}" data-box="${box}" data-q="${esc(norm(`${it.t} ${it.r} ${it.es}`))}">
+            <span class="vocab-word">${word(lang, it.t, it.r)} ${rom(lang, it.r)}</span>
+            <span class="vocab-es">${esc(it.es)}${it.more ? ' <span class="tag">ampliación</span>' : ''}</span>
+            <span class="vocab-box ${box ? 'on' : ''}" title="Nivel ${box} de ${store.MAX_BOX}">${box ? '✓' : ''}</span>
+            ${speakerBtn(lang, it.t)}
+          </li>`;
+        }).join('')}
+      </ul>
+    </details>`;
+    }).join('')}
+    <p class="muted credit">Fuente: Helena Casas, Sara Rovira y Anne-Hélène Suárez, <i>Glosario chino-español de 学中文，做翻译</i>, Universitat Autònoma de Barcelona. Se muestra solo la primera acepción, abreviada.</p>`;
+  const input = body.querySelector('#vq');
+  const count = body.querySelector('.vocab-count');
+  const sections = [...body.querySelectorAll('.xlesson')];
+  const apply = () => {
+    const q = norm(input.value).trim();
+    let shown = 0;
+    sections.forEach((sec) => {
+      let n = 0;
+      sec.querySelectorAll('li').forEach((li) => { li.hidden = Boolean(q) && !li.dataset.q.includes(q); if (!li.hidden) n++; });
+      sec.hidden = !n;
+      if (q && n) sec.open = true;
+      shown += n;
+    });
+    count.textContent = `${shown} de ${plural(total, 'palabra', 'palabras')}`;
+  };
+  input.addEventListener('input', apply);
+  sections.forEach((sec) => {
+    const u = units[sec.dataset.ui];
+    sec.querySelectorAll('[data-speak]').forEach((b) => b.addEventListener('click', () => say(lang, u.items[b.closest('li').dataset.i])));
+  });
+  apply();
+}
+
+// 10 preguntas de una lección: primero lo no aprendido, luego lo más flojo.
+export function extraQuiz(id, lesson) {
+  const lang = LANGS[id];
+  const unit = EXTRA[id]?.find((u) => u.lesson === lesson);
+  if (!unit) return home();
+  const ranked = shuffle(unit.items).sort((a, b) => (store.getItem(a.key)?.box || 0) - (store.getItem(b.key)?.box || 0));
+  quiz(ranked.slice(0, 10).map((it) => choiceQuestion(lang, unit, it)), { back: `#xvocab-${id}`, backLabel: 'Volver al vocabulario' });
 }
 
 // ---------- lectura ----------
@@ -176,10 +274,12 @@ export function readingPage(id, i) {
         <span class="msg-es">${esc(l.es)}</span>
       </p>`).join('')}
     </article>
+    ${reportButton(`${lang.name}, lectura del nivel ${r.level + 1}, «${r.title}»`)}
     <div class="actions sticky">
       <a class="btn btn-ghost" href="#read-${id}">Volver</a>
       <a class="btn" href="#rquiz-${id}-${i}">Preguntas (${r.questions.length})</a>
     </div>`;
+  wireReport(view);
   const article = view.querySelector('.reading');
   const lines = [...article.querySelectorAll('.read-line')];
   const speakLine = (k) => {

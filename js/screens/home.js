@@ -1,7 +1,7 @@
 import * as store from '../store.js';
 import { scene } from '../scenes.js';
 import { LANGS, ALL, keysOf, langKeys } from '../content.js';
-import { view, esc, plural, gl, ring, unitIcon, setTheme, updateNav } from '../ui.js';
+import { view, esc, plural, gl, ring, unitIcon, setTheme, updateNav, weekStrip } from '../ui.js';
 
 export function home() {
   setTheme(null);
@@ -26,6 +26,7 @@ export function home() {
         <span class="chip ${fresh >= limit ? 'chip-full' : ''}" title="Palabras nuevas hoy (límite ${limit})">🌱 <b>${fresh}</b>/${limit}</span>
       </div>
     </header>
+    ${weekStrip()}
     ${lastUnit ? `<a class="continue" href="#learn-${lastLang.id}-${lastUnit.idx}">
       ${ring(store.mastery(keysOf(lastUnit)), `var(--${lastLang.id})`, unitIcon(lastLang, lastUnit), 'ring-sm')}
       <span><span class="muted">Continuar con ${lastLang.name.toLowerCase()}</span><br><b>${esc(lastUnit.title)}</b></span>
@@ -47,5 +48,5 @@ export function home() {
         </a></li>`;
       }).join('')}
     </ul>
-    ${due ? `<a class="review-banner" href="#review"><b>${plural(due, 'palabra lista', 'palabras listas')} para repasar</b><span class="btn btn-small">Repasar</span></a>` : ''}`;
+    ${due ? `<a class="review-banner" href="#review"><b>${plural(due, 'repaso pendiente', 'repasos pendientes')} para repasar</b><span class="btn btn-small">Repasar</span></a>` : ''}`;
 }

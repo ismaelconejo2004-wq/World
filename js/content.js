@@ -2,6 +2,7 @@
 import ko from './data/ko.js';
 import zh from './data/zh.js';
 import sv from './data/sv.js';
+import zhExtra from './data/zh-extra.js';
 import * as store from './store.js';
 import { charTones } from './tones.js';
 
@@ -45,6 +46,21 @@ for (const l of ALL) {
   }
 }
 export const wordByText = (lang, t) => BY_TEXT[lang.id][t];
+
+// Vocabulario ampliado (solo chino): una "unidad" por lección del manual 学中文，做翻译.
+// Va aparte del camino: no cuenta en el dominio de las unidades, pero sí en el repaso.
+export const EXTRA = { zh: [] };
+for (const [t, r, es, lesson, more] of zhExtra) {
+  let u = EXTRA.zh.find((x) => x.lesson === lesson);
+  if (!u) {
+    u = { title: `Lección ${lesson}`, lesson, extra: true, idx: LANGS.zh.units.length - 1, items: [], sents: [] };
+    EXTRA.zh.push(u);
+  }
+  const item = { t, r, es, p: '', say: '', more: Boolean(more), key: `zh:x:${t}|${r}` };
+  u.items.push(item);
+  BY_KEY[item.key] = { lang: LANGS.zh, unit: u, item };
+}
+EXTRA.zh.sort((a, b) => a.lesson - b.lesson);
 
 export const keysOf = (unit) => unit.items.map((i) => i.key);
 export const langKeys = (lang) => lang.units.flatMap(keysOf);

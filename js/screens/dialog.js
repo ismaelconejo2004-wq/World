@@ -5,6 +5,7 @@ import { LANGS, dialogOpen } from '../content.js';
 import { gapQuestions, quiz } from '../exercises.js';
 import { view, esc, word, rom, speakerBtn, setTheme, updateNav, toneLegend } from '../ui.js';
 import { home } from './home.js';
+import { reportButton, wireReport } from '../report.js';
 import { dialogScore } from './path.js';
 
 let playing = 0; // cada "Escuchar todo" lleva un número; si cambia, la reproducción anterior se detiene
@@ -41,10 +42,12 @@ export function dialogPage(id, li) {
         ${speakerBtn(lang, l.t)}
       </div>`).join('')}
     </div>
+    ${reportButton(`${lang.name}, diálogo del nivel ${li + 1}, «${dialog.title}»`)}
     <div class="actions sticky">
       <a class="btn btn-ghost" href="#lang-${id}">Volver</a>
       <a class="btn" href="#gaps-${id}-${li}">${score ? `Practicar (${Math.round(score * 100)}%)` : 'Practicar huecos'}</a>
     </div>`;
+  wireReport(view);
   const chat = view.querySelector('.chat');
   const lines = [...chat.querySelectorAll('.msg')];
   const speakLine = (i) => {

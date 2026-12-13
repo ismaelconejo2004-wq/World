@@ -1,7 +1,8 @@
 // Progreso por unidad, copia de seguridad y borrado.
 import * as store from '../store.js';
 import { ALL, keysOf, langKeys } from '../content.js';
-import { view, esc, gl, setTheme, updateNav } from '../ui.js';
+import { view, esc, gl, setTheme, updateNav, weekStrip } from '../ui.js';
+import { reports, reportsText } from '../report.js';
 
 export function progress() {
   setTheme(null);
@@ -16,7 +17,8 @@ export function progress() {
       <div><dt>Total</dt><dd>⭐ ${xp}</dd></div>
       <div><dt>Palabras</dt><dd>${learned}</dd></div>
     </dl>
-    <a class="settings-link" href="#ajustes"><span>⚙️ Ajustes</span><span class="muted">Voz, velocidad, tonos en color, tema oscuro y palabras nuevas por día</span></a>
+    ${weekStrip()}
+    <a class="settings-link" href="#ajustes"><span>⚙️ Ajustes</span><span class="muted">Voz, velocidad, tonos, tema oscuro, metas y recordatorio diario</span></a>
     ${ALL.map((l) => `
       <section class="prog-lang">
         <h2><span class="${gl(l)}" aria-hidden="true">${l.glyph}</span> ${l.name}</h2>
@@ -34,6 +36,17 @@ export function progress() {
           </tbody>
         </table>
       </section>`).join('')}
+    ${reports().length ? `<section class="backup reports">
+      <h2>Errores señalados (${reports().length})</h2>
+      <p class="muted">Tus notas sobre el contenido. Cópialas o descárgalas para pasárselas a un profesor o a un nativo.</p>
+      <ol class="report-list">${reports().map((r) => `<li><a href="${esc(r.link)}">${esc(r.where)}</a> <span class="muted">${esc(r.at)}</span><br>${esc(r.text)}</li>`).join('')}</ol>
+      <div class="backup-row">
+        <button class="btn btn-small" data-rcopy>Copiar</button>
+        <button class="btn btn-small btn-ghost" data-rsave>Descargar</button>
+        <button class="link danger" data-rclear>Borrar las notas</button>
+        <span class="muted" data-rmsg aria-live="polite"></span>
+      </div>
+    </section>` : ''}
     <section class="backup">
       <h2>Copia de seguridad</h2>
       <p class="muted">Tu progreso se guarda solo en este navegador. Copia este código y pégalo en otro dispositivo (o guárdalo en una nota) para no perderlo.</p>
@@ -54,6 +67,20 @@ export function progress() {
     </section>
     <p class="reset-row"><button class="link danger" data-reset>Borrar todo mi progreso</button></p>`;
 
+  view.querySelector('[data-rcopy]')?.addEventListener('click', async () => {
+    const msg = view.querySelector('[data-rmsg]');
+    try { await navigator.clipboard.writeText(reportsText()); msg.textContent = 'Copiado.'; } catch { msg.textContent = 'No se pudo copiar: usa «Descargar».'; }
+  });
+  view.querySelector('[data-rsave]')?.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([reportsText()], { type: 'text/plain' }));
+    a.download = 'errores-señalados.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  view.querySelector('[data-rclear]')?.addEventListener('click', () => {
+    if (confirm('¿Borrar todas las notas de errores?')) { store.setSetting('reports', []); progress(); }
+  });
   const copied = view.querySelector('[data-copied]');
   view.querySelector('[data-copy]').addEventListener('click', async () => {
     const code = store.exportCode();

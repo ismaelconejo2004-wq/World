@@ -213,7 +213,7 @@ export default {
           note: { text: '在 + lugar va delante del verbo: 我在公司工作 = "trabajo en una empresa". Para preguntar la profesión: 你做什么工作？' },
           items: [
             ['工作', 'gōngzuò', 'Trabajo; trabajar', '💼'], ['做', 'zuò', 'Hacer'], ['医生', 'yīshēng', 'Médico/a', '🩺'],
-            ['记者', 'jìzhě', 'Periodista', '📰'], ['大学生', 'dàxuésheng', 'Universitario/a', '🎓'], ['大学', 'dàxué', 'Universidad'],
+            ['记者', 'jìzhě', 'Periodista', '📰'], ['大学生', 'dàxuéshēng', 'Universitario/a', '🎓'], ['大学', 'dàxué', 'Universidad'],
             ['学校', 'xuéxiào', 'Escuela', '🏫'], ['公司', 'gōngsī', 'Empresa', '🏢'], ['在', 'zài', 'En (lugar)'],
           ],
           s: [['你|妈妈|做|什么|工作？', '¿En qué trabaja tu madre?'], ['我|妈妈|是|医生', 'Mi madre es médica'], ['我|在|公司|工作', 'Trabajo en una empresa']],
@@ -307,7 +307,7 @@ export default {
             ['出租车', 'chūzūchē', 'Taxi', '🚕'], ['飞机', 'fēijī', 'Avión', '✈️'], ['火车', 'huǒchē', 'Tren', '🚆'], ['走路', 'zǒulù', 'Ir andando', '🚶'],
             ['开车', 'kāichē', 'Conducir', '🚗'], ['远', 'yuǎn', 'Lejos'], ['近', 'jìn', 'Cerca'],
           ],
-          s: [['我|坐|地铁|去','Voy en metro'], ['你|坐|飞机|去|吗?', '¿Vas en avión?'], ['我|家|很|近', 'Mi casa está muy cerca']],
+          s: [['我|坐|地铁|去','Voy en metro'], ['你|坐|飞机|去|吗？', '¿Vas en avión?'], ['我|家|很|近', 'Mi casa está muy cerca']],
         },
         {
           title: 'Ir de compras', icon: '🛍️',
@@ -320,7 +320,7 @@ export default {
             ['钱', 'qián', 'Dinero', '💰'], ['便宜', 'piányi', 'Barato'], ['太贵了', 'tài guì le', '¡Demasiado caro!'], ['衣服', 'yīfu', 'Ropa', '👕'],
             ['件', 'jiàn', 'Clasificador de ropa y asuntos'], ['商店', 'shāngdiàn', 'Tienda', '🏪'],
           ],
-          s: [['我|想|买|衣服', 'Quiero comprar ropa'], ['这|件|太贵了', 'Esta es demasiado cara'], ['有|便宜|的|吗?', '¿Hay alguna más barata?']],
+          s: [['我|想|买|衣服', 'Quiero comprar ropa'], ['这|件|太贵了', 'Esta es demasiado cara'], ['有|便宜|的|吗？', '¿Hay alguna más barata?']],
         },
         {
           title: 'El pasado con 了', icon: '✅',
@@ -333,7 +333,7 @@ export default {
             ['已经', 'yǐjīng', 'Ya'], ['还没', 'hái méi', 'Todavía no'], ['刚才', 'gāngcái', 'Hace un momento'], ['看见', 'kànjiàn', 'Ver (llegar a ver)', '👀'],
             ['回家', 'huí jiā', 'Volver a casa', '🏠'], ['睡觉', 'shuìjiào', 'Dormir', '😴'], ['起床', 'qǐchuáng', 'Levantarse', '⏰'],
           ],
-          s: [['我|已经|回家|了', 'Ya he vuelto a casa'], ['他|还没|起床', 'Él todavía no se ha levantado'], ['你|去|过|中国|吗?', '¿Has estado en China?']],
+          s: [['我|已经|回家|了', 'Ya he vuelto a casa'], ['他|还没|起床', 'Él todavía no se ha levantado'], ['你|去|过|中国|吗？', '¿Has estado en China?']],
         },
         {
           title: 'Poder y querer', icon: '🎯',
@@ -346,7 +346,7 @@ export default {
             ['游泳', 'yóuyǒng', 'Nadar', '🏊'], ['做饭', 'zuò fàn', 'Cocinar', '🍳'], ['唱歌', 'chàng gē', 'Cantar', '🎤'], ['跳舞', 'tiàowǔ', 'Bailar', '💃'],
             ['汉字', 'Hànzì', 'Caracteres chinos'], ['写', 'xiě', 'Escribir', '✍️'],
           ],
-          s: [['我|会|游泳', 'Sé nadar'], ['你|会|写|汉字|吗?', '¿Sabes escribir caracteres?'], ['我|想|去|中国', 'Quiero ir a China']],
+          s: [['我|会|游泳', 'Sé nadar'], ['你|会|写|汉字|吗？', '¿Sabes escribir caracteres?'], ['我|想|去|中国', 'Quiero ir a China']],
         },
         {
           title: 'El tiempo y las estaciones', icon: '🌦️',
@@ -404,7 +404,7 @@ export default {
             ['可乐', 'kělè', 'Cola (refresco)', '🥤'], ['极了', 'jíle', 'Muchísimo'], ['马上', 'mǎshàng', 'Enseguida', '⚡'],
             ['还是', 'háishi', 'O (en preguntas)'], ['或者', 'huòzhě', 'O (en afirmaciones)'], ['请客', 'qǐng kè', 'Invitar (a comer)', '🎁'],
           ],
-          s: [['我|饿|了', 'Tengo hambre'], ['你|喝|茶|还是|可乐?', '¿Bebes té o cola?'], ['今天|我|请客', 'Hoy invito yo']],
+          s: [['我|饿|了', 'Tengo hambre'], ['你|喝|茶|还是|可乐？', '¿Bebes té o cola?'], ['今天|我|请客', 'Hoy invito yo']],
         },
         {
           title: 'En la universidad', icon: '🎓',
@@ -417,7 +417,7 @@ export default {
             ['难', 'nán', 'Difícil'], ['容易', 'róngyì', 'Fácil'], ['觉得', 'juéde', 'Creer, opinar'], ['问题', 'wèntí', 'Pregunta, problema', '❓'],
             ['词典', 'cídiǎn', 'Diccionario', '📕'], ['外语', 'wàiyǔ', 'Lengua extranjera'], ['毕业', 'bìyè', 'Graduarse', '🎓'],
           ],
-          s: [['我|觉得|中文|不|难', 'Creo que el chino no es difícil'], ['你|有|问题|吗?', '¿Tienes alguna pregunta?'], ['你|是|几|年级|的?', '¿En qué curso estás?']],
+          s: [['我|觉得|中文|不|难', 'Creo que el chino no es difícil'], ['你|有|问题|吗？', '¿Tienes alguna pregunta?'], ['你|是|几|年级|的？', '¿En qué curso estás?']],
         },
         {
           title: 'Orientarse', icon: '🧭',
@@ -443,7 +443,7 @@ export default {
             ['分钟', 'fēnzhōng', 'Minuto (duración)'], ['自行车', 'zìxíngchē', 'Bicicleta', '🚲'], ['骑', 'qí', 'Montar (en bici, a caballo)'],
             ['车站', 'chēzhàn', 'Parada, estación', '🚏'], ['票', 'piào', 'Billete, entrada', '🎫'], ['换', 'huàn', 'Cambiar (de línea)', '🔄'],
           ],
-          s: [['现在|几|点?', '¿Qué hora es?'], ['我|骑|自行车|去', 'Voy en bici'], ['坐|地铁|要|两|个|小时', 'En metro se tardan dos horas']],
+          s: [['现在|几|点？', '¿Qué hora es?'], ['我|骑|自行车|去', 'Voy en bici'], ['坐|地铁|要|两|个|小时', 'En metro se tardan dos horas']],
         },
       ],
     },
@@ -475,7 +475,7 @@ export default {
             ['裤子', 'kùzi', 'Pantalones', '👖'], ['裙子', 'qúnzi', 'Falda', '👗'], ['鞋', 'xié', 'Zapatos', '👟'], ['漂亮', 'piàoliang', 'Bonito', '✨'],
             ['条', 'tiáo', 'Clasificador de cosas largas'], ['双', 'shuāng', 'Par (clasificador)'],
           ],
-          s: [['她|的|裙子|很|漂亮', 'Su falda es muy bonita'], ['我|想|买|一|双|鞋', 'Quiero comprar un par de zapatos'], ['你|喜欢|什么|颜色?', '¿Qué color te gusta?']],
+          s: [['她|的|裙子|很|漂亮', 'Su falda es muy bonita'], ['我|想|买|一|双|鞋', 'Quiero comprar un par de zapatos'], ['你|喜欢|什么|颜色？', '¿Qué color te gusta?']],
         },
         {
           title: 'Pagar y regatear', icon: '💳',
@@ -488,7 +488,7 @@ export default {
             ['现金', 'xiànjīn', 'Dinero en efectivo', '💵'], ['人民币', 'rénmínbì', 'Renminbi (moneda china)'], ['价钱', 'jiàqian', 'Precio'],
             ['千', 'qiān', 'Mil'], ['万', 'wàn', 'Diez mil'], ['一点', 'yìdiǎn', 'Un poco'], ['付', 'fù', 'Pagar'],
           ],
-          s: [['一共|多少钱？', '¿Cuánto es en total?'], ['可以|付|现金|吗?', '¿Se puede pagar en efectivo?'], ['能|便宜|一点|吗?', '¿Me lo deja más barato?']],
+          s: [['一共|多少钱？', '¿Cuánto es en total?'], ['可以|付|现金|吗？', '¿Se puede pagar en efectivo?'], ['能|便宜|一点|吗？', '¿Me lo deja más barato?']],
         },
         {
           title: 'Deportes y aficiones', icon: '⚽',
@@ -501,7 +501,7 @@ export default {
             ['打', 'dǎ', 'Jugar (con las manos), golpear'], ['跑步', 'pǎo bù', 'Correr', '🏃'], ['音乐', 'yīnyuè', 'Música', '🎵'], ['爱好', 'àihào', 'Afición'],
             ['好玩', 'hǎowán', 'Divertido (de jugar)', '🎲'], ['没意思', 'méi yìsi', 'Aburrido', '🥱'],
           ],
-          s: [['我|喜欢|踢|足球', 'Me gusta jugar al fútbol'], ['你|的|爱好|是|什么?', '¿Cuál es tu afición?'], ['打|网球|很|有意思', 'Jugar al tenis es divertido']],
+          s: [['我|喜欢|踢|足球', 'Me gusta jugar al fútbol'], ['你|的|爱好|是|什么？', '¿Cuál es tu afición?'], ['打|网球|很|有意思', 'Jugar al tenis es divertido']],
         },
         {
           title: 'Planes y fiestas', icon: '🎉',
@@ -514,7 +514,7 @@ export default {
             ['祝', 'zhù', 'Desear, felicitar'], ['送', 'sòng', 'Regalar'], ['礼物', 'lǐwù', 'Regalo', '🎁'], ['春节', 'Chūnjié', 'Año Nuevo chino', '🧧'],
             ['新年', 'xīnnián', 'Año nuevo', '🎆'], ['计划', 'jìhuà', 'Plan'], ['一定', 'yídìng', 'Seguro, sin falta'],
           ],
-          s: [['周末|你|有|什么|计划?', '¿Qué planes tienes el fin de semana?'], ['我|一定|参加', 'Iré sin falta'], ['我|送|你|礼物', 'Te hago un regalo']],
+          s: [['周末|你|有|什么|计划？', '¿Qué planes tienes el fin de semana?'], ['我|一定|参加', 'Iré sin falta'], ['我|送|你|礼物', 'Te hago un regalo']],
         },
         {
           title: 'El cuerpo y el médico', icon: '🏥',

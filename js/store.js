@@ -67,6 +67,20 @@ export function addXp(n) {
   save();
 }
 
+// Semana de lunes a domingo: XP de cada día y cuántos días se ha practicado.
+export const DEFAULT_WEEK_GOAL = 5;
+export const weekGoal = () => Number(getSetting('weekGoal') || DEFAULT_WEEK_GOAL);
+export function week() {
+  const now = new Date();
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const t = today();
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = localDay(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i));
+    return { day: d, xp: state.days[d] || 0, today: d === t, future: d > t };
+  });
+  return { days, active: days.filter((d) => d.xp > 0).length, goal: weekGoal() };
+}
+
 export function stats() {
   const t = today();
   const streak = state.lastDay === t || state.lastDay === yesterday() ? state.streak : 0;
@@ -83,7 +97,9 @@ export function mastery(keys) {
 export const learnedCount = (keys) => keys.filter((k) => state.items[k]?.box > 0).length;
 
 // Palabras que hoy se han visto por primera vez.
-export const newToday = () => Object.values(state.items).filter((v) => v.first === today()).length;
+// Solo palabras: las frases oídas (:s:) y las preguntas de lectura (:q:) no gastan el cupo de nuevas.
+const isStudyKey = (k) => /^\w+:[qs]:/.test(k);
+export const newToday = () => Object.entries(state.items).filter(([k, v]) => v.first === today() && !isStudyKey(k)).length;
 export const newLimit = () => Number(getSetting('newLimit') || DEFAULT_NEW_LIMIT);
 
 // Claves ya practicadas cuyo repaso toca.

@@ -29,7 +29,12 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
   y traducción que se puede ocultar, y luego se practican completando huecos.
 - **Secciones de estudio** en cada idioma (pestañas bajo el paisaje):
   - **Gramática**: todas las explicaciones del curso por nivel, con ejemplos que se oyen, y práctica de ordenar las frases de cada nivel.
+    Arriba, una **guía de pronunciación** plegable: cómo leer la pronunciación aproximada del sueco (vocal doble = larga,
+    tilde = sílaba fuerte, œ, æ, sh, ch…), la romanización del coreano y el pinyin con sus tonos, con ejemplos que se oyen.
   - **Palabras**: el vocabulario completo con buscador (sin tildes, en el idioma o en español) y filtro de aprendidas o nuevas.
+    En chino, además, el **vocabulario ampliado**: unas 1.000 palabras más del glosario de *学中文，做翻译*
+    (Helena Casas, Sara Rovira y Anne-Hélène Suárez, UAB), por lecciones 1-12, con la primera acepción abreviada,
+    audio y práctica por lección; lo practicado entra en el repaso.
   - **Lectura**: un texto corto por nivel (4 en coreano, 5 en chino, 3 en sueco) con audio, romanización y traducción
     que se pueden ocultar, y preguntas de comprensión.
   - **Escucha**: frases y diálogos del nivel que se oyen sin verlos; hay que elegir qué significan.
@@ -45,8 +50,15 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
 - **Tonos en color** (chino): cada carácter y su sílaba de pinyin llevan el color de su tono; se puede desactivar.
 - **Repaso espaciado honesto**: las tarjetas solo presentan palabras; una palabra sube de nivel al acertarla en un
   ejercicio, y entonces vuelve a los 1, 2, 4, 7 y 15 días. Límite configurable de palabras nuevas al día (aviso, no bloqueo).
-- **Progreso**: meta diaria (50 XP), racha, XP y dominio por unidad, guardado en el navegador,
-  con **copia de seguridad** (código para copiar y pegar en otro dispositivo).
+  Las preguntas de lectura y las frases de escucha también vuelven al repaso cuando toca.
+- **Progreso**: meta diaria (50 XP), **meta semanal** (días por semana, de 3 a 7, con un punto por día), racha,
+  XP y dominio por unidad, guardado en el navegador, con **copia de seguridad** (código para copiar y pegar en otro dispositivo).
+- **Recordatorio diario**: en Ajustes se elige la hora y se descarga un evento de calendario (.ics) que avisa cada día.
+- **Señalar un error**: en unidades, diálogos y lecturas se puede dejar una nota; en Progreso se copian o descargan
+  todas para pasárselas a un profesor o a un nativo.
+- **Pinyin bien separado**: las sílabas se separan con la tabla de sílabas válidas del mandarín (Xī'ān, xiān,
+  yìdiǎnr…), así cada carácter lleva el color de su tono.
+- **Móvil, tablet y escritorio**: probado a 390, 768 y 1280 px.
 - **Tema claro y oscuro** (automático según el sistema o elegido en Ajustes).
 - **Voz**: si existen audios en `audio/`, se usan siempre; si no, la voz de más calidad del dispositivo.
 
@@ -106,6 +118,10 @@ js/store.js              progreso, repetición espaciada, ajustes y copia de seg
 js/speech.js             pronunciación (audios, mejor voz, ajustes)
 js/scenes.js             paisajes ilustrados de cada idioma
 js/data/*.js             contenido de cada idioma
+js/data/zh-extra.js      vocabulario ampliado del glosario (generado; palabra, pinyin, sentido, lección)
+js/pronunciation.js      guía de pronunciación de cada idioma
+js/report.js             notas de «Señalar un error»
+js/reminder.js           recordatorio diario en formato de calendario (.ics)
 vendor/                  Hanzi Writer (MIT) y datos de trazos (Arphic Public License), ver vendor/README.md
 tools/                   generador de audios y copia de los trazos
 tests/                   pruebas
