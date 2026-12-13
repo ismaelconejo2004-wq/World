@@ -9,17 +9,21 @@ import { home } from './home.js';
 import { GUIDE } from '../pronunciation.js';
 import { reportButton, wireReport } from '../report.js';
 
+// Escritura solo donde hay trazos que aprender (chino y japonés).
 const TABS = [
   ['lang', '🗺️', 'Ruta'],
+  ['retos', '🎯', 'Retos'],
   ['gram', '📘', 'Gramática'],
   ['vocab', '🔤', 'Palabras'],
+  ['write', '✍️', 'Escritura', ['zh', 'ja']],
   ['read', '📖', 'Lectura'],
   ['listen', '🎧', 'Escucha'],
+  ['speak', '🎙️', 'Hablar'],
 ];
 
 // Barra de secciones, también en la página del camino.
 export const studyTabs = (lang, active) => `<nav class="study-tabs" aria-label="Secciones de ${lang.name.toLowerCase()}">
-  ${TABS.map(([r, icon, label]) => `<a href="#${r}-${lang.id}" ${r === active ? 'aria-current="page"' : ''}><span aria-hidden="true">${icon}</span>${label}</a>`).join('')}
+  ${TABS.filter(([, , , only]) => !only || only.includes(lang.id)).map(([r, icon, label]) => `<a href="#${r}-${lang.id}" ${r === active ? 'aria-current="page"' : ''}><span aria-hidden="true">${icon}</span>${label}</a>`).join('')}
 </nav>`;
 
 // Guía plegable: cómo leer la pronunciación de la app.
@@ -46,7 +50,7 @@ function wirePron(lang) {
   d.querySelectorAll('[data-pron]').forEach((b) => b.addEventListener('click', () => voice.speak(GUIDE[lang.id].rows[b.dataset.pron][2], lang.voice)));
 }
 
-function page(id, active, title, sub) {
+export function page(id, active, title, sub) {
   const lang = LANGS[id];
   if (!lang) return null;
   setTheme(lang);

@@ -5,4 +5,8 @@
   [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) y de las fuentes de Arphic Technology.
   Licencia Arphic Public License (`hanzi-data/ARPHICPL.TXT`). Cada archivo `pXX.json` agrupa los caracteres del bloque Unicode U+XX00–U+XXFF.
 
+- `ja-data/`: trazos de kana y de los kanji del temario japonés, de [animCJK](https://github.com/parsimonhi/animCJK)
+  (François Mizessyn), mismo formato que Make Me a Hanzi. Archivos «graphics» bajo Arphic Public License; los kana,
+  también bajo LGPL (`ja-data/ARPHICPL.TXT`, `ja-data/LGPL.txt`, `ja-data/COPYING.txt`). Se regeneran con `node tools/vendor-ja.mjs`.
+
 Se regeneran con `node tools/vendor-hanzi.mjs` (ver el comentario del script).

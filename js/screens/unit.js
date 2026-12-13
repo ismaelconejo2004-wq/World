@@ -43,7 +43,7 @@ export function unitPage(id, u) {
     <ul class="cards">
       ${unit.items.map((it, i) => {
         const box = store.getItem(it.key)?.box || 0;
-        const strokes = lang.id === 'zh' && hasStrokes(it.t);
+        const strokes = (lang.id === 'zh' || lang.id === 'ja') && hasStrokes(it.t, lang.id);
         return `<li class="wcard ${it.p ? 'has-pic' : ''}" data-i="${i}">
           ${picture(it)}
           ${word(lang, it.t, it.r, 'wcard-t')}
@@ -73,7 +73,7 @@ export function unitPage(id, u) {
   view.querySelectorAll('.wcard').forEach((c) => {
     const it = unit.items[c.dataset.i];
     c.querySelector('[data-speak]').addEventListener('click', () => say(lang, it));
-    c.querySelector('[data-strokes]')?.addEventListener('click', () => openStrokes(it.t, `${it.t} ${it.r}: ${it.es}`));
+    c.querySelector('[data-strokes]')?.addEventListener('click', () => openStrokes(it.t, `${it.t} ${it.r}: ${it.es}`, lang.id));
   });
   view.querySelectorAll('.sentences li').forEach((li) => li.querySelector('[data-speak]').addEventListener('click', () => voice.speak(sentenceText(lang, unit.sents[li.dataset.s]), lang.voice)));
   view.querySelectorAll('.note [data-ex]').forEach((b) => b.addEventListener('click', () => voice.speak(exampleSpeech(unit.note.ex[b.dataset.ex][0]), lang.voice)));

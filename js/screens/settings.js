@@ -3,7 +3,7 @@ import * as store from '../store.js';
 import * as voice from '../speech.js';
 import { ALL, LANGS } from '../content.js';
 import { view, esc, gl, setTheme, updateNav, applyTheme } from '../ui.js';
-import { reminderIcs } from '../reminder.js';
+import { reminderIcs, enableNotifications, notifySupported } from '../reminder.js';
 
 const SAMPLE = { ko: '안녕하세요, 만나서 반갑습니다', zh: '你好，认识你很高兴', ja: 'はじめまして、よろしくお願いします', sv: 'Hej, trevligt att träffas' };
 const THEMES = [['auto', 'Como el sistema'], ['light', 'Claro'], ['dark', 'Oscuro']];
@@ -16,6 +16,10 @@ export function settings() {
     <header class="sub-head"><a class="back" href="#progress" aria-label="Volver a progreso">‹</a><h1>Ajustes</h1></header>
     <section class="voice-card">
       <h2>Aprendizaje</h2>
+      <label>Meta diaria <span class="muted" data-daily-label>${store.dailyWords()} palabras</span>
+        <input type="range" min="5" max="50" step="5" value="${store.dailyWords()}" data-daily>
+      </label>
+      <p class="muted">Palabras distintas que aciertas en ejercicios cada día. Cumplirla mantiene tu racha bien alimentada.</p>
       <label>Palabras nuevas por día <span class="muted" data-limit-label>${store.newLimit()}</span>
         <input type="range" min="5" max="40" step="5" value="${store.newLimit()}" data-limit>
       </label>
@@ -36,6 +40,8 @@ export function settings() {
         <label>Hora <input type="time" value="${esc(store.getSetting('remindAt', '19:00'))}" data-remind></label>
         <button class="btn btn-small" data-ics>Descargar recordatorio (.ics)</button>
       </div>
+      ${notifySupported() ? `<label class="switch"><input type="checkbox" data-notify ${store.getSetting('notify', false) && Notification.permission === 'granted' ? 'checked' : ''}> Avisarme también en este dispositivo si a esa hora no he cumplido la meta</label>
+      <p class="muted" data-notify-msg aria-live="polite">Funciona con la app abierta o instalada (Chrome y Android). En iPhone, usa el evento de calendario.</p>` : ''}
     </section>
     ${ALL.map((l) => {
       const list = voice.listVoices(l.voice);
@@ -64,6 +70,17 @@ export function settings() {
   limit.addEventListener('input', () => { store.setSetting('newLimit', Number(limit.value)); view.querySelector('[data-limit-label]').textContent = limit.value; });
   const week = view.querySelector('[data-week]');
   week.addEventListener('input', () => { store.setSetting('weekGoal', Number(week.value)); view.querySelector('[data-week-label]').textContent = `${week.value} días`; });
+  const daily = view.querySelector('[data-daily]');
+  daily.addEventListener('input', () => { store.setSetting('dailyWords', Number(daily.value)); view.querySelector('[data-daily-label]').textContent = `${daily.value} palabras`; });
+  view.querySelector('[data-notify]')?.addEventListener('change', async (e) => {
+    const msg = view.querySelector('[data-notify-msg]');
+    if (!e.target.checked) { store.setSetting('notify', false); msg.textContent = 'Avisos desactivados.'; return; }
+    const perm = await enableNotifications();
+    const ok = perm === 'granted';
+    store.setSetting('notify', ok);
+    e.target.checked = ok;
+    msg.textContent = ok ? 'Listo: te avisaré a esa hora si aún no has cumplido la meta.' : 'El navegador no ha dado permiso para avisos.';
+  });
   const remind = view.querySelector('[data-remind]');
   remind.addEventListener('change', () => store.setSetting('remindAt', remind.value || '19:00'));
   view.querySelector('[data-ics]').addEventListener('click', () => {

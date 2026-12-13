@@ -45,6 +45,7 @@ function pickVoice(lang) {
 export const voiceName = (lang) => pickVoice(lang)?.name || '';
 export const rate = (lang) => Number(store.getSetting(`rate:${short(lang)}`) || 1);
 export const hasRecording = (text, lang) => Boolean(manifest[`${short(lang)}:${text}`]);
+export const recordingUrl = (text, lang) => manifest[`${short(lang)}:${text}`] || null;
 export const canSpeak = (lang, text) => Boolean((synth && pickVoice(lang)) || (text && hasRecording(text, lang)));
 
 let audio = null;

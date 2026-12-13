@@ -4,7 +4,7 @@
 // Diálogo: gap (completa el hueco).
 import * as store from './store.js';
 import * as voice from './speech.js';
-import { LANGS, BY_KEY, levelUnits, sentenceText, sentenceTones } from './content.js';
+import { LANGS, BY_KEY, levelUnits, sentenceText, sentenceTones, furigana } from './content.js';
 import { compose, composable, decompose, lookalikes } from './hangul.js';
 import { hasStrokes, practice, animate } from './hanzi.js';
 import { lev, latin, checkTyped } from './answers.js';
@@ -50,6 +50,8 @@ const isHan = (t) => /^\p{Script=Han}+$/u.test(t);
 // Pregunta de producción adecuada a la palabra (o null si no hay ninguna).
 export function productionQuestion(lang, unit, item) {
   if (lang.id === 'zh' && isHan(item.t) && hasStrokes(item.t) && Math.random() < 0.5) return { kind: 'stroke', lang, unit, item };
+  // Japonés: kana o kanji (palabras de hasta 3 caracteres con trazos), menos a menudo que escribir.
+  if (lang.id === 'ja' && hasStrokes(item.t, 'ja') && Math.random() < 0.35) return { kind: 'stroke', lang, unit, item };
   if (lang.id === 'ko' && composable(item.t) && Math.random() < 0.5) return { kind: 'compose', lang, unit, item };
   return { kind: 'type', lang, unit, item };
 }
@@ -286,9 +288,9 @@ function renderStroke(q, head, done, wordFb) {
   const { lang, item } = q;
   view.innerHTML = `${head}
     <section class="question">
-      <p class="prompt">Traza el carácter</p>
+      <p class="prompt">${[...item.t].length > 1 ? 'Traza la palabra' : 'Traza el carácter'}</p>
       <div class="es-prompt">${esc(item.es)}</div>
-      ${rom(lang, item.r, 'rom-lg')}
+      ${rom(lang, item.r, 'rom-lg')}${furigana(lang, item.t) ? ` <span class="muted" lang="ja">${esc(furigana(lang, item.t))}</span>` : ''}
     </section>
     <div class="hz-stage"><div class="hz-box" aria-label="Zona para trazar"></div><p class="muted hz-step" aria-live="polite"></p></div>
     <div class="hz-demo" hidden></div>
@@ -307,7 +309,7 @@ function renderStroke(q, head, done, wordFb) {
   };
   step.textContent = chars.length > 1 ? `Carácter 1 de ${chars.length}. Traza siguiendo el orden de los trazos.` : 'Traza siguiendo el orden de los trazos.';
   practice(view.querySelector('.hz-box'), item.t, {
-    size: Math.min(280, view.clientWidth - 40),
+    size: Math.min(280, view.clientWidth - 40), lang: lang.id,
     onChar: (i, n) => { if (i + 1 < n) step.textContent = `Carácter ${i + 2} de ${n}.`; },
     done: (mistakes) => {
       const ok = mistakes <= 3 * chars.length && !usedDemo;
@@ -318,7 +320,7 @@ function renderStroke(q, head, done, wordFb) {
     usedDemo = true;
     const demo = view.querySelector('.hz-demo');
     demo.hidden = false;
-    animate(demo, item.t, 120);
+    animate(demo, item.t, 120, lang.id);
   });
   view.querySelector('[data-skip]').addEventListener('click', () => end(false));
 }

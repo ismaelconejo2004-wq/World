@@ -3,25 +3,40 @@ import * as store from '../store.js';
 import { ALL, keysOf, langKeys, examScore, EXAM_PASS } from '../content.js';
 import { view, esc, gl, setTheme, updateNav, weekStrip } from '../ui.js';
 import { reports, reportsText } from '../report.js';
+import { bars, line, lastDays, shortDay, learnedSeries } from '../charts.js';
 
 export function progress() {
   setTheme(null);
   updateNav('progress');
-  const { xp, streak, todayXp } = store.stats();
+  const { xp, streak, best, todayWords } = store.stats();
   const learned = ALL.reduce((s, l) => s + store.learnedCount(langKeys(l)), 0);
+  const hist = store.history();
+  const d14 = lastDays(14);
+  const d30 = lastDays(30);
+  const goalW = store.dailyWords();
   view.innerHTML = `
     <header class="top"><h1>Tu progreso</h1></header>
     <dl class="stats">
-      <div><dt>Racha</dt><dd>🔥 ${streak}</dd></div>
-      <div><dt>Hoy</dt><dd>${todayXp} XP</dd></div>
+      <div><dt>Racha</dt><dd>🔥 ${streak}</dd><dd class="muted stat-sub">mejor: ${best}</dd></div>
+      <div><dt>Hoy</dt><dd>${todayWords}/${goalW}</dd><dd class="muted stat-sub">palabras</dd></div>
       <div><dt>Total</dt><dd>⭐ ${xp}</dd></div>
       <div><dt>Palabras</dt><dd>${learned}</dd></div>
     </dl>
     ${weekStrip()}
+    <section class="chart-card">
+      <h2>Palabras acertadas al día</h2>
+      ${bars(d14.map((d) => ({ label: shortDay(d), value: hist.wd[d] || 0, title: `${shortDay(d)}: ${hist.wd[d] || 0} palabras${(hist.wd[d] || 0) >= goalW ? ' (meta cumplida)' : ''}` })), { color: 'var(--ink)', caption: 'Palabras acertadas cada día, últimos 14 días', threshold: goalW, max: goalW })}
+      <p class="muted chart-note">Últimos 14 días. La línea es tu meta diaria (${goalW}).</p>
+    </section>
     <a class="settings-link" href="#ajustes"><span>⚙️ Ajustes</span><span class="muted">Voz, velocidad, tonos, tema oscuro, metas y recordatorio diario</span></a>
     ${ALL.map((l) => `
       <section class="prog-lang">
         <h2><span class="${gl(l)}" aria-hidden="true">${l.glyph}</span> ${l.name}</h2>
+        <div class="lang-charts">
+          <div><h3>Palabras aprendidas</h3>${line(learnedSeries(hist.items, l.id, d30), d30.map(shortDay), { color: `var(--${l.id})`, caption: `Palabras aprendidas en ${l.name.toLowerCase()}, acumuladas, últimos 30 días` })}</div>
+          <div><h3>Actividad</h3>${bars(d14.map((d) => ({ label: shortDay(d), value: hist.act[d]?.[l.id] || 0, title: `${shortDay(d)}: ${hist.act[d]?.[l.id] || 0} respuestas` })), { color: `var(--${l.id})`, caption: `Respuestas al día en ${l.name.toLowerCase()}, últimos 14 días` })}</div>
+          <div><h3>Exámenes</h3>${bars(l.bands.map((b) => ({ label: b.id, value: Math.round(examScore(l, b) * 100), title: b.levels.length ? `${b.id}: ${examScore(l, b) ? `${Math.round(examScore(l, b) * 100)} %` : 'sin hacer'}` : `${b.id}: pronto` })), { color: `var(--${l.id})`, caption: `Mejor nota de cada examen de ${l.name.toLowerCase()}`, max: 100, threshold: EXAM_PASS * 100, fmt: (v) => `${v} %` })}</div>
+        </div>
         <ul class="band-chips" aria-label="Exámenes de ${l.name.toLowerCase()}">
           ${l.bands.map((b) => {
             const sc = examScore(l, b);

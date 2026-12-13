@@ -63,3 +63,40 @@ export function romajiKey(s) {
     .replace(/wa/g, 'ha').replace(/wo/g, 'o').replace(/he/g, 'e') // partículas は, を, へ
     .replace(/m(?=[bmp])/g, 'n'); // shimbun = shinbun
 }
+
+// Rōmaji → hiragana, como un teclado japonés (IME): «konnichiha» → こんにちは, «kitte» → きって, «ko-hi-» → こーひー.
+// Acepta Hepburn y Kunrei (shi/si, chi/ti, tsu/tu, fu/hu, ji/zi), «nn» o «n'» para ん y kana ya escritos.
+const TO_KANA = {};
+for (const [k, r] of Object.entries(BASE)) if (!/[ぁぃぅぇぉゔ]/.test(k)) TO_KANA[r] ??= k;
+for (const [k, r] of Object.entries(DIGRAPHS)) TO_KANA[r] ??= k;
+Object.assign(TO_KANA, {
+  o: 'お', wo: 'を', n: 'ん', si: 'し', ti: 'ち', tu: 'つ', hu: 'ふ', zi: 'じ', di: 'ぢ', du: 'づ', ji: 'じ',
+  sya: 'しゃ', syu: 'しゅ', syo: 'しょ', tya: 'ちゃ', tyu: 'ちゅ', tyo: 'ちょ', zya: 'じゃ', zyu: 'じゅ', zyo: 'じょ',
+  jya: 'じゃ', jyu: 'じゅ', jyo: 'じょ', cya: 'ちゃ', cyu: 'ちゅ', cyo: 'ちょ',
+  xa: 'ぁ', xi: 'ぃ', xu: 'ぅ', xe: 'ぇ', xo: 'ぉ', xtu: 'っ', xtsu: 'っ', xya: 'ゃ', xyu: 'ゅ', xyo: 'ょ',
+  la: 'ぁ', li: 'ぃ', lu: 'ぅ', le: 'ぇ', lo: 'ぉ', ltu: 'っ', lya: 'ゃ', lyu: 'ゅ', lyo: 'ょ',
+});
+export function romajiToKana(input) {
+  const s = toHiragana(input).toLowerCase().replace(/[āīūēō]/g, (c) => `${c.normalize('NFD')[0]}-`);
+  let out = '';
+  for (let i = 0; i < s.length;) {
+    const c = s[i];
+    if (!/[a-z'-]/.test(c)) { out += c; i++; continue; }
+    if (c === '-') { out += 'ー'; i++; continue; }
+    if (c === "'") { i++; continue; }
+    // n: ん si va al final, ante consonante (no y) o doble (nn)
+    if (c === 'n') {
+      const n1 = s[i + 1];
+      if (n1 === 'n') { out += 'ん'; i += /[aeiouy]/.test(s[i + 2] || '') ? 1 : 2; continue; }
+      if (n1 === undefined || n1 === "'" || (!/[aeiouy]/.test(n1))) { out += 'ん'; i += n1 === "'" ? 2 : 1; continue; }
+    }
+    // consonante doble: っ (tch también: matcha)
+    if (/[bcdfghjklmpqrstvwxyz]/.test(c) && (s[i + 1] === c || (c === 't' && s[i + 1] === 'c'))) { out += 'っ'; i++; continue; }
+    let hit = '';
+    for (let len = 4; len >= 1; len--) { const k = s.slice(i, i + len); if (TO_KANA[k]) { hit = k; break; } }
+    if (!hit) { out += c; i++; continue; }
+    out += TO_KANA[hit];
+    i += hit.length;
+  }
+  return out;
+}

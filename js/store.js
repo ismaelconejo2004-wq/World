@@ -1,15 +1,15 @@
 // Progreso guardado en localStorage, con repetición espaciada tipo Leitner.
 // v2: cada palabra se identifica por idioma + texto ("ko:안녕하세요"), así reordenar unidades no borra nada.
 import migrateV1 from './migrate-v1.js';
+import { MAX_BOX as SRS_MAX, dueSorted, hardSorted, step } from './srs.js';
 
 const KEY = 'idiomas-progreso-v2';
 const OLD_KEY = 'idiomas-progreso-v1';
 const SETTINGS_KEY = 'idiomas-ajustes';
-const DAY = 86400000;
-// Días hasta el próximo repaso según la caja (0 = nueva o fallada).
-const INTERVALS = [0, 1, 2, 4, 7, 15];
-export const MAX_BOX = INTERVALS.length - 1;
+// Días hasta el próximo repaso según la caja (0 = nueva o fallada): ver js/srs.js.
+export const MAX_BOX = SRS_MAX;
 export const DAILY_GOAL = 50;
+export const DEFAULT_DAILY_WORDS = 10;
 export const DEFAULT_NEW_LIMIT = 15;
 
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -25,9 +25,15 @@ function load() {
   return { ...v1, items };
 }
 
-const fresh = () => ({ xp: 0, streak: 0, lastDay: null, items: {}, days: {} });
+// days: XP por día; wd: palabras distintas acertadas por día; act: respuestas por día e idioma;
+// ch: retos diarios (por idioma y día); best: mejor racha.
+const fresh = () => ({ xp: 0, streak: 0, best: 0, lastDay: null, items: {}, days: {}, wd: {}, act: {}, ch: {} });
 const state = Object.assign(fresh(), load());
 state.days ||= {};
+state.wd ||= {};
+state.act ||= {};
+state.ch ||= {};
+state.best = Math.max(state.best || 0, state.streak || 0);
 const save = () => write(KEY, state);
 save();
 
@@ -46,12 +52,19 @@ export function markSeen(key) {
   save();
 }
 
-// Respuesta en un ejercicio: esto sí mueve la palabra de caja.
+// Respuesta en un ejercicio: esto sí mueve la palabra de caja (ver js/srs.js).
+// Además cuenta la actividad del día por idioma y las palabras distintas acertadas hoy (meta diaria).
 export function answer(key, correct) {
-  const it = state.items[key] || { box: 0, due: null, first: today() };
-  it.box = correct ? Math.min(it.box + 1, MAX_BOX) : 0;
-  it.due = Date.now() + INTERVALS[it.box] * DAY;
+  const t = today();
+  const it = step(state.items[key], correct, Date.now(), t);
+  if (correct && it.okDay !== t) {
+    it.okDay = t;
+    if (!isStudyKey(key)) state.wd[t] = (state.wd[t] || 0) + 1;
+  }
   state.items[key] = it;
+  const lang = key.split(':')[0];
+  const day = (state.act[t] ||= {});
+  day[lang] = (day[lang] || 0) + 1;
   save();
 }
 
@@ -61,6 +74,7 @@ export function addXp(n) {
   const t = today();
   if (state.lastDay !== t) {
     state.streak = state.lastDay === yesterday() ? state.streak + 1 : 1;
+    state.best = Math.max(state.best || 0, state.streak);
     state.lastDay = t;
   }
   state.days[t] = (state.days[t] || 0) + n;
@@ -84,8 +98,15 @@ export function week() {
 export function stats() {
   const t = today();
   const streak = state.lastDay === t || state.lastDay === yesterday() ? state.streak : 0;
-  return { xp: state.xp, streak, todayXp: state.days[t] || 0 };
+  return { xp: state.xp, streak, best: state.best || 0, todayXp: state.days[t] || 0, todayWords: state.wd[t] || 0, practicedToday: state.lastDay === t };
 }
+
+// Meta diaria en palabras: cuántas palabras distintas hay que acertar cada día.
+export const dailyWords = () => Number(getSetting('dailyWords') || DEFAULT_DAILY_WORDS);
+
+// Historial para las gráficas de Progreso (fechas locales AAAA-MM-DD).
+export const history = () => ({ days: state.days, wd: state.wd, act: state.act, items: state.items });
+export { today, localDay };
 
 // Dominio de una lista de claves: 0..1
 export function mastery(keys) {
@@ -102,12 +123,25 @@ const isStudyKey = (k) => /^\w+:[qs]:/.test(k);
 export const newToday = () => Object.entries(state.items).filter(([k, v]) => v.first === today() && !isStudyKey(k)).length;
 export const newLimit = () => Number(getSetting('newLimit') || DEFAULT_NEW_LIMIT);
 
-// Claves ya practicadas cuyo repaso toca.
-export function dueKeys(prefix = '') {
-  const now = Date.now();
-  return Object.entries(state.items)
-    .filter(([k, v]) => k.startsWith(prefix) && v.due != null && v.due <= now)
-    .map(([k]) => k);
+// Claves ya practicadas cuyo repaso toca, de la más urgente a la menos (vencidas hace más, más falladas…).
+export const dueKeys = (prefix = '') => dueSorted(state.items, prefix);
+// Palabras que más fallas (aunque aún no toque repasarlas).
+export const hardKeys = (prefix = '') => hardSorted(state.items, prefix);
+
+// ---------- retos diarios: estado de cada reto, por idioma y día ----------
+export const getChallenge = (lang, kind, day = today()) => state.ch[`${lang}:${day}`]?.[kind];
+export function setChallenge(lang, kind, value, day = today()) {
+  (state.ch[`${lang}:${day}`] ||= {})[kind] = value;
+  save();
+}
+// Días seguidos (hasta hoy o ayer) con algún reto terminado en ese idioma.
+export function challengeStreak(lang) {
+  const done = (d) => Object.values(state.ch[`${lang}:${d}`] || {}).some((c) => c?.done);
+  const d = new Date();
+  if (!done(today())) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (done(localDay(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
 }
 
 export function reset() {
