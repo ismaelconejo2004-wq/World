@@ -2,6 +2,7 @@
 import ko from './data/ko.js';
 import zh from './data/zh.js';
 import sv from './data/sv.js';
+import ja from './data/ja.js';
 import zhExtra from './data/zh-extra.js';
 import * as store from './store.js';
 import { charTones } from './tones.js';
@@ -16,7 +17,8 @@ const keyFor = (lang, t, es) => (HOMOGRAPHS.has(`${lang}:${t}`) ? `${lang}:${t}|
 function prepare(raw) {
   const units = [];
   raw.levels.forEach((lv, li) => lv.units.forEach((u) => {
-    const items = u.items.map(([t, r, es, p = '', say = '']) => ({ t, r, es, p, say, key: keyFor(raw.id, t, es) }));
+    // kana: solo en japonés, la lectura (furigana) de las palabras con kanji.
+    const items = u.items.map(([t, r, es, p = '', say = '', kana = '']) => ({ t, r, es, p, say, kana, key: keyFor(raw.id, t, es) }));
     const sents = (u.s || []).map(([tok, es]) => ({ tokens: tok.split('|'), es }));
     units.push({ ...u, items, sents, level: li, idx: units.length });
   }));
@@ -33,7 +35,7 @@ function prepare(raw) {
   return { ...raw, units, dialogs, readings };
 }
 
-export const LANGS = Object.fromEntries([ko, zh, sv].map((l) => [l.id, prepare(l)]));
+export const LANGS = Object.fromEntries([ko, zh, ja, sv].map((l) => [l.id, prepare(l)]));
 export const ALL = Object.values(LANGS);
 
 export const BY_KEY = {};
@@ -46,6 +48,8 @@ for (const l of ALL) {
   }
 }
 export const wordByText = (lang, t) => BY_TEXT[lang.id][t];
+// Furigana de una palabra japonesa del temario ('' si no lleva kanji o no está en el vocabulario).
+export const furigana = (lang, t) => (lang.id === 'ja' && BY_TEXT.ja[t]?.kana) || '';
 
 // Vocabulario ampliado (solo chino): una "unidad" por lección del manual 学中文，做翻译.
 // Va aparte del camino: no cuenta en el dominio de las unidades, pero sí en el repaso.

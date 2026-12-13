@@ -35,6 +35,25 @@ export const GUIDE = {
       ['Enlace', 'Una consonante final pasa a la sílaba siguiente si esta empieza por vocal.', '먹어요', 'meogeoyo', 'como'],
     ],
   },
+  ja: {
+    intro: 'En japonés la app usa el rōmaji Hepburn (el de los carteles y estaciones de Japón) y pone furigana, la lectura en hiragana, encima de los kanji. Casi todo suena como en español; estas son las excepciones.',
+    rows: [
+      ['a, i, u, e, o', 'Cinco vocales cortas y limpias, como en español. La u se dice sin redondear mucho los labios.', 'あおい', 'aoi', 'azul'],
+      ['ā, ī, ū, ē, ō', 'La rayita alarga la vocal al doble. Cambia el significado: おばさん (tía) no es おばあさん (abuela).', 'おばあさん', 'obāsan', 'abuela'],
+      ['ei, ou (en kana)', 'えい suele sonar «ee» y おう, «oo»: se escribe la vocal pero se alarga la anterior.', 'せんせい', 'sensei', 'profesor/a'],
+      ['ー', 'En katakana, la raya alarga la vocal anterior.', 'コーヒー', 'kōhī', 'café'],
+      ['っ / ッ (kk, tt, pp, ss)', 'La tsu pequeña es una pausa breve antes de la consonante, como una «k» que se queda en la garganta.', 'きって', 'kitte', 'sello'],
+      ['n (ん)', 'La única consonante que va sola. Ocupa su propio tiempo y se adapta a la letra siguiente (m ante b, p, m).', 'しんぶん', 'shinbun', 'periódico'],
+      ['r', 'Siempre una «r» suave, como la de «pero», a medio camino de la «l». Nunca fuerte como en «perro».', 'さくら', 'sakura', 'flor de cerezo'],
+      ['h, f', 'h es una «j» muy suave (aspirada). ふ (fu) se sopla con los labios, sin tocar los dientes.', 'ふじさん', 'fujisan', 'monte Fuji'],
+      ['sh, ch, j', 'し shi y ち chi se dicen como «sh» y «ch»; じ ji, como la «j» inglesa de «jeans».', 'しち', 'shichi', 'siete'],
+      ['ts (つ)', 'Una «t» y una «s» juntas, como en «tsunami».', 'つくえ', 'tsukue', 'escritorio'],
+      ['g, z, y, w', 'g siempre como en «gato» (gi = «gui»); z como una «s» sonora; y como en «yo»; w como en «Walter».', 'ぎんこう', 'ginkō', 'banco'],
+      ['u, i mudas', 'Entre consonantes sordas y al final de です y ます, la u y la i casi no suenan: «des», «mas».', 'です', 'desu', 'es / soy'],
+      ['wa, o, e (partículas)', 'Las partículas は, を y へ se escriben con esas letras pero suenan «wa», «o» y «e».', 'わたしは', 'watashi wa', 'yo (como tema)'],
+      ['Acento tonal', 'No hay sílaba fuerte: cada sílaba es alta o baja. はし con la primera alta es «palillos»; con la segunda, «puente».', 'はし', 'hashi', 'palillos / puente'],
+    ],
+  },
   zh: {
     intro: 'En chino la app usa el pinyin. Cada sílaba tiene un tono, que cambia el significado: la tilde lo indica y la app colorea cada carácter con su tono.',
     rows: [

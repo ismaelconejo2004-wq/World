@@ -1,7 +1,7 @@
 {
   "name": "trio-idiomas",
   "private": true,
-  "description": "App para aprender coreano, chino y sueco",
+  "description": "App para aprender coreano, chino, japonés y sueco",
   "scripts": {
     "start": "python3 -m http.server 8080",
     "test": "node --test tests/content.test.mjs",

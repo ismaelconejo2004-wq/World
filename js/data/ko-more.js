@@ -1,4 +1,4 @@
-// Coreano, ampliación: un tema más de A2 y dos temas de B1.
+// Coreano, ampliación: un tema más de A2 (con las frases de viaje) y dos temas de B1.
 // Mismo formato que ko.js. En readings, "level" cuenta desde el primer tema de este archivo.
 export default {
   levels: [
@@ -85,6 +85,35 @@ export default {
             ['마음에 들어요', 'maeume deureoyo', 'Me gusta (algo concreto)', '💖'], ['코트', 'koteu', 'Abrigo', '🧥'],
           ],
           s: [['서울이|부산보다|더|커요', 'Seúl es más grande que Busan'], ['이게|제일|좋아요', 'Este es el mejor'], ['이|코트가|마음에|들어요', 'Me gusta este abrigo']],
+        },
+        // Frases de viaje del «Pack Viajar a Corea» (Coreano Cero), repartidas en dos unidades.
+        {
+          title: 'De viaje: hablar y pedir', icon: '🧳',
+          note: {
+            text: 'Frases para cuando el coreano no llega. 못해요 dice que algo no se te da bien (잘 못해요 = «no lo hago bien»). -(으)ㄹ 수 있어요 es «poder»: 할 수 있어요? = «¿puede hacerlo?». 모르겠어요 es más suave que 몰라요: suena a «no sabría decirle».',
+            ex: [['한국어 잘 못해요', 'hangugeo jal motaeyo', 'No hablo bien coreano'], ['영어 할 수 있어요?', 'yeongeo hal su isseoyo?', '¿Habla inglés?']],
+          },
+          items: [
+            ['한국어 잘 못해요', 'hangugeo jal motaeyo', 'No hablo bien coreano'], ['영어 할 수 있어요?', 'yeongeo hal su isseoyo?', '¿Habla inglés?', '🇬🇧'],
+            ['다시 말해 주세요', 'dasi malhae juseyo', 'Repítalo, por favor', '🔁'], ['천천히 말해 주세요', 'cheoncheonhi malhae juseyo', 'Habla más despacio, por favor', '🐢'],
+            ['잘 모르겠어요', 'jal moreugesseoyo', 'No estoy seguro/a', '🤔'], ['추천해 주세요', 'chucheonhae juseyo', 'Recomiéndeme algo, por favor', '👍'],
+            ['도와주세요', 'dowajuseyo', '¡Ayúdeme, por favor!', '🆘'],
+          ],
+          s: [['한국어|잘|못해요', 'No hablo bien coreano'], ['다시|말해|주세요', 'Repítalo, por favor'], ['영어|할 수|있어요?', '¿Habla inglés?']],
+        },
+        {
+          title: 'De viaje: orientarse', icon: '🗺️',
+          note: {
+            text: 'Para preguntar dónde está algo: lugar + 어디예요? 여기가 어디예요? es «¿dónde es aquí?», o sea, «¿dónde estoy?». 얼마나 걸려요? pregunta cuánto tiempo se tarda, y 여기서 («desde aquí») + 가까워요? si algo está cerca.',
+            ex: [['화장실 어디예요?', 'hwajangsil eodiyeyo?', '¿Dónde está el baño?'], ['여기서 가까워요?', 'yeogiseo gakkawoyo?', '¿Está cerca de aquí?']],
+          },
+          items: [
+            ['화장실 어디예요?', 'hwajangsil eodiyeyo?', '¿Dónde está el baño?', '🚻'], ['여기가 어디예요?', 'yeogiga eodiyeyo?', '¿Dónde estoy?', '📍'],
+            ['지도 있어요?', 'jido isseoyo?', '¿Tienen un mapa?', '🗺️'], ['와이파이 있어요?', 'waipai isseoyo?', '¿Tienen wifi?', '📶'],
+            ['얼마나 걸려요?', 'eolmana geollyeoyo?', '¿Cuánto se tarda?', '⏱️'], ['여기서 가까워요?', 'yeogiseo gakkawoyo?', '¿Está cerca de aquí?'],
+            ['길을 잃었어요', 'gireul ireosseoyo', 'Me he perdido', '😵'],
+          ],
+          s: [['여기가|어디예요?', '¿Dónde estoy?'], ['여기서|가까워요?', '¿Está cerca de aquí?'], ['길을|잃었어요', 'Me he perdido'], ['역까지|얼마나|걸려요?', '¿Cuánto se tarda hasta la estación?']],
         },
       ],
     },

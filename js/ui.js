@@ -2,7 +2,7 @@
 import * as store from './store.js';
 import * as voice from './speech.js';
 import { scene } from './scenes.js';
-import { DONE_AT } from './content.js';
+import { DONE_AT, furigana } from './content.js';
 import { charTones, hanHtml, pinyinHtml } from './tones.js';
 
 export const view = document.getElementById('view');
@@ -44,10 +44,27 @@ export function updateNav(active) {
 // ---------- texto en el idioma ----------
 const tonesOn = (lang) => lang.id === 'zh' && store.getSetting('tones', true);
 
-// Escritura de una palabra; en chino, cada carácter con el color de su tono.
+// Furigana solo sobre la parte con kanji: el kana que coincide al principio y al final queda fuera
+// (行きます / いきます → <ruby>行<rt>い</rt></ruby>きます).
+const isKanaCh = (c) => /[\u3040-\u30FF]/.test(c);
+function rubyHtml(text, kana) {
+  const t = [...text];
+  const k = [...kana];
+  let a = 0;
+  while (a < t.length - 1 && a < k.length - 1 && isKanaCh(t[a]) && t[a] === k[a]) a++;
+  let z = 0;
+  while (z < t.length - a - 1 && z < k.length - a - 1 && isKanaCh(t[t.length - 1 - z]) && t[t.length - 1 - z] === k[k.length - 1 - z]) z++;
+  const mid = t.slice(a, t.length - z).join('');
+  const rt = k.slice(a, k.length - z).join('');
+  return `${esc(t.slice(0, a).join(''))}<ruby>${esc(mid)}<rt>${esc(rt)}</rt></ruby>${esc(t.slice(t.length - z).join(''))}`;
+}
+
+// Escritura de una palabra; en chino, cada carácter con el color de su tono; en japonés, con furigana.
 export function word(lang, text, rom, cls = '') {
   const tones = tonesOn(lang) ? charTones(text, rom) : null;
-  return `<span class="${gl(lang)} ${tones ? 'toned' : ''} ${cls}" lang="${lang.voice}">${tones ? hanHtml(text, tones) : esc(text)}</span>`;
+  const kana = furigana(lang, text);
+  const body = tones ? hanHtml(text, tones) : kana ? rubyHtml(text, kana) : esc(text);
+  return `<span class="${gl(lang)} ${tones ? 'toned' : ''} ${cls}" lang="${lang.voice}">${body}</span>`;
 }
 export function rom(lang, r, cls = '') {
   if (!r) return '';

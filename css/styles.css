@@ -3,9 +3,10 @@
    ink    #17203A  tinta índigo para texto
    ko     #0E9479  jade (celadón coreano)
    zh     #C1392B  cinabrio (tinta de sello)
+   ja     #B23A73  ciruelo (ume)
    sv     #2D63B5  azul de lago
    gold   #E8A317  racha, meta diaria y experiencia
-   Lo memorable: los paisajes de papel recortado de cada idioma (js/scenes.js). */
+   Lo memorable: la foto de cada idioma en su tarjeta (img/banners, js/scenes.js). */
 :root {
   --paper: #F2F4F7;
   --surface: #FFFFFF;
@@ -14,6 +15,7 @@
   --line: #D9DEE7;
   --ko: #0E9479;
   --zh: #C1392B;
+  --ja: #B23A73;
   --sv: #2D63B5;
   --gold: #E8A317;
   --ok: #1B7F4B;
@@ -24,6 +26,7 @@
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-ko: 'Noto Serif KR', 'Apple SD Gothic Neo', 'Malgun Gothic', serif;
   --font-zh: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-ja: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
 
   --r-lg: 28px;
   --r-md: 18px;
@@ -36,7 +39,7 @@
 /* Modo oscuro: tinta clara sobre índigo profundo; acentos más claros para mantener el contraste */
 :root[data-theme="dark"] {
   --paper: #141B2E; --surface: #1C2540; --ink: #E8ECF5; --muted: #A3ACC2; --line: #2E3A5C;
-  --ko: #2EB394; --zh: #F06B5B; --sv: #6C9BEA; --gold: #F0B43A; --ok: #45B979; --err: #F0716A;
+  --ko: #2EB394; --zh: #F06B5B; --ja: #E46FA4; --sv: #6C9BEA; --gold: #F0B43A; --ok: #45B979; --err: #F0716A;
   --t1: #5B93EC; --t2: #3DAE6E; --t3: #B07AE0; --t4: #E5605E;
   --shade: #05080F; --on-accent: #0B1222;
   color-scheme: dark;
@@ -44,7 +47,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --paper: #141B2E; --surface: #1C2540; --ink: #E8ECF5; --muted: #A3ACC2; --line: #2E3A5C;
-    --ko: #2EB394; --zh: #F06B5B; --sv: #6C9BEA; --gold: #F0B43A; --ok: #45B979; --err: #F0716A;
+    --ko: #2EB394; --zh: #F06B5B; --ja: #E46FA4; --sv: #6C9BEA; --gold: #F0B43A; --ok: #45B979; --err: #F0716A;
     --t1: #5B93EC; --t2: #3DAE6E; --t3: #B07AE0; --t4: #E5605E;
     --shade: #05080F; --on-accent: #0B1222;
     color-scheme: dark;
@@ -55,6 +58,7 @@
 
 body[data-lang="ko"] { --accent: var(--ko); }
 body[data-lang="zh"] { --accent: var(--zh); }
+body[data-lang="ja"] { --accent: var(--ja); }
 body[data-lang="sv"] { --accent: var(--sv); }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -69,7 +73,7 @@ body {
   overflow-x: clip;
   transition: background-color .4s;
 }
-body[data-lang="ko"], body[data-lang="zh"], body[data-lang="sv"] { background: color-mix(in oklab, var(--accent) 6%, var(--paper)); }
+body[data-lang="ko"], body[data-lang="zh"], body[data-lang="ja"], body[data-lang="sv"] { background: color-mix(in oklab, var(--accent) 6%, var(--paper)); }
 
 a { color: inherit; }
 h1, h2 { font-family: var(--font-display); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
@@ -85,6 +89,9 @@ h1:focus { outline: none; }
 .glyph { font-weight: 700; line-height: 1.1; }
 .glyph-ko { font-family: var(--font-ko); color: var(--ko); word-break: keep-all; }
 .glyph-zh { font-family: var(--font-zh); color: var(--zh); }
+/* Japonés: furigana (lectura en kana) sobre las palabras con kanji */
+.glyph-ja { font-family: var(--font-ja); color: var(--ja); }
+.glyph-ja rt { font-family: var(--font-ja); font-size: .45em; font-weight: 500; color: var(--muted); }
 .glyph-sv { font-family: var(--font-display); color: var(--sv); }
 .rom { font-style: italic; color: var(--muted); }
 
@@ -136,10 +143,10 @@ h1:focus { outline: none; }
   background: color-mix(in oklab, var(--c, var(--accent)) 14%, var(--surface)); overflow: hidden;
 }
 .meter > span { display: block; height: 100%; background: var(--c, var(--accent)); border-radius: 999px; transition: width .5s cubic-bezier(.2,.8,.2,1); }
-.meter-ko { --c: var(--ko); } .meter-zh { --c: var(--zh); } .meter-sv { --c: var(--sv); }
+.meter-ko { --c: var(--ko); } .meter-zh { --c: var(--zh); } .meter-ja { --c: var(--ja); } .meter-sv { --c: var(--sv); }
 
 /* Paisajes */
-.scene { display: block; width: 100%; height: 100%; }
+.scene { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Inicio ---------- */
 .home-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
@@ -172,12 +179,12 @@ h1:focus { outline: none; }
 }
 .lang-tile:hover { transform: translateY(-2px); }
 .lang-tile .scene { position: absolute; inset: 0; z-index: -1; }
-.lang-tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in oklab, var(--surface) 94%, transparent) 0 46%, transparent 78%); }
+.lang-tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in oklab, var(--surface) 92%, transparent) 0 34%, color-mix(in oklab, var(--surface) 55%, transparent) 52%, transparent 78%); }
 .tile-body { display: grid; gap: 2px; padding: 16px 20px; max-width: 62%; }
 .tile-glyph { font-size: 3.25rem; line-height: 1; margin-bottom: 4px; }
 .tile-name { font: 800 1.5rem/1.1 var(--font-display); }
 .tile-native, .tile-meta { color: var(--muted); font-size: .875rem; }
-.tile-ko { --c: var(--ko); } .tile-zh { --c: var(--zh); } .tile-sv { --c: var(--sv); }
+.tile-ko { --c: var(--ko); } .tile-zh { --c: var(--zh); } .tile-ja { --c: var(--ja); } .tile-sv { --c: var(--sv); }
 
 .review-banner {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;

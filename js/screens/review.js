@@ -13,7 +13,7 @@ export function review() {
     view.innerHTML = `
       <header class="top"><h1>Repasar</h1></header>
       <div class="empty">
-        <p class="empty-glyph" aria-hidden="true"><span class="glyph glyph-ko">한</span><span class="glyph glyph-zh">中</span><span class="glyph glyph-sv">Å</span></p>
+        <p class="empty-glyph" aria-hidden="true"><span class="glyph glyph-ko">한</span><span class="glyph glyph-zh">中</span><span class="glyph glyph-ja">あ</span><span class="glyph glyph-sv">Å</span></p>
         <p><b>No tienes nada pendiente.</b></p>
         <p class="muted">Cada palabra que aciertes en un ejercicio volverá aquí justo cuando estés a punto de olvidarla: al día siguiente, y luego a los 2, 4, 7 y 15 días. Las que solo has visto en tarjetas aún no cuentan.</p>
         <a class="btn" href="#inicio">Aprender palabras nuevas</a>

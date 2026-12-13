@@ -263,7 +263,7 @@ export function readingPage(id, i) {
     ${readingOpen(lang, r) ? '' : '<p class="notice">🔒 Este texto usa palabras de todo el nivel. Puedes leerlo ya, pero será más fácil al terminar sus unidades.</p>'}
     <div class="chat-tools">
       <button class="btn btn-small" data-all>▶ Escuchar</button>
-      ${lang.id === 'sv' ? '' : `<label class="switch"><input type="checkbox" data-rom ${showRom ? 'checked' : ''}> ${lang.id === 'zh' ? 'Pinyin' : 'Romanización'}</label>`}
+      ${lang.id === 'sv' ? '' : `<label class="switch"><input type="checkbox" data-rom ${showRom ? 'checked' : ''}> ${{ zh: 'Pinyin', ja: 'Rōmaji' }[lang.id] || 'Romanización'}</label>`}
       <label class="switch"><input type="checkbox" data-es ${showEs ? 'checked' : ''}> Traducción</label>
     </div>
     ${toneLegend(lang)}

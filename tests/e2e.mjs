@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg' };
 const server = createServer(async (req, res) => {
   const file = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   try {
@@ -81,7 +81,8 @@ try {
   await go('#inicio');
   await p.evaluate(() => localStorage.clear());
   await p.reload();
-  assert.equal(await p.$$eval('.lang-tile', (a) => a.length), 3);
+  assert.equal(await p.$$eval('.lang-tile', (a) => a.length), 4);
+  await p.waitForFunction(() => [...document.querySelectorAll('.lang-tile img.scene')].every((i) => i.complete && i.naturalWidth > 0));
   await shot('01-inicio');
 
   step('camino con diálogos');
@@ -114,6 +115,27 @@ try {
   await go('#quiz-ko-4');
   const kinds = await playSession();
   assert.ok(kinds.has('compose'), 'no apareció el ejercicio de montar sílabas');
+
+  step('japonés: furigana, kana y examen');
+  await go('#lang-ja');
+  await shot('20-ja-camino', true);
+  await go('#unit-ja-14');
+  assert.ok(await p.$('.glyph-ja ruby rt'), 'falta la furigana');
+  await shot('21-ja-unidad', true);
+  await go('#learn-ja-0');
+  await p.click('[data-go]');
+  for (let i = 0; i < 30 && !(await p.$('.finish')); i++) { await p.click('.flash'); await p.click('[data-know="1"]'); await p.waitForTimeout(30); }
+  await go('#quiz-ja-0');
+  await playSession();
+  await go('#dialog-ja-1');
+  await shot('22-ja-dialogo', true);
+  await go('#exam-ja-A1');
+  await p.click('.actions a.btn:not(.btn-ghost)');
+  await p.waitForTimeout(300);
+  await playSession(40);
+  await go('#gram-ja');
+  await p.click('.pron-guide summary');
+  assert.ok((await p.$$('.pron-table tbody tr')).length >= 8, 'falta la guía de pronunciación del japonés');
 
   step('chino: tonos y trazos');
   await go('#unit-zh-3');
