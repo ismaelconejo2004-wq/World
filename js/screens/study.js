@@ -1,4 +1,4 @@
-// Secciones de estudio de cada idioma: gramática, vocabulario, lectura y escucha.
+// Secciones de estudio de cada idioma: gramática, vocabulario, lectura y escucha (la cultura está en culture.js).
 import * as store from '../store.js';
 import * as voice from '../speech.js';
 import { LANGS, EXTRA, levelUnits, unlocked, readingOpen, levelTag } from '../content.js';
@@ -19,6 +19,7 @@ const TABS = [
   ['read', '📖', 'Lectura'],
   ['listen', '🎧', 'Escucha'],
   ['speak', '🎙️', 'Hablar'],
+  ['cult', '🏮', 'Cultura'],
 ];
 
 // Barra de secciones, también en la página del camino.

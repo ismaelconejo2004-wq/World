@@ -16,7 +16,7 @@ export const shortDay = (d) => `${Number(d.slice(8))}/${Number(d.slice(5, 7))}`;
 // Fecha de aprendizaje: «learned» (primer acierto); en progreso antiguo, «first» (primera vez vista).
 export function learnedSeries(items, lang, days) {
   const dates = Object.entries(items)
-    .filter(([k, v]) => k.startsWith(`${lang}:`) && !/^\w+:[qs]:/.test(k) && v.box > 0)
+    .filter(([k, v]) => k.startsWith(`${lang}:`) && !/^\w+:[qsc]:/.test(k) && v.box > 0)
     .map(([, v]) => v.learned || v.first || days[0])
     .sort();
   let i = 0;
