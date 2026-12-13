@@ -74,6 +74,7 @@ export function settings() {
         <button class="btn btn-ghost btn-small" data-test ${list.length ? '' : 'disabled'}>Probar voz</button>
       </section>`;
     }).join('')}
+    <p class="muted app-version">Versión de la app: <b data-version>…</b></p>
     <section class="tips">
       <h2>Cómo conseguir voces más naturales</h2>
       <p>Si la app trae audios grabados, se usan siempre. Si no, usa las voces instaladas en tu dispositivo y elige la de mejor calidad. Para que suene mejor:</p>
@@ -109,6 +110,8 @@ export function settings() {
   });
   view.querySelector('[data-tones]').addEventListener('change', (e) => store.setSetting('tones', e.target.checked));
   bindInstall(view);
+  // Versión = nombre de la caché del service worker: sirve para comprobar que el móvil tiene la última.
+  window.caches?.keys?.().then((k) => { const v = k.find((n) => /^trio-v\d+$/.test(n)); view.querySelector('[data-version]').textContent = v ? v.slice(6) : 'sin caché'; }).catch(() => {});
   view.querySelectorAll('input[name=theme]').forEach((r) => r.addEventListener('change', () => { store.setSetting('theme', r.value); applyTheme(); }));
   view.querySelectorAll('.voice-card[data-lang]').forEach((card) => {
     const l = LANGS[card.dataset.lang];

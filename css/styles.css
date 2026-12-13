@@ -829,7 +829,7 @@ h1:focus { outline: none; }
 .stat-sub { font-size: .75rem; font-weight: 400; }
 
 /* ---------- Perfiles ---------- */
-.chip-me { text-decoration: none; }
+.chip-me, .chip-set { text-decoration: none; }
 .pf-card { margin-bottom: 14px; padding: 16px 18px; background: var(--surface); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); }
 .pf-me { display: flex; align-items: center; gap: 16px; }
 .pf-me h2 { margin: 0 0 4px; }
