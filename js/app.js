@@ -12,6 +12,7 @@ import { writePage, tracePage, drillPage, dailyTrace } from './screens/writing.j
 import { speakPage, dailySpeak } from './screens/speak.js';
 import { retosPage, wordlePage, frasePage, relojPage } from './screens/challenges.js';
 import { dialogPage, gapsPage } from './screens/dialog.js';
+import { culturePage, topicPage, cultureQuiz, cultureMixQuiz } from './screens/culture.js';
 import { progress } from './screens/progress.js';
 import { examPage, examRun } from './screens/exam.js';
 import { settings } from './screens/settings.js';
@@ -22,6 +23,7 @@ import { grammarPage, grammarQuiz, vocabPage, readingList, readingPage, readingQ
 // Repaso: #review (resumen), #revgo-all / #revgo-ko (sesión), #hard-all / #hard-ko (palabras difíciles)
 // Escritura (zh, ja): #write-ja, #wtrace-ja-3042, #wdrill-ja, #wdaily-ja · Hablar: #speak-ko, #speak-ko-12, #sdaily-ko
 // Retos diarios: #retos-ko, #wordle-ko, #frase-ko, #reloj-ko
+// Cultura: #cult-ko (temas), #ctema-ko-mesa (un tema), #cquiz-ko-mesa (sus preguntas), #cmix-ko (repaso mezclado)
 // Estudio: #gram-ko, #gquiz-ko-1, #vocab-ko, #xvocab-zh, #xquiz-zh-3, #read-ko, #text-ko-0, #rquiz-ko-0, #listen-ko, #hear-ko-1
 const ROUTES = {
   lang: (p) => langPage(p[1]),
@@ -55,6 +57,10 @@ const ROUTES = {
   wordle: (p) => wordlePage(p[1]),
   frase: (p) => frasePage(p[1]),
   reloj: (p) => relojPage(p[1]),
+  cult: (p) => culturePage(p[1]),
+  ctema: (p) => topicPage(p[1], p[2]),
+  cquiz: (p) => cultureQuiz(p[1], p[2]),
+  cmix: (p) => cultureMixQuiz(p[1]),
   progress,
   ajustes: settings,
 };

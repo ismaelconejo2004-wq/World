@@ -4,7 +4,7 @@
 // Diálogo: gap (completa el hueco).
 import * as store from './store.js';
 import * as voice from './speech.js';
-import { LANGS, BY_KEY, levelUnits, sentenceText, sentenceTones, furigana } from './content.js';
+import { LANGS, BY_KEY, levelUnits, sentenceText, sentenceTones, furigana, cultureTopic } from './content.js';
 import { compose, composable, decompose, lookalikes } from './hangul.js';
 import { hasStrokes, practice, animate } from './hanzi.js';
 import { lev, latin, checkTyped } from './answers.js';
@@ -105,6 +105,16 @@ const readingQuestion = (lang, reading, qi) => {
 };
 export const readingQuestions = (lang, reading) => reading.questions.map((_, qi) => readingQuestion(lang, reading, qi));
 
+// Cultura: preguntas de comprensión de un tema. La clave usa el id del tema (no su posición),
+// así añadir o reordenar temas no mezcla el progreso: lang:c:tema:pregunta.
+const cultureQuestion = (lang, topic, qi) => {
+  const q = topic.quiz[qi];
+  return { kind: 'culture', lang, topic, q, key: `${lang.id}:c:${topic.id}:${qi}`, options: shuffle(q.options) };
+};
+export const cultureQuestions = (lang, topic) => topic.quiz.map((_, qi) => cultureQuestion(lang, topic, qi));
+// Repaso de cultura: preguntas mezcladas de varios temas.
+export const cultureMix = (lang, topics, n = 8) => shuffle(topics.flatMap((tp) => cultureQuestions(lang, tp))).slice(0, n);
+
 // Comprensión auditiva: frases y líneas de diálogo de un nivel; se elige el significado.
 const hearPool = (lang, li) => [
   ...levelUnits(lang, li).flatMap((u) => u.sents.map((s) => ({ t: sentenceText(lang, s), r: '', es: s.es }))),
@@ -144,9 +154,14 @@ export function examQuestions(lang, band) {
 
 // Pregunta de repaso para una clave de lectura o de escucha (o null si ya no existe).
 function studyQuestion(key) {
-  const m = /^(\w+):([qs]):(.*)$/.exec(key);
+  const m = /^(\w+):([qsc]):(.*)$/.exec(key);
   const lang = m && LANGS[m[1]];
   if (!lang) return null;
+  if (m[2] === 'c') {
+    const [tid, qi] = m[3].split(':');
+    const topic = cultureTopic(lang, tid);
+    return topic?.quiz[qi] ? cultureQuestion(lang, topic, +qi) : null;
+  }
   if (m[2] === 'q') {
     const [ri, qi] = m[3].split(':').map(Number);
     const reading = lang.readings[ri];
@@ -200,7 +215,7 @@ export function quiz(questions, { back, backLabel, onEnd, result }) {
     setTheme(q.lang);
     setKeys(null);
     const head = progressBar(pos, questions.length, back);
-    const R = { choice: renderChoice, match: renderMatch, build: renderBuild, type: renderType, stroke: renderStroke, compose: renderCompose, gap: renderGap, read: renderRead, hear: renderHear };
+    const R = { choice: renderChoice, match: renderMatch, build: renderBuild, type: renderType, stroke: renderStroke, compose: renderCompose, gap: renderGap, read: renderRead, hear: renderHear, culture: renderCulture };
     R[q.kind](q, head, done, wordFb);
   };
   render();
@@ -514,6 +529,18 @@ function renderRead(q, head, done) {
     ${esOptions(q)}
     <div class="feedback" hidden></div>`;
   chooseEs(q, q.q.answer, done, `<p>${esc(q.q.answer)}</p>`);
+}
+
+function renderCulture(q, head, done) {
+  const { topic } = q;
+  view.innerHTML = `${head}
+    <section class="question">
+      <p class="muted culture-q-topic"><span aria-hidden="true">${topic.icon}</span> Cultura: ${esc(topic.title)}</p>
+      <p class="prompt">${esc(q.q.q)}</p>
+    </section>
+    ${esOptions(q)}
+    <div class="feedback" hidden></div>`;
+  chooseEs(q, q.q.answer, done, `<p>${esc(q.q.answer)}</p><p class="fb-note">${esc(q.q.why)}</p>`);
 }
 
 function renderHear(q, head, done) {

@@ -59,10 +59,11 @@ function rubyHtml(text, kana) {
   return `${esc(t.slice(0, a).join(''))}<ruby>${esc(mid)}<rt>${esc(rt)}</rt></ruby>${esc(t.slice(t.length - z).join(''))}`;
 }
 
-// Escritura de una palabra; en chino, cada carácter con el color de su tono; en japonés, con furigana.
-export function word(lang, text, rom, cls = '') {
+// Escritura de una palabra; en chino, cada carácter con el color de su tono; en japonés, con furigana
+// (la del vocabulario del curso o la que se pase, p. ej. en las palabras de cultura).
+export function word(lang, text, rom, cls = '', reading = '') {
   const tones = tonesOn(lang) ? charTones(text, rom) : null;
-  const kana = furigana(lang, text);
+  const kana = lang.id === 'ja' ? reading || furigana(lang, text) : '';
   const body = tones ? hanHtml(text, tones) : kana ? rubyHtml(text, kana) : esc(text);
   return `<span class="${gl(lang)} ${tones ? 'toned' : ''} ${cls}" lang="${lang.voice}">${body}</span>`;
 }

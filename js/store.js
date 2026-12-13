@@ -118,8 +118,8 @@ export function mastery(keys) {
 export const learnedCount = (keys) => keys.filter((k) => state.items[k]?.box > 0).length;
 
 // Palabras que hoy se han visto por primera vez.
-// Solo palabras: las frases oídas (:s:) y las preguntas de lectura (:q:) no gastan el cupo de nuevas.
-const isStudyKey = (k) => /^\w+:[qs]:/.test(k);
+// Solo palabras: las frases oídas (:s:) y las preguntas de lectura (:q:) y de cultura (:c:) no gastan el cupo de nuevas.
+const isStudyKey = (k) => /^\w+:[qsc]:/.test(k);
 export const newToday = () => Object.entries(state.items).filter(([k, v]) => v.first === today() && !isStudyKey(k)).length;
 export const newLimit = () => Number(getSetting('newLimit') || DEFAULT_NEW_LIMIT);
 

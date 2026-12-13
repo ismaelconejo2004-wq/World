@@ -4,6 +4,10 @@ import zh from './data/zh.js';
 import sv from './data/sv.js';
 import ja from './data/ja.js';
 import zhExtra from './data/zh-extra.js';
+import koCulture from './data/ko-culture.js';
+import zhCulture from './data/zh-culture.js';
+import jaCulture from './data/ja-culture.js';
+import svCulture from './data/sv-culture.js';
 import * as store from './store.js';
 import { charTones } from './tones.js';
 
@@ -37,6 +41,17 @@ function prepare(raw) {
 
 export const LANGS = Object.fromEntries([ko, zh, ja, sv].map((l) => [l.id, prepare(l)]));
 export const ALL = Object.values(LANGS);
+
+// Cultura: temas de lectura por idioma, aparte del camino (no cuentan en el dominio de las unidades).
+// Las preguntas falladas vuelven en el repaso con la clave lang:c:tema:pregunta.
+const CULTURE = { ko: koCulture, zh: zhCulture, ja: jaCulture, sv: svCulture };
+export const prepareCulture = (topics) => topics.map((tp, idx) => ({
+  ...tp, idx,
+  words: tp.words.map(([t, r, es, note = '', kana = '']) => ({ t, r, es, note, kana })),
+  quiz: tp.quiz.map(([q, answer, wrong, why]) => ({ q, answer, options: [answer, ...wrong], why })),
+}));
+for (const l of ALL) l.culture = prepareCulture(CULTURE[l.id] || []);
+export const cultureTopic = (lang, tid) => lang.culture.find((tp) => tp.id === tid);
 
 export const BY_KEY = {};
 const BY_TEXT = {};

@@ -202,9 +202,9 @@ try {
 
   step('secciones de estudio');
   await go('#lang-ko');
-  assert.equal(await p.$$eval('.study-tabs a', (a) => a.length), 7, 'faltan pestañas');
+  assert.equal(await p.$$eval('.study-tabs a', (a) => a.length), 8, 'faltan pestañas');
   await go('#lang-ja');
-  assert.equal(await p.$$eval('.study-tabs a', (a) => a.length), 8, 'falta la pestaña de escritura');
+  assert.equal(await p.$$eval('.study-tabs a', (a) => a.length), 9, 'falta la pestaña de escritura');
   await go('#gram-zh');
   assert.ok((await p.$$('.gram-card')).length > 20, 'faltan explicaciones de gramática');
   await shot('11-gramatica');
@@ -258,6 +258,47 @@ try {
   await go('#xquiz-zh-3');
   await playSession();
   assert.ok(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('idiomas-progreso-v2')).items).some((k) => k.startsWith('zh:x:'))), 'lo practicado no entra en el repaso');
+
+  step('cultura: temas, palabras clave, preguntas y repaso');
+  for (const id of ['ko', 'zh', 'ja', 'sv']) {
+    await go(`#cult-${id}`);
+    assert.ok((await p.$$('.culture-cat .read-item')).length >= 6, `${id}: faltan temas de cultura`);
+  }
+  await go('#lang-ja');
+  await p.click('.study-tabs a[href="#cult-ja"]');
+  await p.waitForTimeout(300);
+  await shot('17-cultura');
+  await p.click('.culture-cat .read-item');
+  await p.waitForTimeout(300);
+  assert.ok((await p.$$('.culture-text p')).length >= 2, 'el tema no muestra el texto');
+  assert.ok(await p.$('.culture-word ruby'), 'las palabras con kanji no llevan furigana');
+  assert.ok(await p.$('.culture-tip'), 'falta el consejo');
+  await shot('18-tema-cultura', true);
+  await p.click('.actions a.btn:not(.btn-ghost)');
+  await p.waitForTimeout(300);
+  assert.ok(await p.$('.culture-q-topic'), 'la pregunta no dice de qué tema es');
+  await shot('19-pregunta-cultura');
+  await playSession();
+  const set = () => p.evaluate(() => JSON.parse(localStorage.getItem('idiomas-ajustes')));
+  assert.ok((await set())['cultread:ja-ojigi'], 'no se marcó el tema como leído');
+  assert.ok((await set())['cult:ja-ojigi'] >= 0, 'no se guardó la nota del tema');
+  assert.ok((await studyKeys()).some((k) => k.startsWith('ja:c:ojigi:')), 'las preguntas de cultura no entran en el repaso');
+  await go('#cult-ja');
+  assert.match(await p.textContent('.culture-summary'), /1 de 8/);
+  await p.click('.culture-summary .btn');
+  await p.waitForTimeout(300);
+  await playSession();
+  await go('#ctema-zh-numeros');
+  assert.ok(await p.$('.culture-word .toned'), 'el chino de cultura no colorea los tonos');
+  await p.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('idiomas-progreso-v2'));
+    for (const [k, v] of Object.entries(s.items)) v.due = /:c:/.test(k) ? 0 : Date.now() + 9e9;
+    localStorage.setItem('idiomas-progreso-v2', JSON.stringify(s));
+  });
+  await p.reload();
+  await go('#revgo-ja');
+  await p.waitForSelector('.culture-q-topic');
+  await playSession();
 
   step('retos diarios: palabra del día en los cuatro idiomas');
   const guesses = { ko: ['바다', '나무', '모자'], zh: ['ni3 hao3', 'xie4xie', 'lao3shi1'], ja: ['sakana', 'kitte', 'sakura'], sv: ['glad', 'kyrka', 'äpple'] };

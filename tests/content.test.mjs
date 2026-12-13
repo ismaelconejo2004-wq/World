@@ -232,3 +232,53 @@ test('ja: respuestas escritas en kana, kanji o rōmaji', () => {
   assert.equal(checkTyped(lang, unit, tsu, 'tu').ok, true);
   assert.equal(checkTyped(lang, unit, tsu, 'su').ok, false);
 });
+
+// ---------- cultura ----------
+import koCulture from '../js/data/ko-culture.js';
+import zhCulture from '../js/data/zh-culture.js';
+import jaCulture from '../js/data/ja-culture.js';
+import svCulture from '../js/data/sv-culture.js';
+
+const CULTURE = { ko: koCulture, zh: zhCulture, ja: jaCulture, sv: svCulture };
+for (const [id, topics] of Object.entries(CULTURE)) {
+  test(`${id}: los temas de cultura están completos`, () => {
+    assert.ok(topics.length >= 6, `${id}: pocos temas de cultura`);
+    const ids = new Set();
+    for (const tp of topics) {
+      // El id va en la ruta (#ctema-ko-mesa, separada por guiones) y en la clave de repaso (lang:c:id:n).
+      assert.match(tp.id, /^[a-z]+$/, `${id}: id de tema no válido «${tp.id}»`);
+      assert.ok(!ids.has(tp.id), `${id}: tema repetido ${tp.id}`);
+      ids.add(tp.id);
+      for (const f of ['cat', 'icon', 'title', 'tip']) assert.ok(tp[f]?.trim(), `${id}/${tp.id}: falta ${f}`);
+      assert.ok(tp.text.length >= 2 && tp.text.every((p) => p.length > 40), `${id}/${tp.id}: texto demasiado corto`);
+      assert.ok(tp.words.length >= 3, `${id}/${tp.id}: faltan palabras clave`);
+      for (const [t, r, es] of tp.words) {
+        assert.ok(t && es, `${id}/${tp.id}: palabra incompleta`);
+        assert.ok(r, `${id}/${tp.id}: ${t} sin lectura`);
+        assert.equal(t, t.normalize('NFC'), `${id}/${tp.id}: ${t} no está en NFC`);
+      }
+      assert.ok(tp.quiz.length >= 2, `${id}/${tp.id}: faltan preguntas`);
+      for (const [q, answer, wrong, why] of tp.quiz) {
+        assert.ok(q && answer && why, `${id}/${tp.id}: pregunta incompleta`);
+        assert.equal(wrong.length, 3, `${id}/${tp.id}: «${q}» necesita 3 opciones falsas`);
+        assert.equal(new Set([answer, ...wrong]).size, 4, `${id}/${tp.id}: opciones repetidas en «${q}»`);
+      }
+    }
+  });
+}
+
+test('zh: el pinyin de las palabras de cultura cuadra con los caracteres', () => {
+  for (const tp of zhCulture) for (const [t, r] of tp.words) assert.ok(charTones(t, r), `${tp.id}: ${t} / ${r}`);
+});
+
+test('ja: la furigana y el rōmaji de las palabras de cultura cuadran', () => {
+  for (const tp of jaCulture) for (const [t, r, , , kana] of tp.words) {
+    if (hasKanji(t)) assert.ok(kana && !hasKanji(kana), `${t}: falta la furigana`);
+    else assert.ok(!kana, `${t}: furigana sin kanji`);
+    assert.equal(romajiKey(kana || t), romajiKey(r), `${t} (${kana || t}) no se lee «${r}»`);
+  }
+});
+
+test('ko: las palabras de cultura están en hangul', () => {
+  for (const tp of koCulture) for (const [t] of tp.words) assert.ok(/^[가-힣 ]+$/.test(t), `${tp.id}: ${t}`);
+});
