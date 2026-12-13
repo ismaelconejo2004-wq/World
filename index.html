@@ -36,6 +36,14 @@
     </a>
   </nav>
 
+  <script>
+    // Si llega una versión nueva de la app (sw.js nuevo), recarga una vez. Va aquí, en línea y no en js/app.js,
+    // porque el index.html siempre llega nuevo pero los módulos JS podían venir viejos de la caché del navegador.
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      let reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloading) { reloading = true; location.reload(); } });
+    }
+  </script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
