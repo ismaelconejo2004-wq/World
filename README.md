@@ -73,9 +73,27 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
 - **Repaso espaciado honesto**: las tarjetas solo presentan palabras; una palabra sube de nivel al acertarla en un
   ejercicio, y entonces vuelve a los 1, 2, 4, 7 y 15 días. Límite configurable de palabras nuevas al día (aviso, no bloqueo).
   Las preguntas de lectura y las frases de escucha también vuelven al repaso cuando toca.
-- **Progreso**: meta diaria (50 XP), **meta semanal** (días por semana, de 3 a 7, con un punto por día), racha,
-  XP y dominio por unidad, guardado en el navegador, con **copia de seguridad** (código para copiar y pegar en otro dispositivo).
+  «Repasar» abre un resumen por idioma y empieza por **lo más urgente**: días de retraso, fallos acumulados y caja baja
+  (`js/srs.js`). Las **palabras difíciles** (falladas 2 o más veces y aún sin afianzar) se pueden practicar aparte.
+- **Retos diarios** en cada idioma (pestaña 🎯 y resumen en el inicio), iguales para todos el mismo día:
+  - **Palabra del día** al estilo Wordle, adaptada a cada escritura (`js/wordle.js`): sueco por letras; coreano por
+    letras Hangul (사과 = ㅅ ㅏ ㄱ ㅘ, con teclado de jamo); japonés por kana (se escribe en kana o rōmaji);
+    chino con tres fichas por sílaba, **inicial, final y tono** (ni3 hao3 = n · i · 3 · h · ao · 3). 6 intentos,
+    pista opcional, resultado para compartir; la palabra entra en el repaso.
+  - **Frase del día** (ordenar piezas), **contrarreloj** de 60 s con las palabras aprendidas (con récord), y
+    **carácter del día** para trazar (chino y japonés) o **frase para pronunciar** (coreano y sueco).
+- **Escritura** (chino y japonés, pestaña ✍️): tabla de hiragana, katakana y kanji del curso, o de los hanzi por tema;
+  trazado con guía, animación del orden de trazos y práctica **de memoria** sin guía. En las lecciones de japonés
+  también aparece el ejercicio de trazar kana y kanji. Los kanji usan datos japoneses (no los del chino: 書, 何… se trazan distinto).
+- **Hablar** (pestaña 🎙️): escucha al nativo, **grábate** y compara (tu voz, la nativa y las dos seguidas) con la
+  **curva de entonación** (`js/pitch.js`, autocorrelación tipo YIN). En chino se dibuja la forma ideal de los tonos de la palabra;
+  si hay audio grabado del nativo, también su curva. Autoevaluación por palabra.
+- **Progreso**: **meta diaria en palabras** acertadas (de 5 a 50, en Ajustes), **meta semanal** (días por semana, de 3 a 7,
+  con un punto por día), racha y mejor racha, XP y dominio por unidad, **gráficas** (palabras al día frente a la meta, y por
+  idioma: palabras aprendidas en 30 días, actividad de 14 días y nota de cada examen), guardado en el navegador, con **copia de seguridad** (código para copiar y pegar en otro dispositivo).
 - **Recordatorio diario**: en Ajustes se elige la hora y se descarga un evento de calendario (.ics) que avisa cada día.
+  Además, se pueden activar **avisos del navegador**: con la app abierta, o instalada en Chrome/Android (sincronización
+  periódica del service worker), avisa a esa hora si aún no has cumplido la meta. Pasada la hora, el inicio también lo recuerda.
 - **Señalar un error**: en unidades, diálogos y lecturas se puede dejar una nota; en Progreso se copian o descargan
   todas para pasárselas a un profesor o a un nativo.
 - **Pinyin bien separado**: las sílabas se separan con la tabla de sílabas válidas del mandarín (Xī'ān, xiān,
@@ -94,7 +112,7 @@ cabecera `X-Goog-Api-Key` para `texttospeech.googleapis.com`. Solo genera lo que
 ## Tests
 
 ```bash
-npm test           # temario, tonos, Hangul, respuestas escritas y copia de seguridad (Node, sin navegador)
+npm test           # temario, tonos, Hangul, respuestas, repaso, Wordle, rōmaji, tono de voz y gráficas (Node, sin navegador)
 npm run test:e2e   # recorrido completo en Chromium con Playwright (SHOTS=carpeta guarda capturas)
 ```
 
@@ -135,7 +153,12 @@ js/exercises.js          ejercicios y motor de las sesiones
 js/content.js            temario preparado (unidades, claves de progreso, diálogos)
 js/answers.js            comprobación de respuestas escritas
 js/tones.js, hangul.js   tonos del pinyin; composición de sílabas coreanas
-js/hanzi.js              orden de trazos (Hanzi Writer, en vendor/)
+js/hanzi.js              orden de trazos (Hanzi Writer, en vendor/), en chino y en japonés
+js/srs.js                prioridad del repaso y cajas (sin DOM, con pruebas)
+js/wordle.js             palabra del día: fichas de cada escritura y colores
+js/pitch.js              curva de tono de una grabación
+js/charts.js             gráficas SVG de Progreso
+js/screens/challenges.js retos diarios; writing.js escritura; speak.js hablar
 js/store.js              progreso, repetición espaciada, ajustes y copia de seguridad
 js/speech.js             pronunciación (audios, mejor voz, ajustes)
 js/scenes.js             banner (foto) de cada idioma; las fotos están en img/banners/
@@ -146,6 +169,7 @@ js/pronunciation.js      guía de pronunciación de cada idioma
 js/report.js             notas de «Señalar un error»
 js/reminder.js           recordatorio diario en formato de calendario (.ics)
 vendor/                  Hanzi Writer (MIT) y datos de trazos (Arphic Public License), ver vendor/README.md
+vendor/ja-data/          trazos de kana y kanji de animCJK (tools/vendor-ja.mjs)
 tools/                   generador de audios y copia de los trazos
 tests/                   pruebas
 sw.js, manifest          funcionamiento sin conexión e instalación

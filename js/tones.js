@@ -116,3 +116,6 @@ export function numbered(pinyin) {
     return t === 5 ? base : base + t;
   }).join('');
 }
+
+// ¿Es una sílaba válida del mandarín? (con o sin marca de tono)
+export const isPinyinSyllable = (syl) => SYLLABLES.has([...syl.normalize('NFC').toLowerCase()].map((c) => BASE[c] || c).join(''));

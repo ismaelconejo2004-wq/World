@@ -56,7 +56,7 @@ export function learn(id, u) {
     }
     const it = unit.items[queue[pos]];
     store.markSeen(it.key);
-    const strokes = lang.id === 'zh' && hasStrokes(it.t);
+    const strokes = (lang.id === 'zh' || lang.id === 'ja') && hasStrokes(it.t, lang.id);
     view.innerHTML = `
       ${progressBar(Math.min(pos, total - 1), total, `#unit-${id}-${u}`)}
       <div class="card-stage">
@@ -88,7 +88,7 @@ export function learn(id, u) {
     flash.addEventListener('click', flip);
     view.querySelector('[data-speak]').addEventListener('click', () => say(lang, it));
     view.querySelector('[data-slow]').addEventListener('click', () => say(lang, it, true));
-    view.querySelector('[data-strokes]')?.addEventListener('click', () => openStrokes(it.t, `${it.t} ${it.r}`));
+    view.querySelector('[data-strokes]')?.addEventListener('click', () => openStrokes(it.t, `${it.t} ${it.r}`, lang.id));
     row.querySelectorAll('[data-know]').forEach((b) => b.addEventListener('click', () => {
       // "Aún no": la tarjeta vuelve al final del mazo (una sola vez).
       if (b.dataset.know === '0' && !again.has(queue[pos])) { again.add(queue[pos]); queue.push(queue[pos]); }

@@ -23,9 +23,10 @@ const U = `http://localhost:${server.address().port}/`;
 const shots = process.env.SHOTS;
 if (shots) await mkdir(shots, { recursive: true });
 
-const launch = process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } } : {};
+// Micrófono falso de Chromium (un pitido), para probar la grabación de «Hablar».
+const launch = { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'], ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } } : {}) };
 const browser = await chromium.launch(launch);
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true, serviceWorkers: 'block' });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true, serviceWorkers: 'block', permissions: ['microphone'] });
 const p = await ctx.newPage();
 const errors = [];
 p.on('pageerror', (e) => errors.push(e.message));
@@ -182,13 +183,28 @@ try {
   const g = await playSession();
   assert.ok(g.has('gap'));
 
-  step('repaso');
+  step('repaso: resumen, lo más urgente primero y palabras difíciles');
+  await p.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('idiomas-progreso-v2'));
+    const [k] = Object.keys(s.items).filter((x) => x.startsWith('ko:') && !/:[qs]:/.test(x));
+    Object.assign(s.items[k], { lapses: 3, box: 1, due: 0 });
+    localStorage.setItem('idiomas-progreso-v2', JSON.stringify(s));
+  });
+  await p.reload();
   await go('#review');
+  assert.ok(await p.$('.review-langs li'), 'el repaso no resume por idioma');
+  assert.ok((await p.$$('.hard-list li')).length >= 1, 'no aparecen las palabras difíciles');
+  await shot('20-repaso');
+  await go('#hard-all');
+  await playSession();
+  await go('#revgo-all');
   await playSession();
 
   step('secciones de estudio');
   await go('#lang-ko');
-  assert.equal(await p.$$eval('.study-tabs a', (a) => a.length), 5, 'faltan pestañas');
+  assert.equal(await p.$$eval('.study-tabs a', (a) => a.length), 7, 'faltan pestañas');
+  await go('#lang-ja');
+  assert.equal(await p.$$eval('.study-tabs a', (a) => a.length), 8, 'falta la pestaña de escritura');
   await go('#gram-zh');
   assert.ok((await p.$$('.gram-card')).length > 20, 'faltan explicaciones de gramática');
   await shot('11-gramatica');
@@ -229,7 +245,7 @@ try {
     localStorage.setItem('idiomas-progreso-v2', JSON.stringify(s));
   });
   await p.reload();
-  await go('#review');
+  await go('#revgo-all');
   const reviewKinds = await playSession();
   assert.ok(reviewKinds.size >= 1, 'el repaso de lecturas y escucha no pregunta nada');
   await go('#vocab-zh');
@@ -242,6 +258,73 @@ try {
   await go('#xquiz-zh-3');
   await playSession();
   assert.ok(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('idiomas-progreso-v2')).items).some((k) => k.startsWith('zh:x:'))), 'lo practicado no entra en el repaso');
+
+  step('retos diarios: palabra del día en los cuatro idiomas');
+  const guesses = { ko: ['바다', '나무', '모자'], zh: ['ni3 hao3', 'xie4xie', 'lao3shi1'], ja: ['sakana', 'kitte', 'sakura'], sv: ['glad', 'kyrka', 'äpple'] };
+  for (const id of ['ko', 'zh', 'ja', 'sv']) {
+    await go(`#wordle-${id}`);
+    assert.equal((await p.$$('.wordle .wrow:not(.wlabels)')).length, 6, `${id}: falta el tablero`);
+    await p.fill('#wguess', '1');
+    await p.press('#wguess', 'Enter');
+    assert.ok(!(await p.isHidden('.type-retry')), `${id}: no avisa de un intento inválido`);
+    const sol = await p.evaluate(async (lid) => {
+      const { LANGS } = await import('./js/content.js');
+      const { dailyWord } = await import('./js/screens/challenges.js');
+      const it = dailyWord(LANGS[lid]);
+      return lid === 'zh' ? it.r : lid === 'ja' ? (it.kana || it.t) : it.t;
+    }, id);
+    // Unos intentos fallidos (los de otra longitud no cuentan) y después la solución.
+    for (const g of guesses[id]) {
+      if (!(await p.$('#wguess'))) break;
+      await p.fill('#wguess', g);
+      await p.press('#wguess', 'Enter');
+      await p.waitForTimeout(100);
+    }
+    if (await p.$('#wguess')) { await p.fill('#wguess', sol); await p.press('#wguess', 'Enter'); await p.waitForTimeout(150); }
+    assert.ok(await p.$('.wordle-end'), `${id}: la partida no terminó`);
+    if (id === 'zh') await shot('21-wordle-zh');
+    await p.reload();
+    await p.waitForTimeout(300);
+    assert.ok(await p.$('.wordle-end'), `${id}: no se guardó la partida del día`);
+  }
+  await go('#retos-ko');
+  assert.equal((await p.$$('.reto')).length, 4, 'faltan retos');
+  assert.ok(await p.$('.reto.is-done'), 'el reto de la palabra no se marca');
+  await shot('22-retos');
+  await go('#frase-sv');
+  await playSession(5);
+  await go('#retos-sv');
+  assert.ok((await p.$$('.reto.is-done')).length >= 2, 'la frase del día no se marca');
+  await go('#reloj-zh');
+  await p.click('[data-go]');
+  await p.keyboard.press('1');
+  await p.waitForTimeout(800);
+  assert.ok(await p.$('.clock'), 'el contrarreloj no empieza');
+  await go('#');
+  assert.equal((await p.$$('.retos-home li')).length, 4, 'faltan los retos en el inicio');
+
+  step('escritura: kana, kanji y carácter del día');
+  await go('#write-ja');
+  assert.ok((await p.$$('.char-grid a')).length > 120, 'faltan kana o kanji en la tabla');
+  await p.click('.char-grid a');
+  await p.waitForSelector('.hz-box svg', { timeout: 8000 });
+  await shot('23-trazar-kana');
+  await go('#wdaily-zh');
+  await p.waitForSelector('.hz-box svg', { timeout: 8000 });
+  await go('#wdrill-ja');
+  await p.waitForSelector('.hz-box svg', { timeout: 8000 });
+
+  step('hablar: grabarse y ver la curva');
+  await go('#speak-zh-2');
+  await p.click('[data-rec]');
+  await p.waitForTimeout(1500);
+  await p.click('[data-rec]');
+  await p.waitForFunction(() => /Escucha|oído/.test(document.querySelector('.speak-msg').textContent), null, { timeout: 8000 });
+  assert.ok(!(await p.isDisabled('[data-mine]')), 'no se puede escuchar la grabación');
+  assert.ok(await p.$('.pitch-ref'), 'falta la forma de los tonos');
+  await shot('24-hablar');
+  await go('#sdaily-ko');
+  assert.ok(await p.$('.speak-card'), 'falta la frase del día para pronunciar');
 
   step('niveles MCER y examen');
   await go('#lang-sv');
@@ -258,6 +341,8 @@ try {
   assert.ok(await p.evaluate(() => JSON.parse(localStorage.getItem('idiomas-ajustes'))['exam:sv-A1'] >= 0), 'no se guardó la nota del examen');
   await go('#progress');
   assert.ok((await p.textContent('.band-chips')).includes('A1'), 'Progreso no muestra los exámenes');
+  assert.ok((await p.$$('.lang-charts svg')).length >= 12, 'faltan las gráficas por idioma');
+  assert.ok(await p.$('.chart-card svg rect.hit'), 'falta la gráfica de palabras al día');
 
   step('señalar un error');
   await go('#unit-sv-0');
@@ -275,6 +360,11 @@ try {
   step('ajustes: tema oscuro, meta semanal y recordatorio');
   await go('#');
   assert.ok(await p.$$eval('.week-days li.on', (l) => l.length >= 1), 'la semana no marca el día de hoy');
+  await go('#ajustes');
+  await p.fill('[data-daily]', '20');
+  assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('idiomas-ajustes')).dailyWords), 20, 'no se guarda la meta diaria');
+  await go('#');
+  assert.match(await p.textContent('.goal'), /de 20 palabras/, 'el inicio no usa la meta diaria');
   await go('#ajustes');
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-ics]')]);
   assert.equal(dl.suggestedFilename(), 'recordatorio-idiomas.ics');
