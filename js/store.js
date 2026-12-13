@@ -2,10 +2,15 @@
 // v2: cada palabra se identifica por idioma + texto ("ko:안녕하세요"), así reordenar unidades no borra nada.
 import migrateV1 from './migrate-v1.js';
 import { MAX_BOX as SRS_MAX, dueSorted, hardSorted, step } from './srs.js';
+import { loadRegistry, keysFor, FIRST } from './profiles.js';
 
-const KEY = 'idiomas-progreso-v2';
-const OLD_KEY = 'idiomas-progreso-v1';
-const SETTINGS_KEY = 'idiomas-ajustes';
+// Cada perfil (js/profiles.js) tiene sus propias claves; el primero usa las de siempre.
+const registry = (() => { try { return loadRegistry(localStorage); } catch { return loadRegistry({ getItem: () => null }); } })();
+export const profileId = registry.active;
+export const profile = () => registry.list.find((p) => p.id === profileId);
+const { progress: KEY, settings: SETTINGS_KEY } = keysFor(profileId);
+// La v1 es anterior a los perfiles: solo puede ser del primero.
+const OLD_KEY = profileId === FIRST ? 'idiomas-progreso-v1' : null;
 // Días hasta el próximo repaso según la caja (0 = nueva o fallada): ver js/srs.js.
 export const MAX_BOX = SRS_MAX;
 export const DAILY_GOAL = 50;
@@ -18,7 +23,7 @@ const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 function load() {
   const v2 = read(KEY);
   if (v2) return v2;
-  const v1 = read(OLD_KEY);
+  const v1 = OLD_KEY && read(OLD_KEY);
   if (!v1) return {};
   const items = {};
   for (const [k, v] of Object.entries(v1.items || {})) if (migrateV1[k]) items[migrateV1[k]] = v;
@@ -145,7 +150,7 @@ export function challengeStreak(lang) {
 }
 
 export function reset() {
-  try { localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY); } catch { /* nada que borrar */ }
+  try { localStorage.removeItem(KEY); if (OLD_KEY) localStorage.removeItem(OLD_KEY); } catch { /* nada que borrar */ }
   location.reload();
 }
 
@@ -160,21 +165,29 @@ const toB64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
 const fromB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
 
 export function exportCode() {
-  return `TRIO1:${toB64(JSON.stringify({ progress: state, settings }))}`;
+  const me = profile();
+  return `TRIO1:${toB64(JSON.stringify({ progress: state, settings, profile: me && { name: me.name, avatar: me.avatar } }))}`;
 }
 
-// Devuelve un mensaje de error o null si todo fue bien.
-export function importCode(code) {
+// Lee un código de copia sin guardarlo: { data } o { error }. Lo usa también «Traer un perfil» (js/screens/profile.js).
+export function parseCode(code) {
   let data;
   try {
-    const raw = code.trim().replace(/^TRIO1:/, '').replace(/\s+/g, '');
+    const raw = String(code).trim().replace(/^TRIO1:/, '').replace(/\s+/g, '');
     data = JSON.parse(raw.startsWith('{') ? raw : fromB64(raw));
   } catch {
-    return 'Ese texto no es una copia de Trío.';
+    return { error: 'Ese texto no es una copia de Trío.' };
   }
   const p = data?.progress;
-  if (!p || typeof p !== 'object' || typeof p.items !== 'object' || typeof p.xp !== 'number') return 'A la copia le faltan datos.';
-  write(KEY, { ...fresh(), ...p });
-  if (data.settings && typeof data.settings === 'object') write(SETTINGS_KEY, data.settings);
+  if (!p || typeof p !== 'object' || typeof p.items !== 'object' || typeof p.xp !== 'number') return { error: 'A la copia le faltan datos.' };
+  return { data: { progress: { ...fresh(), ...p }, settings: data.settings && typeof data.settings === 'object' ? data.settings : null, profile: data.profile || null } };
+}
+
+// Restaura una copia en el perfil activo. Devuelve un mensaje de error o null si todo fue bien.
+export function importCode(code) {
+  const { data, error } = parseCode(code);
+  if (error) return error;
+  write(KEY, data.progress);
+  if (data.settings) write(SETTINGS_KEY, data.settings);
   return null;
 }

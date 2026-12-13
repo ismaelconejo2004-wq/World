@@ -1,12 +1,12 @@
 // Caché sencilla para usar la app sin conexión (la voz depende del sistema).
-const CACHE = 'trio-v10';
+const CACHE = 'trio-v11';
 const FILES = [
   './', 'index.html', 'css/styles.css', 'icon.svg', 'manifest.webmanifest', 'audio/manifest.json',
   'js/app.js', 'js/store.js', 'js/speech.js', 'js/scenes.js', 'js/migrate-v1.js',
-  'js/content.js', 'js/ui.js', 'js/reminder.js', 'js/srs.js', 'js/wordle.js', 'js/pitch.js', 'js/charts.js', 'js/report.js', 'js/pronunciation.js', 'js/exercises.js', 'js/hangul.js', 'js/tones.js', 'js/hanzi.js', 'js/kana.js',
+  'js/content.js', 'js/ui.js', 'js/reminder.js', 'js/srs.js', 'js/profiles.js', 'js/wordle.js', 'js/pitch.js', 'js/charts.js', 'js/report.js', 'js/pronunciation.js', 'js/exercises.js', 'js/hangul.js', 'js/tones.js', 'js/hanzi.js', 'js/kana.js',
   'js/screens/home.js', 'js/screens/path.js', 'js/screens/unit.js', 'js/screens/learn.js',
   'js/screens/dialog.js', 'js/screens/review.js', 'js/screens/progress.js', 'js/screens/settings.js', 'js/screens/study.js', 'js/screens/exam.js',
-  'js/screens/writing.js', 'js/screens/speak.js', 'js/screens/challenges.js', 'js/screens/culture.js',
+  'js/screens/writing.js', 'js/screens/speak.js', 'js/screens/challenges.js', 'js/screens/culture.js', 'js/screens/profile.js',
   'js/data/ko.js', 'js/data/zh.js', 'js/data/sv.js', 'js/data/zh-extra.js', 'js/data/ko-more.js', 'js/data/zh-more.js', 'js/data/sv-more.js', 'js/data/ja.js',
   'js/data/ko-culture.js', 'js/data/zh-culture.js', 'js/data/ja-culture.js', 'js/data/sv-culture.js',
   'img/banners/ko.jpg', 'img/banners/zh.jpg', 'img/banners/ja.jpg', 'img/banners/sv.jpg',

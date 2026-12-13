@@ -91,6 +91,10 @@ Abre http://localhost:8080. En el móvil, "Añadir a pantalla de inicio" la inst
 - **Progreso**: **meta diaria en palabras** acertadas (de 5 a 50, en Ajustes), **meta semanal** (días por semana, de 3 a 7,
   con un punto por día), racha y mejor racha, XP y dominio por unidad, **gráficas** (palabras al día frente a la meta, y por
   idioma: palabras aprendidas en 30 días, actividad de 14 días y nota de cada examen), guardado en el navegador, con **copia de seguridad** (código para copiar y pegar en otro dispositivo).
+- **Perfiles** (pestaña Perfil): varias personas en el mismo dispositivo, cada una con su nombre, avatar y PIN
+  opcional, y su propio progreso y ajustes. Con más de un perfil (o con PIN) la app pregunta «¿Quién estudia hoy?»
+  al abrirse. Un perfil se puede crear a partir del código de copia de otro dispositivo. El progreso que ya existía
+  pasa al primer perfil sin migrar nada (usa las claves de siempre; los demás, `@p2`, `@p3`…).
 - **Recordatorio diario**: en Ajustes se elige la hora y se descarga un evento de calendario (.ics) que avisa cada día.
   Además, se pueden activar **avisos del navegador**: con la app abierta, o instalada en Chrome/Android (sincronización
   periódica del service worker), avisa a esa hora si aún no has cumplido la meta. Pasada la hora, el inicio también lo recuerda.
@@ -159,7 +163,8 @@ js/wordle.js             palabra del día: fichas de cada escritura y colores
 js/pitch.js              curva de tono de una grabación
 js/charts.js             gráficas SVG de Progreso
 js/screens/challenges.js retos diarios; writing.js escritura; speak.js hablar
-js/store.js              progreso, repetición espaciada, ajustes y copia de seguridad
+js/store.js              progreso, repetición espaciada, ajustes y copia de seguridad (del perfil activo)
+js/profiles.js           perfiles locales: registro, claves de cada perfil, PIN (sin DOM, con tests)
 js/speech.js             pronunciación (audios, mejor voz, ajustes)
 js/scenes.js             banner (foto) de cada idioma; las fotos están en img/banners/
 js/kana.js               japonés: kana → rōmaji y comparación de lecturas
