@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trío: aprende coreano, chino, japonés y sueco</title>
   <meta name="claude:search" content="App para aprender coreano, chino mandarín, japonés y sueco en español, con temario por niveles basado en libros de texto. Tarjetas con audio, ejercicios de reconocer y de producir (escribir, trazar caracteres chinos, montar sílabas coreanas, leer kana con furigana), diálogos con huecos, tonos del chino en color, repaso espaciado, racha, copia de seguridad y tema oscuro. Camino de lecciones con fotos de cada país; cada idioma con su color: jade, cinabrio, ciruelo y azul lago.">
   <meta name="description" content="Aprende coreano, chino, japonés y sueco con tarjetas, audio y repaso espaciado.">
@@ -42,6 +42,27 @@
   </nav>
 
   <script>
+    // Barra inferior tapada por los botones de Android: algunos móviles (app instalada, navegación de 3 botones)
+    // dibujan la web por debajo de esos botones sin avisar con env(safe-area-inset-bottom), que vale 0. Si la
+    // ventana ocupa casi toda la pantalla (no queda hueco para la barra del sistema) y el aviso no llega,
+    // se reserva a mano la altura típica de esa barra (48 px) en --safe-b-fix.
+    (function () {
+      var root = document.documentElement;
+      function check() {
+        var probe = document.createElement('div');
+        probe.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-bottom,0px)';
+        document.body.appendChild(probe);
+        var inset = probe.offsetHeight;
+        probe.remove();
+        var android = /Android/i.test(navigator.userAgent);
+        var standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+        var gap = screen.height - window.innerHeight; // lo que ocupan las barras del sistema que no tapan la web
+        var covered = android && standalone && inset === 0 && gap < 56;
+        root.style.setProperty('--safe-b-fix', covered ? '48px' : '0px');
+      }
+      check();
+      addEventListener('resize', check);
+    })();
     // Instalar la app: el navegador avisa una vez (beforeinstallprompt) y puede hacerlo antes de que carguen los
     // módulos; se guarda aquí y js/install.js enseña el botón «Instalar app».
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.trioInstall = e; window.dispatchEvent(new Event('trio-installable')); });
