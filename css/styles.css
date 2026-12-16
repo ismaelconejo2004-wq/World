@@ -115,7 +115,9 @@ h1:focus { outline: none; }
 /* Zonas seguras: con viewport-fit=cover la app puede dibujarse bajo la barra de estado, el notch y los botones
    de navegación del móvil (Android de pantalla completa, app instalada, iPhone). env(safe-area-inset-*) da lo
    que ocupan (0 si el sistema ya deja ese hueco), así la barra inferior y los botones fijos quedan por encima. */
-:root { --safe-t: env(safe-area-inset-top, 0px); --safe-b: max(env(safe-area-inset-bottom, 0px), var(--safe-b-fix, 0px)); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px); }
+:root { --safe-t: max(env(safe-area-inset-top, 0px), var(--safe-t-fix, 0px)); --safe-b: max(env(safe-area-inset-bottom, 0px), var(--safe-b-fix, 0px)); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px); }
+/* Franja bajo la barra de estado: al hacer scroll, el contenido no se ve a medias detrás de ella. */
+body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; z-index: 6; height: var(--safe-t); background: var(--paper); pointer-events: none; }
 .app {
   max-width: 640px; margin: 0 auto;
   padding: calc(20px + var(--safe-t)) max(20px, var(--safe-r)) calc(var(--tab-h) + 48px + var(--safe-b)) max(20px, var(--safe-l));

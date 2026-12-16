@@ -42,23 +42,30 @@
   </nav>
 
   <script>
-    // Barra inferior tapada por los botones de Android: algunos móviles (app instalada, navegación de 3 botones)
-    // dibujan la web por debajo de esos botones sin avisar con env(safe-area-inset-bottom), que vale 0. Si la
-    // ventana ocupa casi toda la pantalla (no queda hueco para la barra del sistema) y el aviso no llega,
-    // se reserva a mano la altura típica de esa barra (48 px) en --safe-b-fix.
+    // Barras del sistema tapando la app: algunos móviles (app instalada en Android, p. ej. Samsung con 3 botones)
+    // dibujan la web por debajo de la barra de estado y de los botones sin avisar con env(safe-area-inset-*),
+    // que vale 0. Se mira cuánto de la pantalla queda fuera de la ventana (gap):
+    //   ~70-90 px: las dos barras quedan fuera, nada que hacer;
+    //   < 56 px: los botones de abajo tapan la app -> se reservan 48 px abajo;
+    //   < 20 px: también la barra de estado la tapa -> se reservan 40 px arriba.
+    // Solo se rellena lo que el sistema no avisa (si env() da algo, manda env()).
     (function () {
       var root = document.documentElement;
-      function check() {
+      function inset(side) {
         var probe = document.createElement('div');
-        probe.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-bottom,0px)';
+        probe.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-' + side + ',0px)';
         document.body.appendChild(probe);
-        var inset = probe.offsetHeight;
+        var h = probe.offsetHeight;
         probe.remove();
+        return h;
+      }
+      function check() {
         var android = /Android/i.test(navigator.userAgent);
         var standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
-        var gap = screen.height - window.innerHeight; // lo que ocupan las barras del sistema que no tapan la web
-        var covered = android && standalone && inset === 0 && gap < 56;
-        root.style.setProperty('--safe-b-fix', covered ? '48px' : '0px');
+        var gap = screen.height - window.innerHeight;
+        var on = android && standalone;
+        root.style.setProperty('--safe-b-fix', on && gap < 56 && inset('bottom') === 0 ? '48px' : '0px');
+        root.style.setProperty('--safe-t-fix', on && gap < 20 && inset('top') === 0 ? '40px' : '0px');
       }
       check();
       addEventListener('resize', check);
